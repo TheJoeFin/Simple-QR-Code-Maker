@@ -1,8 +1,5 @@
 using Simple_QR_Code_Maker.Models;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
-using System.Runtime.InteropServices;
 
 namespace Simple_QR_Code_Maker.Helpers;
 
@@ -17,7 +14,7 @@ public static class ExcelSpreadsheetHelper
         ".xls",
     ];
 
-    private static readonly object Missing = Type.Missing;
+    private static readonly object Missing = DispatchObject.Missing;
     private static bool? _cachedAvailability;
 
     public static Task<bool> CheckIsAvailableAsync()
@@ -29,7 +26,7 @@ public static class ExcelSpreadsheetHelper
         {
             try
             {
-                _cachedAvailability = Type.GetTypeFromProgID("Excel.Application") is not null;
+                _cachedAvailability = DispatchObject.IsProgIdRegistered("Excel.Application");
             }
             catch (Exception ex)
             {
@@ -105,34 +102,36 @@ public static class ExcelSpreadsheetHelper
         });
     }
 
-    [UnconditionalSuppressMessage("Trimming", "IL2072", Justification = "COM interop requires runtime Excel type instantiation; Excel is always available when this path is reached.")]
-    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "COM interop uses late-bound property/method dispatch; Excel COM objects always expose these members at runtime.")]
+    private static DispatchObject CreateExcelApplication()
+    {
+        if (!DispatchObject.IsProgIdRegistered("Excel.Application"))
+            throw new InvalidOperationException("Microsoft Excel is not installed.");
+
+        return DispatchObject.CreateFromProgId("Excel.Application");
+    }
+
     private static SpreadsheetReadResult ReadWorkbookRowsInternal(string filePath)
     {
-        object? application = null;
-        object? workbooks = null;
-        object? workbook = null;
-        object? worksheets = null;
-        object? worksheet = null;
-        object? usedRange = null;
-        object? rowsCollection = null;
-        object? columnsCollection = null;
-        object? cellsCollection = null;
+        DispatchObject? application = null;
+        DispatchObject? workbooks = null;
+        DispatchObject? workbook = null;
+        DispatchObject? worksheets = null;
+        DispatchObject? worksheet = null;
+        DispatchObject? usedRange = null;
+        DispatchObject? rowsCollection = null;
+        DispatchObject? columnsCollection = null;
+        DispatchObject? cellsCollection = null;
 
         try
         {
-            Type excelType = Type.GetTypeFromProgID("Excel.Application")
-                ?? throw new InvalidOperationException("Microsoft Excel is not installed.");
-
-            application = Activator.CreateInstance(excelType)
-                ?? throw new InvalidOperationException("Unable to start Microsoft Excel.");
+            application = CreateExcelApplication();
 
             SetProperty(application, "Visible", false);
             SetProperty(application, "DisplayAlerts", false);
             SetProperty(application, "ScreenUpdating", false);
             SetProperty(application, "EnableEvents", false);
 
-            workbooks = GetProperty(application, "Workbooks");
+            workbooks = GetProperty(application, "Workbooks") as DispatchObject;
             workbook = InvokeMethod(
                 workbooks,
                 "Open",
@@ -150,9 +149,9 @@ public static class ExcelSpreadsheetHelper
                 Missing,
                 Missing,
                 true,
-                Missing);
+                Missing) as DispatchObject;
 
-            worksheets = GetProperty(workbook, "Worksheets");
+            worksheets = GetProperty(workbook, "Worksheets") as DispatchObject;
             if (worksheets is null)
                 return new SpreadsheetReadResult
                 {
@@ -161,10 +160,10 @@ public static class ExcelSpreadsheetHelper
             worksheet = GetFirstWorksheetWithData(worksheets)
                 ?? throw new InvalidOperationException("Unable to find a worksheet with data.");
 
-            usedRange = GetProperty(worksheet, "UsedRange");
-            rowsCollection = GetProperty(usedRange, "Rows");
-            columnsCollection = GetProperty(usedRange, "Columns");
-            cellsCollection = GetProperty(usedRange, "Cells");
+            usedRange = GetProperty(worksheet, "UsedRange") as DispatchObject;
+            rowsCollection = GetProperty(usedRange, "Rows") as DispatchObject;
+            columnsCollection = GetProperty(usedRange, "Columns") as DispatchObject;
+            cellsCollection = GetProperty(usedRange, "Cells") as DispatchObject;
 
             int rowCount = Convert.ToInt32(GetProperty(rowsCollection, "Count"));
             int columnCount = Convert.ToInt32(GetProperty(columnsCollection, "Count"));
@@ -214,44 +213,38 @@ public static class ExcelSpreadsheetHelper
             TryInvokeMethod(workbook, "Close", false);
             TryInvokeMethod(application, "Quit");
 
-            ReleaseComObject(cellsCollection);
-            ReleaseComObject(columnsCollection);
-            ReleaseComObject(rowsCollection);
-            ReleaseComObject(usedRange);
-            ReleaseComObject(worksheet);
-            ReleaseComObject(worksheets);
-            ReleaseComObject(workbook);
-            ReleaseComObject(workbooks);
-            ReleaseComObject(application);
+            cellsCollection?.Dispose();
+            columnsCollection?.Dispose();
+            rowsCollection?.Dispose();
+            usedRange?.Dispose();
+            worksheet?.Dispose();
+            worksheets?.Dispose();
+            workbook?.Dispose();
+            workbooks?.Dispose();
+            application?.Dispose();
         }
     }
 
-    [UnconditionalSuppressMessage("Trimming", "IL2072", Justification = "COM interop requires runtime Excel type instantiation; Excel is always available when this path is reached.")]
-    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "COM interop uses late-bound property/method dispatch; Excel COM objects always expose these members at runtime.")]
     private static void WriteWorkbookGeneratedIdsInternal(string filePath, SpreadsheetIdWriteRequest request)
     {
-        object? application = null;
-        object? workbooks = null;
-        object? workbook = null;
-        object? worksheets = null;
-        object? worksheet = null;
-        object? usedRange = null;
-        object? cellsCollection = null;
+        DispatchObject? application = null;
+        DispatchObject? workbooks = null;
+        DispatchObject? workbook = null;
+        DispatchObject? worksheets = null;
+        DispatchObject? worksheet = null;
+        DispatchObject? usedRange = null;
+        DispatchObject? cellsCollection = null;
 
         try
         {
-            Type excelType = Type.GetTypeFromProgID("Excel.Application")
-                ?? throw new InvalidOperationException("Microsoft Excel is not installed.");
-
-            application = Activator.CreateInstance(excelType)
-                ?? throw new InvalidOperationException("Unable to start Microsoft Excel.");
+            application = CreateExcelApplication();
 
             SetProperty(application, "Visible", false);
             SetProperty(application, "DisplayAlerts", false);
             SetProperty(application, "ScreenUpdating", false);
             SetProperty(application, "EnableEvents", false);
 
-            workbooks = GetProperty(application, "Workbooks");
+            workbooks = GetProperty(application, "Workbooks") as DispatchObject;
             workbook = InvokeMethod(
                 workbooks,
                 "Open",
@@ -269,16 +262,16 @@ public static class ExcelSpreadsheetHelper
                 Missing,
                 Missing,
                 true,
-                Missing);
+                Missing) as DispatchObject;
 
-            worksheets = GetProperty(workbook, "Worksheets");
+            worksheets = GetProperty(workbook, "Worksheets") as DispatchObject;
             worksheet = (worksheets is null
                 ? null
                 : GetFirstWorksheetWithData(worksheets)) ?? throw new InvalidOperationException("Unable to find a worksheet with data.");
-            usedRange = GetProperty(worksheet, "UsedRange");
+            usedRange = GetProperty(worksheet, "UsedRange") as DispatchObject;
             int startRow = Convert.ToInt32(GetProperty(usedRange, "Row"));
             int startColumn = Convert.ToInt32(GetProperty(usedRange, "Column"));
-            cellsCollection = GetProperty(worksheet, "Cells");
+            cellsCollection = GetProperty(worksheet, "Cells") as DispatchObject;
 
             int targetColumn = startColumn + request.IdColumnIndex;
             if (request.CreateIdColumn && request.FirstRowIsHeader)
@@ -294,37 +287,37 @@ public static class ExcelSpreadsheetHelper
             TryInvokeMethod(workbook, "Close", false);
             TryInvokeMethod(application, "Quit");
 
-            ReleaseComObject(cellsCollection);
-            ReleaseComObject(usedRange);
-            ReleaseComObject(worksheet);
-            ReleaseComObject(worksheets);
-            ReleaseComObject(workbook);
-            ReleaseComObject(workbooks);
-            ReleaseComObject(application);
+            cellsCollection?.Dispose();
+            usedRange?.Dispose();
+            worksheet?.Dispose();
+            worksheets?.Dispose();
+            workbook?.Dispose();
+            workbooks?.Dispose();
+            application?.Dispose();
         }
     }
 
-    private static object? GetFirstWorksheetWithData(object worksheets)
+    private static DispatchObject? GetFirstWorksheetWithData(DispatchObject worksheets)
     {
         int count = Convert.ToInt32(GetProperty(worksheets, "Count"));
 
         for (int index = 1; index <= count; index++)
         {
-            object? worksheet = null;
-            object? usedRange = null;
-            object? rowsCollection = null;
-            object? columnsCollection = null;
+            DispatchObject? worksheet = null;
+            DispatchObject? usedRange = null;
+            DispatchObject? rowsCollection = null;
+            DispatchObject? columnsCollection = null;
             bool keepWorksheet = false;
 
             try
             {
-                worksheet = GetIndexedProperty(worksheets, "Item", index);
+                worksheet = GetIndexedProperty(worksheets, "Item", index) as DispatchObject;
                 if (worksheet is null)
                     continue;
 
-                usedRange = GetProperty(worksheet, "UsedRange");
-                rowsCollection = GetProperty(usedRange, "Rows");
-                columnsCollection = GetProperty(usedRange, "Columns");
+                usedRange = GetProperty(worksheet, "UsedRange") as DispatchObject;
+                rowsCollection = GetProperty(usedRange, "Rows") as DispatchObject;
+                columnsCollection = GetProperty(usedRange, "Columns") as DispatchObject;
 
                 int rowCount = Convert.ToInt32(GetProperty(rowsCollection, "Count"));
                 int columnCount = Convert.ToInt32(GetProperty(columnsCollection, "Count"));
@@ -340,12 +333,12 @@ public static class ExcelSpreadsheetHelper
             }
             finally
             {
-                ReleaseComObject(columnsCollection);
-                ReleaseComObject(rowsCollection);
-                ReleaseComObject(usedRange);
+                columnsCollection?.Dispose();
+                rowsCollection?.Dispose();
+                usedRange?.Dispose();
 
                 if (!keepWorksheet)
-                    ReleaseComObject(worksheet);
+                    worksheet?.Dispose();
             }
         }
 
@@ -354,7 +347,7 @@ public static class ExcelSpreadsheetHelper
 
     private static bool WorksheetHasData(object value)
     {
-        if (value is object[,] cells)
+        if (value is object?[,] cells)
         {
             for (int row = cells.GetLowerBound(0); row <= cells.GetUpperBound(0); row++)
             {
@@ -371,88 +364,64 @@ public static class ExcelSpreadsheetHelper
         return !string.IsNullOrWhiteSpace(value.ToString());
     }
 
-    private static string GetDisplayedCellText(object cellsCollection, int row, int column)
+    private static string GetDisplayedCellText(DispatchObject cellsCollection, int row, int column)
     {
-        object? cell = null;
+        DispatchObject? cell = null;
 
         try
         {
-            cell = GetIndexedProperty(cellsCollection, "Item", row, column);
+            cell = GetIndexedProperty(cellsCollection, "Item", row, column) as DispatchObject;
             return GetProperty(cell, "Text")?.ToString() ?? string.Empty;
         }
         finally
         {
-            ReleaseComObject(cell);
+            cell?.Dispose();
         }
     }
 
-    private static void SetWorksheetCellText(object? cellsCollection, int row, int column, string value)
+    private static void SetWorksheetCellText(DispatchObject? cellsCollection, int row, int column, string value)
     {
-        object? cell = null;
+        DispatchObject? cell = null;
 
         if (cellsCollection is null)
             return;
 
         try
         {
-            cell = GetIndexedProperty(cellsCollection, "Item", row, column);
+            cell = GetIndexedProperty(cellsCollection, "Item", row, column) as DispatchObject;
             SetProperty(cell ?? throw new InvalidOperationException("Unable to access worksheet cell."), "Value2", value);
         }
         finally
         {
-            ReleaseComObject(cell);
+            cell?.Dispose();
         }
     }
 
-    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "The target is an external Excel COM dispatch object, so its members are not managed metadata trimmed from this application.")]
-    private static object? GetProperty(object? target, string propertyName)
+    private static object? GetProperty(DispatchObject? target, string propertyName)
     {
         ArgumentNullException.ThrowIfNull(target);
 
-        return target.GetType().InvokeMember(
-            propertyName,
-            BindingFlags.GetProperty,
-            binder: null,
-            target,
-            args: null);
+        return target.GetProperty(propertyName);
     }
 
-    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "The target is an external Excel COM dispatch object, so its members are not managed metadata trimmed from this application.")]
-    private static void SetProperty(object target, string propertyName, object value)
+    private static void SetProperty(DispatchObject target, string propertyName, object value)
     {
-        target.GetType().InvokeMember(
-            propertyName,
-            BindingFlags.SetProperty,
-            binder: null,
-            target,
-            [value]);
+        target.SetProperty(propertyName, value);
     }
 
-    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "The target is an external Excel COM dispatch object, so its members are not managed metadata trimmed from this application.")]
-    private static object? GetIndexedProperty(object target, string propertyName, params object[] indexes)
+    private static object? GetIndexedProperty(DispatchObject target, string propertyName, params object[] indexes)
     {
-        return target.GetType().InvokeMember(
-            propertyName,
-            BindingFlags.GetProperty,
-            binder: null,
-            target,
-            indexes);
+        return target.GetProperty(propertyName, indexes);
     }
 
-    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "The target is an external Excel COM dispatch object, so its members are not managed metadata trimmed from this application.")]
-    private static object? InvokeMethod(object? target, string methodName, params object[] args)
+    private static object? InvokeMethod(DispatchObject? target, string methodName, params object[] args)
     {
         ArgumentNullException.ThrowIfNull(target);
 
-        return target.GetType().InvokeMember(
-            methodName,
-            BindingFlags.InvokeMethod,
-            binder: null,
-            target,
-            args);
+        return target.Invoke(methodName, args);
     }
 
-    private static void TryInvokeMethod(object? target, string methodName, params object[] args)
+    private static void TryInvokeMethod(DispatchObject? target, string methodName, params object[] args)
     {
         if (target is null)
             return;
@@ -467,18 +436,15 @@ public static class ExcelSpreadsheetHelper
         }
     }
 
-    private static void ReleaseComObject(object? comObject)
-    {
-        if (comObject is not null && Marshal.IsComObject(comObject))
-            Marshal.ReleaseComObject(comObject);
-    }
-
     private static Task<T> RunStaAsync<T>(Func<T> func)
     {
         TaskCompletionSource<T> completionSource = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         Thread thread = new(() =>
         {
+            // S_OK (0) and S_FALSE (1) both require a matching CoUninitialize.
+            int initResult = DispatchObject.CoInitializeApartmentThreaded();
+
             try
             {
                 completionSource.SetResult(func());
@@ -486,6 +452,11 @@ public static class ExcelSpreadsheetHelper
             catch (Exception ex)
             {
                 completionSource.SetException(ex);
+            }
+            finally
+            {
+                if (initResult is 0 or 1)
+                    DispatchObject.CoUninitializeApartment();
             }
         });
 
