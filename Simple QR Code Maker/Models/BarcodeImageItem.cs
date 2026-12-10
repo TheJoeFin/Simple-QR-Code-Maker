@@ -219,9 +219,19 @@ public partial class BarcodeImageItem : ObservableRecipient
             return;
         }
 
-        DataPackage dataPackage = new();
-        dataPackage.SetText(SizeRecommendationText);
-        Clipboard.SetContentWithOptions(dataPackage, new ClipboardContentOptions() { IsAllowedInHistory = true });
+        try
+        {
+            DataPackage dataPackage = new();
+            dataPackage.SetText(SizeRecommendationText);
+            Clipboard.SetContentWithOptions(dataPackage, new ClipboardContentOptions() { IsAllowedInHistory = true });
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Failed to copy size text to the clipboard: {ex}");
+            WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_CopyFailed".GetLocalized(), string.Empty, InfoBarSeverity.Error));
+            return;
+        }
+
         WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_SizeCopied".GetLocalized(), string.Empty, InfoBarSeverity.Success));
     }
 
@@ -252,22 +262,31 @@ public partial class BarcodeImageItem : ObservableRecipient
             return;
         }
 
-        StorageFolder folder = ApplicationData.Current.LocalCacheFolder;
-        List<StorageFile> files = [];
-
-        string? imageNameFileName = $"{CodeAsText.ToSafeFileName()}.png";
-        StorageFile file = await folder.CreateFileAsync(imageNameFileName, CreationCollisionOption.ReplaceExisting);
-        _ = await CodeAsBitmap.SavePngToStorageFile(file);
-
-        files.Add(file);
-
-        if (files.Count == 0)
+        try
         {
-            WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_CopyFailed".GetLocalized(), "Preview_NothingToCopy".GetLocalized(), InfoBarSeverity.Error));
+            StorageFolder folder = ApplicationData.Current.LocalCacheFolder;
+            List<StorageFile> files = [];
+
+            string? imageNameFileName = $"{CodeAsText.ToSafeFileName()}.png";
+            StorageFile file = await folder.CreateFileAsync(imageNameFileName, CreationCollisionOption.ReplaceExisting);
+            _ = await CodeAsBitmap.SavePngToStorageFile(file);
+
+            files.Add(file);
+
+            if (files.Count == 0)
+            {
+                WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_CopyFailed".GetLocalized(), "Preview_NothingToCopy".GetLocalized(), InfoBarSeverity.Error));
+                return;
+            }
+
+            ClipboardDataHelper.SetFiles(files, file);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Failed to copy PNG to the clipboard: {ex}");
+            WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_CopyFailed".GetLocalized(), string.Empty, InfoBarSeverity.Error));
             return;
         }
-
-        ClipboardDataHelper.SetFiles(files, file);
 
         WeakReferenceMessenger.Default.Send(new RequestShowMessage("Main_PngCopied".GetLocalized(), string.Empty, InfoBarSeverity.Success));
         WeakReferenceMessenger.Default.Send(new SaveHistoryMessage());
@@ -276,23 +295,32 @@ public partial class BarcodeImageItem : ObservableRecipient
     [RelayCommand]
     private async Task CopyCodeSvgContext()
     {
-        StorageFolder folder = ApplicationData.Current.LocalCacheFolder;
-        List<StorageFile> files = [];
-
-        string? imageNameFileName = $"{CodeAsText.ToSafeFileName()}.svg";
-        StorageFile file = await folder.CreateFileAsync(imageNameFileName, CreationCollisionOption.ReplaceExisting);
-
-        _ = await SaveCodeAsSvgFile(file, ForegroundColor.ToSystemDrawingColor(), BackgroundColor.ToSystemDrawingColor(), ErrorCorrection);
-
-        files.Add(file);
-
-        if (files.Count == 0)
+        try
         {
-            WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_CopyFailed".GetLocalized(), "Preview_NothingToCopy".GetLocalized(), InfoBarSeverity.Error));
+            StorageFolder folder = ApplicationData.Current.LocalCacheFolder;
+            List<StorageFile> files = [];
+
+            string? imageNameFileName = $"{CodeAsText.ToSafeFileName()}.svg";
+            StorageFile file = await folder.CreateFileAsync(imageNameFileName, CreationCollisionOption.ReplaceExisting);
+
+            _ = await SaveCodeAsSvgFile(file, ForegroundColor.ToSystemDrawingColor(), BackgroundColor.ToSystemDrawingColor(), ErrorCorrection);
+
+            files.Add(file);
+
+            if (files.Count == 0)
+            {
+                WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_CopyFailed".GetLocalized(), "Preview_NothingToCopy".GetLocalized(), InfoBarSeverity.Error));
+                return;
+            }
+
+            ClipboardDataHelper.SetFiles(files);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Failed to copy SVG to the clipboard: {ex}");
+            WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_CopyFailed".GetLocalized(), string.Empty, InfoBarSeverity.Error));
             return;
         }
-
-        ClipboardDataHelper.SetFiles(files);
 
         WeakReferenceMessenger.Default.Send(new RequestShowMessage("Main_SvgCopied".GetLocalized(), string.Empty, InfoBarSeverity.Success));
         WeakReferenceMessenger.Default.Send(new SaveHistoryMessage());
@@ -324,9 +352,18 @@ public partial class BarcodeImageItem : ObservableRecipient
             return;
         }
 
-        DataPackage dataPackage = new();
-        dataPackage.SetText(svgAsText);
-        Clipboard.SetContentWithOptions(dataPackage, new ClipboardContentOptions() { IsAllowedInHistory = true });
+        try
+        {
+            DataPackage dataPackage = new();
+            dataPackage.SetText(svgAsText);
+            Clipboard.SetContentWithOptions(dataPackage, new ClipboardContentOptions() { IsAllowedInHistory = true });
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Failed to copy SVG text to the clipboard: {ex}");
+            WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_CopyFailed".GetLocalized(), string.Empty, InfoBarSeverity.Error));
+            return;
+        }
 
         WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_SvgTextCopied".GetLocalized(), string.Empty, InfoBarSeverity.Success));
         WeakReferenceMessenger.Default.Send(new SaveHistoryMessage());

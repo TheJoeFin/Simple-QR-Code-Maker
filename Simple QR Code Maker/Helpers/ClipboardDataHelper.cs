@@ -38,6 +38,16 @@ internal static class ClipboardDataHelper
     {
         DataPackage package = CreateFilePackage(files, bitmapFile);
         Clipboard.SetContentWithOptions(package, new ClipboardContentOptions { IsAllowedInHistory = true });
-        Clipboard.Flush();
+
+        try
+        {
+            Clipboard.Flush();
+        }
+        catch (Exception ex)
+        {
+            // The content is already on the clipboard; Flush only keeps it after exit.
+            // It fails when another program holds the clipboard open.
+            System.Diagnostics.Debug.WriteLine($"Clipboard.Flush failed: {ex.Message}");
+        }
     }
 }
