@@ -23,6 +23,7 @@
             AutomationProperties.AutomationId="QrCodePreview"
             CanDrag="True"
             DragStarting="QrCodeImage_DragStarting"
+            FlowDirection="LeftToRight"
             Source="{x:Bind Data.CodeAsBitmap, Mode=OneWay}"
             ToolTipService.ToolTip="{x:Bind Data.ToolTipText, Mode=OneWay}">
             <Image.ContextFlyout>
@@ -154,7 +155,8 @@
                             <Image
                                 Width="40"
                                 Height="40"
-                                AutomationProperties.AccessibilityView="Raw">
+                                AutomationProperties.AccessibilityView="Raw"
+                                FlowDirection="LeftToRight">
                                 <Image.Source>
                                     <SvgImageSource UriSource="{x:Bind Data.CommonBrandLogoUri, Mode=OneWay}" />
                                 </Image.Source>
@@ -203,7 +205,8 @@
                 <Image
                     Width="20"
                     Height="20"
-                    AutomationProperties.AccessibilityView="Raw">
+                    AutomationProperties.AccessibilityView="Raw"
+                    FlowDirection="LeftToRight">
                     <Image.Source>
                         <SvgImageSource UriSource="{x:Bind Data.CommonBrandLogoUri, Mode=OneWay}" />
                     </Image.Source>

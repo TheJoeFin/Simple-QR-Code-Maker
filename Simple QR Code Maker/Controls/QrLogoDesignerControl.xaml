@@ -88,6 +88,7 @@
                                         <Image
                                             MaxWidth="150"
                                             MaxHeight="150"
+                                            FlowDirection="LeftToRight"
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             Source="{x:Bind ViewModel.LogoPreviewImage, Mode=OneWay}"
@@ -227,6 +228,7 @@
                                                 <Image
                                                     Width="34"
                                                     Height="34"
+                                                    FlowDirection="LeftToRight"
                                                     HorizontalAlignment="Center"
                                                     Source="{x:Bind PreviewImage, Mode=OneWay}" />
                                                 <TextBlock

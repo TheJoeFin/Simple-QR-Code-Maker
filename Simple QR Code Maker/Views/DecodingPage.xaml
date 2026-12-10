@@ -331,6 +331,7 @@
 
                                                                 <Grid
                                                                     x:Name="ImageContainer"
+                                                                    FlowDirection="LeftToRight"
                                                                     PointerEntered="ImageContainer_PointerEntered"
                                                                     PointerExited="ImageContainer_PointerExited"
                                                                     PointerMoved="ImageContainer_PointerMoved"

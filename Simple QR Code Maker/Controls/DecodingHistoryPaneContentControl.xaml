@@ -102,7 +102,7 @@
                             VerticalAlignment="Center"
                             Background="{ThemeResource ControlAltFillColorSecondaryBrush}"
                             CornerRadius="4">
-                            <Image Source="{x:Bind SavedImagePath, Converter={StaticResource FilePathToImage}}" Stretch="Uniform" />
+                            <Image FlowDirection="LeftToRight" Source="{x:Bind SavedImagePath, Converter={StaticResource FilePathToImage}}" Stretch="Uniform" />
                         </Border>
 
                         <!--  Info  -->

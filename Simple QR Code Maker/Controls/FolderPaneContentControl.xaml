@@ -92,7 +92,7 @@
                                 VerticalAlignment="Center"
                                 Background="{ThemeResource ControlAltFillColorSecondaryBrush}"
                                 CornerRadius="4">
-                                <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="Uniform" />
+                                <Image FlowDirection="LeftToRight" Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="Uniform" />
                             </Border>
 
                             <!--  File name  -->
@@ -127,7 +127,7 @@
                                             VerticalAlignment="Center"
                                             Background="{ThemeResource ControlAltFillColorSecondaryBrush}"
                                             CornerRadius="4">
-                                            <Image Source="{x:Bind BitmapImage, Mode=OneWay}" Stretch="Uniform" />
+                                            <Image FlowDirection="LeftToRight" Source="{x:Bind BitmapImage, Mode=OneWay}" Stretch="Uniform" />
                                         </Border>
                                         <Grid Grid.Column="1" VerticalAlignment="Center">
                                             <TextBlock

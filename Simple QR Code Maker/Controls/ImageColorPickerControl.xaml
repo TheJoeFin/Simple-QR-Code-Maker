@@ -40,6 +40,7 @@
                 Height="200"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
+                FlowDirection="LeftToRight"
                 Stretch="Uniform" />
 
             <!--  Placeholder shown when no image is loaded  -->
@@ -65,6 +66,7 @@
                 Height="200"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
+                FlowDirection="LeftToRight"
                 IsHitTestVisible="False">
 
                 <!--  Dark shadow lines for contrast  -->
@@ -110,6 +112,7 @@
                 Width="280"
                 Height="200"
                 Background="Transparent"
+                FlowDirection="LeftToRight"
                 PointerExited="PointerOverlay_PointerExited"
                 PointerMoved="PointerOverlay_PointerMoved"
                 PointerPressed="PointerOverlay_PointerPressed" />

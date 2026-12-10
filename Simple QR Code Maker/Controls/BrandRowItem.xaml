@@ -121,6 +121,7 @@
                     Width="32"
                     Height="32"
                     Margin="0"
+                    FlowDirection="LeftToRight"
                     Source="{x:Bind Data.LogoImagePath, Converter={StaticResource FilePathToImage}, Mode=OneWay}"
                     Stretch="Uniform" />
             </Border>

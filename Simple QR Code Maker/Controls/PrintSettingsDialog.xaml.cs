@@ -352,6 +352,7 @@ public sealed partial class PrintSettingsDialog : ContentDialog
                 Child = new Image
                 {
                     Source = bitmap,
+                    FlowDirection = FlowDirection.LeftToRight,
                     HorizontalAlignment = HorizontalAlignment.Stretch,
                     Stretch = Stretch.Uniform,
                     Width = imageWidth,

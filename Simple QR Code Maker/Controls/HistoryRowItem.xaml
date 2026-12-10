@@ -72,6 +72,7 @@
             Margin="8,0,0,0"
             VerticalAlignment="Center"
             AutomationProperties.AccessibilityView="Raw"
+            FlowDirection="LeftToRight"
             Source="{x:Bind Data.DisplayLogoPath, Converter={StaticResource FilePathToImage}, Mode=OneWay}"
             Stretch="Uniform"
             Visibility="{x:Bind Data.DisplayLogoPath, Converter={StaticResource NullToVisibility}, Mode=OneWay}" />

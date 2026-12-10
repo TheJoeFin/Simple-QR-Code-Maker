@@ -201,6 +201,7 @@
                                     <Image
                                         MaxWidth="44"
                                         MaxHeight="44"
+                                        FlowDirection="LeftToRight"
                                         Source="{x:Bind ViewModel.LogoPath, Converter={StaticResource FilePathToImage}, Mode=OneWay}"
                                         Stretch="Uniform" />
                                 </Border>

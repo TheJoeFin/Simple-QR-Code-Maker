@@ -554,6 +554,7 @@
                                     x:Name="UnwarpPreviewCanvas"
                                     Width="140"
                                     Height="140"
+                                    FlowDirection="LeftToRight"
                                     PointerPressed="UnwarpPreviewCanvas_PointerPressed" />
                             </Border>
                             <TextBlock

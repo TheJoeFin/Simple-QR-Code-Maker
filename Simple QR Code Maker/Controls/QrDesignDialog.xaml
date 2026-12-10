@@ -20,6 +20,7 @@
                 <Image
                     Width="104"
                     Height="112"
+                    FlowDirection="LeftToRight"
                     Source="{x:Bind Thumbnail}"
                     Stretch="Uniform" />
                 <TextBlock
@@ -63,6 +64,7 @@
                     x:Name="LivePreviewImage"
                     x:Uid="QrDesignDialog_LivePreviewImage"
                     MaxHeight="500"
+                    FlowDirection="LeftToRight"
                     Stretch="Uniform" />
             </Border>
             <TextBlock
