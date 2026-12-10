@@ -159,7 +159,8 @@ public static class QrPdfRenderer
         if (value.Length == 0)
             return;
 
-        if (!labelFont.CanRender(value))
+        // PdfPig neither shapes nor reorders text, so bidi/complex scripts must go through GDI+ even when Arial has the glyphs.
+        if (!labelFont.CanRender(value) || RequiresComplexTextLayout(value))
         {
             DrawLabelWithFontFallback(page, value, labelRect);
             return;
@@ -191,6 +192,42 @@ public static class QrPdfRenderer
         }
     }
 
+    internal static bool RequiresComplexTextLayout(string value)
+    {
+        foreach (char character in value)
+        {
+            // U+200E/U+200F, U+202A-U+202E and U+2066-U+2069 are the bidi control characters.
+            if (IsRightToLeftScript(character)
+                || character is (char)0x200E or (char)0x200F
+                || character is >= (char)0x202A and <= (char)0x202E
+                || character is >= (char)0x2066 and <= (char)0x2069)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsRightToLeftScript(char character)
+        => character is >= (char)0x0590 and <= (char)0x08FF // Hebrew, Arabic, Syriac, Thaana, NKo, Samaritan, Mandaic, Arabic Extended
+            or >= (char)0xFB1D and <= (char)0xFDFF // Hebrew and Arabic presentation forms A
+            or >= (char)0xFE70 and <= (char)0xFEFF; // Arabic presentation forms B
+
+    private static bool StartsWithRightToLeftText(string value)
+    {
+        foreach (char character in value)
+        {
+            if (IsRightToLeftScript(character))
+                return true;
+
+            if (char.IsLetter(character))
+                return false;
+        }
+
+        return false;
+    }
+
     private static void DrawLabelWithFontFallback(PdfPageBuilder page, string value, Rect labelRect)
     {
         const float pixelsPerPoint = 4;
@@ -200,12 +237,16 @@ public static class QrPdfRenderer
         graphics.Clear(Color.White);
         graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
 
-        // Keep selectable PDF text where the embedded font supports it; let Windows shape other scripts.
+        // Keep selectable PDF text for simple left-to-right labels; let Windows shape and reorder other scripts.
+        StringFormatFlags flags = StringFormatFlags.LineLimit;
+        if (StartsWithRightToLeftText(value))
+            flags |= StringFormatFlags.DirectionRightToLeft;
+
         using StringFormat format = new()
         {
             Alignment = StringAlignment.Center,
             LineAlignment = StringAlignment.Center,
-            FormatFlags = StringFormatFlags.LineLimit,
+            FormatFlags = flags,
             Trimming = StringTrimming.EllipsisCharacter,
         };
         for (double size = PrintLayoutHelper.LabelFontSizePoints;
