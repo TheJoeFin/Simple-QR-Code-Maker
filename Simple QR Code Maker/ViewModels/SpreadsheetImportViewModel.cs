@@ -70,7 +70,7 @@ public partial class SpreadsheetImportViewModel : ObservableRecipient, INavigati
     [NotifyPropertyChangedFor(nameof(CanImport))]
     [NotifyPropertyChangedFor(nameof(IsNanoIdLengthEnabled))]
     [NotifyPropertyChangedFor(nameof(NanoIdLengthVisibility))]
-    public partial SpreadsheetGeneratedIdFormatOption? SelectedGeneratedIdFormatOption { get; set; } = SpreadsheetGeneratedIdFormatOption.All[0];
+    public partial SpreadsheetGeneratedIdFormatOption? SelectedGeneratedIdFormatOption { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanImport))]
@@ -98,6 +98,7 @@ public partial class SpreadsheetImportViewModel : ObservableRecipient, INavigati
     public SpreadsheetImportViewModel(INavigationService navigationService)
     {
         _navigationService = navigationService;
+        SelectedGeneratedIdFormatOption = GeneratedIdFormatOptions.First(option => option.Format == SpreadsheetGeneratedIdFormat.Guid);
     }
 
     public bool CanImport => !IsImportInProgress && SelectedColumnIndex >= 0 && _importableValueCount > 0;
@@ -202,7 +203,7 @@ public partial class SpreadsheetImportViewModel : ObservableRecipient, INavigati
         TextAfterImportedLine = string.Empty;
         RemoveDuplicates = true;
         GenerateIdsToSpreadsheet = false;
-        SelectedGeneratedIdFormatOption = SpreadsheetGeneratedIdFormatOption.All[0];
+        SelectedGeneratedIdFormatOption = GeneratedIdFormatOptions.First(option => option.Format == SpreadsheetGeneratedIdFormat.Guid);
         NanoIdLength = GeneratedIdGenerator.DefaultNanoIdLength;
         IsImportInProgress = false;
         RowCountDescription = string.Empty;

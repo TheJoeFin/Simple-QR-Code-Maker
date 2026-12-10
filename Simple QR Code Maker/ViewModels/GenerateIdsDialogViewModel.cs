@@ -17,7 +17,7 @@ public sealed partial class GenerateIdsDialogViewModel : ObservableRecipient
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsNanoIdLengthEnabled))]
     [NotifyPropertyChangedFor(nameof(NanoIdLengthVisibility))]
-    public partial SpreadsheetGeneratedIdFormatOption? SelectedGeneratedIdFormatOption { get; set; } = SpreadsheetGeneratedIdFormatOption.All[0];
+    public partial SpreadsheetGeneratedIdFormatOption? SelectedGeneratedIdFormatOption { get; set; }
 
     [ObservableProperty]
     public partial double NanoIdLength { get; set; } = GeneratedIdGenerator.DefaultNanoIdLength;
@@ -51,6 +51,7 @@ public sealed partial class GenerateIdsDialogViewModel : ObservableRecipient
 
     public GenerateIdsDialogViewModel()
     {
+        SelectedGeneratedIdFormatOption = GeneratedIdFormatOptions.First(option => option.Format == SpreadsheetGeneratedIdFormat.Guid);
         RefreshState();
     }
 
