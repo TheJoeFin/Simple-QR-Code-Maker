@@ -101,7 +101,8 @@
                     <ComboBox
                         x:Name="LanguageComboBox"
                         x:Uid="SettingsPage_LanguageComboBox"
-                        MinWidth="220" />
+                        MinWidth="220"
+                        IsEnabled="{x:Bind ViewModel.IsLanguageSelectionAvailable}" />
                 </settingsControls:SettingsCard>
 
                 <!--  QR Code Settings  -->

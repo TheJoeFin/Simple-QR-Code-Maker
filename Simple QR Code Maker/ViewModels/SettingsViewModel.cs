@@ -331,11 +331,16 @@ public partial class SettingsViewModel : ObservableRecipient, INavigationAware, 
 
     private static IReadOnlyList<LanguageOption> CreateAvailableLanguages()
     {
-        string languageOverride = ApplicationLanguages.PrimaryLanguageOverride;
         List<LanguageOption> languages =
         [
             new(string.Empty, "Settings_Language_SystemDefault".GetLocalized()),
         ];
+
+        // ApplicationLanguages needs package identity; an unpackaged app has no manifest languages to offer.
+        if (!RuntimeHelper.IsMSIX)
+            return languages;
+
+        string languageOverride = ApplicationLanguages.PrimaryLanguageOverride;
 
         foreach (string languageTag in (ApplicationLanguages.ManifestLanguages ?? [])
             .Where(tag => !tag.StartsWith("qps-", StringComparison.OrdinalIgnoreCase)
@@ -362,8 +367,13 @@ public partial class SettingsViewModel : ObservableRecipient, INavigationAware, 
         }
     }
 
+    public bool IsLanguageSelectionAvailable => RuntimeHelper.IsMSIX;
+
     public int GetSelectedLanguageIndex()
     {
+        if (!RuntimeHelper.IsMSIX)
+            return 0;
+
         // The Windows App SDK getter only reads the current process, not the saved package setting.
         string languageTag = ApplicationLanguages.PrimaryLanguageOverride;
         for (int index = 0; index < AvailableLanguages.Count; index++)
@@ -377,6 +387,9 @@ public partial class SettingsViewModel : ObservableRecipient, INavigationAware, 
 
     public void SelectLanguage(int index)
     {
+        if (!RuntimeHelper.IsMSIX)
+            return;
+
         ApplicationLanguages.PrimaryLanguageOverride = AvailableLanguages[index].LanguageTag;
     }
 
