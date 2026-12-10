@@ -76,7 +76,7 @@ public partial class App : Application
                 provider.GetRequiredService<IRuntimeEnvironment>(),
                 provider.GetRequiredService<PackagedSettingsStore>(),
                 provider.GetRequiredService<FileSettingsStore>()));
-            services.AddSingleton<IJsonFileStore>(_ => new AtomicJsonFileStore(ApplicationData.Current.LocalFolder.Path));
+            services.AddSingleton<IJsonFileStore>(provider => new AtomicJsonFileStore(GetAppDataFolder(provider)));
             services.AddSingleton<IBrandStore, BrandStore>();
             services.AddSingleton<IHistoryStore>(provider =>
             {
@@ -99,8 +99,8 @@ public partial class App : Application
                 }
                 return new HistoryStore(provider.GetRequiredService<IJsonFileStore>(), legacySettings, TimeProvider.System);
             });
-            services.AddSingleton<IHistoryImageStore>(_ => new HistoryImageStore(
-                Path.Combine(ApplicationData.Current.LocalFolder.Path, "DecodingHistoryImages"), TimeProvider.System));
+            services.AddSingleton<IHistoryImageStore>(provider => new HistoryImageStore(
+                Path.Combine(GetAppDataFolder(provider), "DecodingHistoryImages"), TimeProvider.System));
             services.AddSingleton<IDecodingHistoryStore, DecodingHistoryStore>();
             services.AddSingleton<IThemeSelectorService, ThemeSelectorService>();
             services.AddSingleton<IActivationService, ActivationService>();
@@ -147,6 +147,17 @@ public partial class App : Application
         UnhandledException += App_UnhandledException;
         TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
         AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+    }
+
+    // ApplicationData.Current throws without package identity, so unpackaged runs use the settings folder.
+    private static string GetAppDataFolder(IServiceProvider provider)
+    {
+        IRuntimeEnvironment runtime = provider.GetRequiredService<IRuntimeEnvironment>();
+        if (runtime.IsPackaged)
+            return ApplicationData.Current.LocalFolder.Path;
+
+        LocalSettingsOptions options = provider.GetRequiredService<IOptions<LocalSettingsOptions>>().Value;
+        return SettingsStoragePaths.GetFolder(runtime.LocalApplicationDataPath, options);
     }
 
     private static void ConfigurePseudoLocale()
