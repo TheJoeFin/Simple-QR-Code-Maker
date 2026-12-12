@@ -65,6 +65,90 @@ public sealed class QrPdfRendererTests
     }
 
     [TestMethod]
+    [DataRow("Codes à imprimer", "Légende", true)]
+    [DataRow("QR コード", "印刷", false)]
+    public async Task LocalizedPdfTitleAndLabelDoNotChangeEncodedTextAsync(string title, string label, bool selectable)
+    {
+        using QrRenderSettingsSnapshot renderSettings = CreateRenderSettings();
+        RequestedQrCodeItem code = new("example payload");
+        byte[] bytes = await QrPdfRenderer.GenerateQrPdfBytesAsync([code], renderSettings, new() { ShowLabels = true },
+            documentTitle: title, formatLabel: _ => label);
+        using PdfDocument document = PdfDocument.Open(bytes);
+        Page page = document.GetPage(1);
+
+        Assert.AreEqual(title, document.Information.Title);
+        IPdfImage[] images = [.. page.GetImages()];
+        Assert.HasCount(selectable ? 1 : 2, images);
+        if (selectable)
+        {
+            StringAssert.Contains(page.Text, label);
+        }
+        else
+        {
+            Assert.IsTrue(images[1].TryGetPng(out byte[]? labelPng));
+            using MemoryStream labelStream = new(labelPng!);
+            using Bitmap labelImage = new(labelStream);
+            Assert.IsTrue(Enumerable.Range(0, labelImage.Width).Any(x =>
+                Enumerable.Range(0, labelImage.Height).Any(y => labelImage.GetPixel(x, y).R < 128)));
+            Assert.IsTrue(images[1].BoundingBox.Top < images[0].BoundingBox.Bottom);
+        }
+        Assert.IsTrue(images[0].TryGetPng(out byte[]? png));
+        using MemoryStream stream = new(png!);
+        using Bitmap bitmap = new(stream);
+        Assert.AreEqual(code.CodeAsText, QrCodeRenderer.GetStringsFromBitmap(bitmap).Single().Item1);
+    }
+
+    [TestMethod]
+    [DataRow("جهة اتصال", false)]
+    [DataRow("איש קשר", false)]
+    [DataRow("Contact جهة اتصال", false)]
+    [DataRow("Plain Latin label", true)]
+    public async Task BidiLabelsAreDrawnAsImagesAndLatinLabelsStaySelectableAsync(string label, bool selectable)
+    {
+        using QrRenderSettingsSnapshot renderSettings = CreateRenderSettings();
+        byte[] bytes = await QrPdfRenderer.GenerateQrPdfBytesAsync([new("example payload")], renderSettings,
+            new() { ShowLabels = true }, formatLabel: _ => label);
+        using PdfDocument document = PdfDocument.Open(bytes);
+        Page page = document.GetPage(1);
+
+        Assert.HasCount(selectable ? 1 : 2, page.GetImages());
+        if (selectable)
+            StringAssert.Contains(page.Text, label);
+        else
+            Assert.IsFalse(page.Letters.Any(letter => QrPdfRenderer.RequiresComplexTextLayout(letter.Value)));
+    }
+
+    [TestMethod]
+    [DataRow(0x058F, false)]
+    [DataRow(0x0590, true)]
+    [DataRow(0x05FF, true)]
+    [DataRow(0x0600, true)]
+    [DataRow(0x08FF, true)]
+    [DataRow(0x0900, false)]
+    [DataRow(0xFB1C, false)]
+    [DataRow(0xFB1D, true)]
+    [DataRow(0xFDFF, true)]
+    [DataRow(0xFE00, false)]
+    [DataRow(0xFE70, true)]
+    [DataRow(0xFEFF, true)]
+    [DataRow(0xFF00, false)]
+    [DataRow(0x200D, false)]
+    [DataRow(0x200E, true)]
+    [DataRow(0x200F, true)]
+    [DataRow(0x2010, false)]
+    [DataRow(0x2029, false)]
+    [DataRow(0x202A, true)]
+    [DataRow(0x202E, true)]
+    [DataRow(0x202F, false)]
+    [DataRow(0x2065, false)]
+    [DataRow(0x2066, true)]
+    [DataRow(0x2069, true)]
+    [DataRow(0x206A, false)]
+    [DataRow(0x0041, false)]
+    public void RequiresComplexTextLayoutMatchesBidiAndComplexScriptRanges(int codePoint, bool expected)
+        => Assert.AreEqual(expected, QrPdfRenderer.RequiresComplexTextLayout($"a{(char)codePoint}b"));
+
+    [TestMethod]
     public async Task PdfImagesFollowTopLeftGridOrderAndStayInsideDistinctCellsAsync()
     {
         using QrRenderSettingsSnapshot renderSettings = CreateRenderSettings();

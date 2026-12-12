@@ -3,6 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using Microsoft.Windows.Globalization;
 using Simple_QR_Code_Maker.Activation;
 using Simple_QR_Code_Maker.Contracts.Services;
 using Simple_QR_Code_Maker.Core.Contracts.Services;
@@ -41,10 +42,13 @@ public partial class App : Application
         return service;
     }
 
-    public static WindowEx MainWindow { get; } = new MainWindow();
+    private static readonly Lazy<WindowEx> mainWindow = new(() => new MainWindow());
+
+    public static WindowEx MainWindow => mainWindow.Value;
 
     public App()
     {
+        ConfigurePseudoLocale();
         InitializeComponent();
 
         Host = Microsoft.Extensions.Hosting.Host.
@@ -72,7 +76,7 @@ public partial class App : Application
                 provider.GetRequiredService<IRuntimeEnvironment>(),
                 provider.GetRequiredService<PackagedSettingsStore>(),
                 provider.GetRequiredService<FileSettingsStore>()));
-            services.AddSingleton<IJsonFileStore>(_ => new AtomicJsonFileStore(ApplicationData.Current.LocalFolder.Path));
+            services.AddSingleton<IJsonFileStore>(provider => new AtomicJsonFileStore(GetAppDataFolder(provider)));
             services.AddSingleton<IBrandStore, BrandStore>();
             services.AddSingleton<IHistoryStore>(provider =>
             {
@@ -95,8 +99,8 @@ public partial class App : Application
                 }
                 return new HistoryStore(provider.GetRequiredService<IJsonFileStore>(), legacySettings, TimeProvider.System);
             });
-            services.AddSingleton<IHistoryImageStore>(_ => new HistoryImageStore(
-                Path.Combine(ApplicationData.Current.LocalFolder.Path, "DecodingHistoryImages"), TimeProvider.System));
+            services.AddSingleton<IHistoryImageStore>(provider => new HistoryImageStore(
+                Path.Combine(GetAppDataFolder(provider), "DecodingHistoryImages"), TimeProvider.System));
             services.AddSingleton<IDecodingHistoryStore, DecodingHistoryStore>();
             services.AddSingleton<IThemeSelectorService, ThemeSelectorService>();
             services.AddSingleton<IActivationService, ActivationService>();
@@ -143,6 +147,35 @@ public partial class App : Application
         UnhandledException += App_UnhandledException;
         TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
         AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+    }
+
+    // ApplicationData.Current throws without package identity, so unpackaged runs use the settings folder.
+    private static string GetAppDataFolder(IServiceProvider provider)
+    {
+        IRuntimeEnvironment runtime = provider.GetRequiredService<IRuntimeEnvironment>();
+        if (runtime.IsPackaged)
+            return ApplicationData.Current.LocalFolder.Path;
+
+        LocalSettingsOptions options = provider.GetRequiredService<IOptions<LocalSettingsOptions>>().Value;
+        return SettingsStoragePaths.GetFolder(runtime.LocalApplicationDataPath, options);
+    }
+
+    private static void ConfigurePseudoLocale()
+    {
+#if PSEUDO_LOCALE_ACCENTED
+        ApplicationLanguages.PrimaryLanguageOverride = "qps-ploc";
+#elif PSEUDO_LOCALE_MIRRORED
+        ApplicationLanguages.PrimaryLanguageOverride = "qps-plocm";
+#else
+        if (!RuntimeHelper.IsMSIX)
+            return;
+
+        // Clear only an earlier localization test override from the persisted Windows setting.
+        string language = Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride;
+        if (string.Equals(language, "qps-ploc", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(language, "qps-plocm", StringComparison.OrdinalIgnoreCase))
+            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = string.Empty;
+#endif
     }
 
     private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)

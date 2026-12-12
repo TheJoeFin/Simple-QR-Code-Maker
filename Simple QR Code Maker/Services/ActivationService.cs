@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 
 using Simple_QR_Code_Maker.Activation;
 using Simple_QR_Code_Maker.Contracts.Services;
+using Simple_QR_Code_Maker.Helpers;
 using Simple_QR_Code_Maker.Views;
 
 namespace Simple_QR_Code_Maker.Services;
@@ -23,24 +24,22 @@ public class ActivationService : IActivationService
 
     public async Task ActivateAsync(object activationArgs)
     {
-        // Execute tasks before activation.
-        await InitializeAsync();
+        await _themeSelectorService.InitializeAsync();
 
-        // Set the MainWindow Content.
         if (App.MainWindow.Content == null)
         {
             _shell = App.GetService<ShellPage>();
+            if (_shell is FrameworkElement root)
+                root.FlowDirection = Enum.Parse<FlowDirection>("App_FlowDirection".GetLocalized());
             App.MainWindow.Content = _shell ?? new Frame();
         }
 
-        // Handle activation via ActivationHandlers.
+        if (_shell is ShellPage shellPage)
+            shellPage.ConfigureTitleBar();
+
+        await _themeSelectorService.SetRequestedThemeAsync();
         await HandleActivationAsync(activationArgs);
-
-        // Activate the MainWindow.
         App.MainWindow.Activate();
-
-        // Execute tasks after activation.
-        await StartupAsync();
     }
 
     private async Task HandleActivationAsync(object activationArgs)
@@ -58,15 +57,4 @@ public class ActivationService : IActivationService
         }
     }
 
-    private async Task InitializeAsync()
-    {
-        await _themeSelectorService.InitializeAsync().ConfigureAwait(false);
-        await Task.CompletedTask;
-    }
-
-    private async Task StartupAsync()
-    {
-        await _themeSelectorService.SetRequestedThemeAsync();
-        await Task.CompletedTask;
-    }
 }

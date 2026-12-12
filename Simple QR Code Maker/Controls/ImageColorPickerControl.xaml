@@ -21,7 +21,7 @@
             Click="PickImageButton_Click">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <SymbolIcon Symbol="Pictures" />
-                <TextBlock Text="Pick Image" />
+                <TextBlock x:Uid="ImageColorPickerControl_PickImageText" />
             </StackPanel>
         </Button>
 
@@ -40,6 +40,7 @@
                 Height="200"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
+                FlowDirection="LeftToRight"
                 Stretch="Uniform" />
 
             <!--  Placeholder shown when no image is loaded  -->
@@ -53,9 +54,9 @@
                     <SymbolIcon Symbol="Pictures" />
                 </Viewbox>
                 <TextBlock
+                    x:Uid="ImageColorPickerControl_NoImageLoadedText"
                     HorizontalAlignment="Center"
-                    FontSize="12"
-                    Text="No image loaded" />
+                    FontSize="12" />
             </StackPanel>
 
             <!--  Crosshair overlay: IsHitTestVisible=False so pointer events reach PointerOverlay  -->
@@ -65,6 +66,7 @@
                 Height="200"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
+                FlowDirection="LeftToRight"
                 IsHitTestVisible="False">
 
                 <!--  Dark shadow lines for contrast  -->
@@ -110,6 +112,7 @@
                 Width="280"
                 Height="200"
                 Background="Transparent"
+                FlowDirection="LeftToRight"
                 PointerExited="PointerOverlay_PointerExited"
                 PointerMoved="PointerOverlay_PointerMoved"
                 PointerPressed="PointerOverlay_PointerPressed" />
@@ -136,9 +139,9 @@
             Spacing="6"
             Visibility="Collapsed">
             <TextBlock
+                x:Uid="ImageColorPickerControl_SuggestedColorsText"
                 FontSize="12"
-                FontWeight="SemiBold"
-                Text="Suggested colors" />
+                FontWeight="SemiBold" />
             <StackPanel
                 x:Name="SwatchRow"
                 Orientation="Horizontal"

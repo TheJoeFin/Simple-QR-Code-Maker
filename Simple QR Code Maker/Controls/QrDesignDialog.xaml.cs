@@ -40,6 +40,9 @@ public sealed partial class QrDesignDialog : ContentDialog
     private bool loadingPreviews;
     private ObservableCollection<BarcodeImageItem>? previewItems;
     private XamlRoot? dialogRoot;
+    private readonly QrModuleStyle[] moduleStyles = Enum.GetValues<QrModuleStyle>();
+    private readonly QrEyeStyle[] eyeStyles = Enum.GetValues<QrEyeStyle>();
+    private readonly QrCaptionIcon[] captionIcons = Enum.GetValues<QrCaptionIcon>();
 
     public ObservableCollection<QrDesignGalleryItem> Presets { get; } = [];
     public ObservableCollection<QrDesignGalleryItem> Frames { get; } = [];
@@ -50,12 +53,15 @@ public sealed partial class QrDesignDialog : ContentDialog
     {
         ViewModel = viewModel;
         InitializeComponent();
-        ModuleCombo.ItemsSource = Enum.GetValues<QrModuleStyle>();
-        EyeCombo.ItemsSource = Enum.GetValues<QrEyeStyle>();
-        IconCombo.ItemsSource = Enum.GetValues<QrCaptionIcon>();
-        LabelSourceCombo.ItemsSource = new[] { "Manual text", "Content summary" };
-        CaptionSuggestionCombo.ItemsSource = new[] { "Scan Me", "Join Wi-Fi", "Save my contact", "View the menu", "Get tickets", "Say hello!" };
+        ModuleCombo.ItemsSource = LocalizeChoices(moduleStyles, "Design_Module");
+        EyeCombo.ItemsSource = LocalizeChoices(eyeStyles, "Design_Eye");
+        IconCombo.ItemsSource = LocalizeChoices(captionIcons, "Design_Icon");
+        LabelSourceCombo.ItemsSource = new[] { "Design_LabelManualText".GetLocalized(), "Design_LabelContentSummary".GetLocalized() };
+        CaptionSuggestionCombo.ItemsSource = new[] { "Design_CaptionScanMe".GetLocalized(), "Design_CaptionJoinWifi".GetLocalized(), "Design_CaptionContact".GetLocalized(), "Design_CaptionViewMenu".GetLocalized(), "Design_CaptionTickets".GetLocalized(), "Design_CaptionSayHello".GetLocalized() };
     }
+
+    private static string[] LocalizeChoices<T>(IEnumerable<T> values, string prefix)
+        => [.. values.Select(value => $"{prefix}_{value}".GetLocalized())];
 
     private async void DesignDialog_Opened(ContentDialog sender, ContentDialogOpenedEventArgs args)
     {
@@ -89,7 +95,7 @@ public sealed partial class QrDesignDialog : ContentDialog
                 }
                 else if (frame is QrFramePresetOption frameOption)
                 {
-                    item = new(frameOption.Preset == QrFramePreset.None ? "No frame" : frameOption.ShortDescription,
+                    item = new(frameOption.Preset == QrFramePreset.None ? "Design_NoFrame".GetLocalized() : frameOption.ShortDescription,
                         frameOption.Description, image, null, frameOption.Preset);
                     Frames.Add(item);
                 }
@@ -105,7 +111,7 @@ public sealed partial class QrDesignDialog : ContentDialog
             Presets.Clear();
             Frames.Clear();
             Debug.WriteLine($"Unable to generate QR design previews: {exception}");
-            PreviewError.Message = "Close and reopen Design to try loading previews again.";
+            PreviewError.Message = "Design_PreviewErrorHelp".GetLocalized();
             PreviewError.IsOpen = true;
         }
         finally
@@ -153,10 +159,10 @@ public sealed partial class QrDesignDialog : ContentDialog
     private static List<(QrDesignPreset? Design, QrFramePresetOption? Frame, byte[] Png)> BuildPreviews()
     {
         List<(QrDesignPreset?, QrFramePresetOption?, byte[])> previews = [];
-        foreach (QrDesignPreset design in QrDesignPresetCatalog.All)
+        foreach (QrDesignPreset design in QrDesignPresetCatalog.All.Select(LocalizedDisplay.DesignPreset))
             previews.Add((design, null, RenderThumbnail(design.Frame, design.Caption, design.Appearance, design.Foreground, design.Background)));
 
-        foreach (QrFramePresetOption frame in QrFramePresetCatalog.All)
+        foreach (QrFramePresetOption frame in QrFramePresetCatalog.All.Select(option => LocalizedDisplay.FrameOption(option.Preset)))
             previews.Add((null, frame, RenderThumbnail(frame.Preset, frame.DefaultText,
                 new() { FrameAccent = Windows.UI.Color.FromArgb(255, 137, 112, 211) },
                 Windows.UI.Color.FromArgb(255, 30, 25, 45), Windows.UI.Color.FromArgb(255, 255, 255, 255))));
@@ -190,9 +196,9 @@ public sealed partial class QrDesignDialog : ContentDialog
         updatingSelection = true;
         try
         {
-            ModuleCombo.SelectedItem = viewModel.ModuleStyle;
-            EyeCombo.SelectedItem = viewModel.EyeStyle;
-            IconCombo.SelectedItem = viewModel.CaptionIcon;
+            ModuleCombo.SelectedIndex = Array.IndexOf(moduleStyles, viewModel.ModuleStyle);
+            EyeCombo.SelectedIndex = Array.IndexOf(eyeStyles, viewModel.EyeStyle);
+            IconCombo.SelectedIndex = Array.IndexOf(captionIcons, viewModel.CaptionIcon);
             LabelSourceCombo.SelectedIndex = (int)viewModel.FrameTextSource;
             FrameGrid.SelectedItem = Frames.FirstOrDefault(item => item.Frame == viewModel.FramePreset);
             PresetGrid.SelectedItem = Presets.FirstOrDefault(item => item.Design is QrDesignPreset design
@@ -227,25 +233,25 @@ public sealed partial class QrDesignDialog : ContentDialog
     private void FrameGrid_SelectionChanged(object sender, SelectionChangedEventArgs args)
     {
         if (!updatingSelection && FrameGrid.SelectedItem is QrDesignGalleryItem item)
-            ViewModel.SelectFramePresetCommand.Execute(QrFramePresetCatalog.GetOption(item.Frame));
+            ViewModel.SelectFramePresetCommand.Execute(LocalizedDisplay.FrameOption(item.Frame));
     }
 
     private void ModuleCombo_SelectionChanged(object sender, SelectionChangedEventArgs args)
     {
-        if (!updatingSelection && ModuleCombo.SelectedItem is QrModuleStyle style)
-            ViewModel.ModuleStyle = style;
+        if (!updatingSelection && ModuleCombo.SelectedIndex >= 0)
+            ViewModel.ModuleStyle = moduleStyles[ModuleCombo.SelectedIndex];
     }
 
     private void EyeCombo_SelectionChanged(object sender, SelectionChangedEventArgs args)
     {
-        if (!updatingSelection && EyeCombo.SelectedItem is QrEyeStyle style)
-            ViewModel.EyeStyle = style;
+        if (!updatingSelection && EyeCombo.SelectedIndex >= 0)
+            ViewModel.EyeStyle = eyeStyles[EyeCombo.SelectedIndex];
     }
 
     private void IconCombo_SelectionChanged(object sender, SelectionChangedEventArgs args)
     {
-        if (!updatingSelection && IconCombo.SelectedItem is QrCaptionIcon icon)
-            ViewModel.CaptionIcon = icon;
+        if (!updatingSelection && IconCombo.SelectedIndex >= 0)
+            ViewModel.CaptionIcon = captionIcons[IconCombo.SelectedIndex];
     }
 
     private void LabelSourceCombo_SelectionChanged(object sender, SelectionChangedEventArgs args)
@@ -285,7 +291,7 @@ public sealed partial class QrDesignDialog : ContentDialog
         {
             AutomationProperties.SetName(args.ItemContainer, item.Name);
             AutomationProperties.SetAutomationId(args.ItemContainer,
-                item.Design is not null ? $"DesignPreset_{item.Name.Replace(" ", "")}" : $"Frame_{item.Frame}");
+                item.Design is not null ? $"DesignPreset_{item.Design.Id}" : $"Frame_{item.Frame}");
         }
     }
 
