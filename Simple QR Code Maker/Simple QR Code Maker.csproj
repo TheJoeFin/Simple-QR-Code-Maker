@@ -182,6 +182,16 @@
       <AppxPackageDir Condition="'$(AppxPackageDir)' == ''">AppPackages\pseudo\$(PseudoBuildFlavor)\</AppxPackageDir>
     </PropertyGroup>
 
+    <!-- Native AOT emits a native "<assembly>.pdb" into native\ and the managed one beside the exe; both
+         map to the same package path (APPX1101). Keep the native symbols, drop the managed duplicate. -->
+    <Target Name="RemoveDuplicateManagedPdbFromPackage" BeforeTargets="_ComputeAppxPackagePayload" Condition="'$(PublishAot)' == 'true'">
+      <ItemGroup>
+        <_ManagedDuplicatePdb Include="@(PackagingOutputs)"
+                              Condition="'%(Extension)' == '.pdb' And !$([System.String]::Copy('%(FullPath)').Contains('\native\'))" />
+        <PackagingOutputs Remove="@(_ManagedDuplicatePdb)" />
+      </ItemGroup>
+    </Target>
+
     <Target Name="CheckPseudoLocaleResources" BeforeTargets="PrepareForBuild" Condition="'$(IncludePseudoLocales)' == 'true' Or '$(PseudoLocale)' != ''">
       <Error Condition="'$(Configuration)' != 'Debug'" Text="Pseudo locales are only supported for Debug builds." />
       <Error Condition="'$(IncludePseudoLocales)' != 'true'" Text="PseudoLocale cannot be combined with IncludePseudoLocales=false." />
