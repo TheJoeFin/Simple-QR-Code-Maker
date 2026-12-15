@@ -21,7 +21,7 @@
             MinWidth="460"
             Padding="0,0,12,0">
             <StackPanel HorizontalAlignment="Stretch" Spacing="12">
-                <TextBlock x:Uid="VCardBuilderDialog_StartWithTheCommonContactText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Uid="VCardBuilderDialog_StartWithTheCommonContactText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
                 <TextBox
                     x:Name="FormattedNameTextBox"
@@ -67,7 +67,7 @@
 
                 <TextBox x:Uid="VCardBuilderDialog_TitleTextBox" Text="{x:Bind ViewModel.JobTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-                <TextBox x:Uid="VCardBuilderDialog_MobilePhoneTextBox" Text="{x:Bind ViewModel.MobilePhone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBox x:Uid="VCardBuilderDialog_MobilePhoneTextBox" FlowDirection="LeftToRight" Text="{x:Bind ViewModel.MobilePhone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <TextBox x:Uid="VCardBuilderDialog_EmailTextBox" Text="{x:Bind ViewModel.Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
@@ -135,7 +135,7 @@
                                 <SymbolIcon Symbol="Delete" />
                             </HyperlinkButton>
                         </Grid>
-                        <TextBox x:Uid="VCardBuilderDialog_15550101TextBox" Text="{x:Bind ViewModel.WorkPhone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox x:Uid="VCardBuilderDialog_15550101TextBox" FlowDirection="LeftToRight" Text="{x:Bind ViewModel.WorkPhone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
                 </Border>
 
@@ -166,7 +166,7 @@
                                 <SymbolIcon Symbol="Delete" />
                             </HyperlinkButton>
                         </Grid>
-                        <TextBox x:Uid="VCardBuilderDialog_15550102TextBox" Text="{x:Bind ViewModel.HomePhone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox x:Uid="VCardBuilderDialog_15550102TextBox" FlowDirection="LeftToRight" Text="{x:Bind ViewModel.HomePhone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
                 </Border>
 

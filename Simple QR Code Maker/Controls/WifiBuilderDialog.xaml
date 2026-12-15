@@ -21,7 +21,7 @@
             MinWidth="420"
             Padding="0,0,12,0">
             <StackPanel HorizontalAlignment="Stretch" Spacing="12">
-                <TextBlock x:Uid="WifiBuilderDialog_CreateAQRCodeThatText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Uid="WifiBuilderDialog_CreateAQRCodeThatText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
                 <TextBox
                     x:Name="SsidTextBox"

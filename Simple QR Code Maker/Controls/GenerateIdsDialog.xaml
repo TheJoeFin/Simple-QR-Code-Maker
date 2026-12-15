@@ -22,7 +22,7 @@
             MinWidth="420"
             Padding="0,0,12,0">
             <StackPanel HorizontalAlignment="Stretch" Spacing="12">
-                <TextBlock x:Uid="GenerateIdsDialog_GenerateOneRandomIDPerText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Uid="GenerateIdsDialog_GenerateOneRandomIDPerText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
                 <NumberBox
                     x:Name="CountNumberBox"
@@ -62,7 +62,7 @@
                         x:Uid="GenerateIdsDialog_PreviewText"
                         FontSize="14"
                         FontWeight="SemiBold" />
-                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.PreviewDescription, Mode=OneWay}" />
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.PreviewDescription, Mode=OneWay}" TextWrapping="Wrap" />
                     <TextBox
                         MinHeight="112"
                         AcceptsReturn="True"

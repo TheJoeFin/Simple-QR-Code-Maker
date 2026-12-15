@@ -161,7 +161,7 @@
                                                     Spacing="10">
                                                     <controls:IconAndTextButton
                                                         x:Uid="DecodingPage_OpenFilesIconAndTextButton"
-                                                        Width="140"
+                                                        MinWidth="140"
                                                         Command="{x:Bind ViewModel.OpenNewFileCommand}"
                                                         IsEnabled="{x:Bind ViewModel.OpenNewFileCommand.IsRunning, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                                                         Visibility="{x:Bind ViewModel.HasImage, Mode=OneWay, ConverterParameter=true, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -171,7 +171,7 @@
                                                     </controls:IconAndTextButton>
                                                     <controls:IconAndTextButton
                                                         x:Uid="DecodingPage_OpenFolderIconAndTextButton"
-                                                        Width="150"
+                                                        MinWidth="150"
                                                         Command="{x:Bind ViewModel.OpenFolderCommand}"
                                                         IsEnabled="{x:Bind ViewModel.OpenFolderCommand.IsRunning, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                                                         Visibility="{x:Bind ViewModel.HasImage, Mode=OneWay, ConverterParameter=true, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -187,7 +187,7 @@
                                                     Spacing="10">
                                                     <controls:IconAndTextButton
                                                         x:Uid="DecodingPage_PasteIconAndTextButton"
-                                                        Width="85"
+                                                        MinWidth="85"
                                                         Click="PasteImageButton_Click"
                                                         IsEnabled="{x:Bind ViewModel.CanPasteImage, Mode=OneWay}">
                                                         <controls:IconAndTextButton.IconSource>
@@ -196,7 +196,7 @@
                                                     </controls:IconAndTextButton>
                                                     <controls:IconAndTextButton
                                                         x:Uid="DecodingPage_CameraIconAndTextButton"
-                                                        Width="110"
+                                                        MinWidth="110"
                                                         Command="{x:Bind ViewModel.CapturePhotoCommand}"
                                                         IsEnabled="{x:Bind ViewModel.CapturePhotoCommand.IsRunning, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}">
                                                         <controls:IconAndTextButton.IconSource>
@@ -205,7 +205,7 @@
                                                     </controls:IconAndTextButton>
                                                     <controls:IconAndTextButton
                                                         x:Uid="DecodingPage_SnipIconAndTextButton"
-                                                        Width="85"
+                                                        MinWidth="85"
                                                         Command="{x:Bind ViewModel.LaunchSnippingToolCommand}"
                                                         IsEnabled="{x:Bind ViewModel.LaunchSnippingToolCommand.IsRunning, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}">
                                                         <controls:IconAndTextButton.IconSource>

@@ -14,6 +14,7 @@ using Simple_QR_Code_Maker.Services;
 using Simple_QR_Code_Maker.ViewModels;
 using Simple_QR_Code_Maker.Views;
 using System.Diagnostics;
+using System.Globalization;
 using Windows.Storage;
 
 namespace Simple_QR_Code_Maker;
@@ -49,6 +50,7 @@ public partial class App : Application
     public App()
     {
         ConfigurePseudoLocale();
+        ApplyUiCultureFromLanguageOverride();
         InitializeComponent();
 
         Host = Microsoft.Extensions.Hosting.Host.
@@ -158,6 +160,30 @@ public partial class App : Application
 
         LocalSettingsOptions options = provider.GetRequiredService<IOptions<LocalSettingsOptions>>().Value;
         return SettingsStoragePaths.GetFolder(runtime.LocalApplicationDataPath, options);
+    }
+
+    // The language picker only sets PrimaryLanguageOverride, so Humanizer and other .NET formatting
+    // would otherwise keep following the Windows language. Mirror the override into the .NET UI culture.
+    private static void ApplyUiCultureFromLanguageOverride()
+    {
+        if (!RuntimeHelper.IsMSIX)
+            return;
+
+        try
+        {
+            string language = ApplicationLanguages.PrimaryLanguageOverride;
+            if (string.IsNullOrEmpty(language)
+                || language.StartsWith("qps", StringComparison.OrdinalIgnoreCase))
+                return;
+
+            CultureInfo culture = CultureInfo.GetCultureInfo(language);
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+            CultureInfo.CurrentUICulture = culture;
+        }
+        catch (CultureNotFoundException ex)
+        {
+            Debug.WriteLine($"UI culture override ignored: {ex.Message}");
+        }
     }
 
     private static void ConfigurePseudoLocale()
