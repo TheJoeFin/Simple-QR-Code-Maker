@@ -12,6 +12,9 @@ public partial class FolderFileItem : ObservableObject
 
     public string FileName => File.Name;
 
+    // Screen-reader name for the folder-pane row; the file name is user content.
+    public string AutomationName => FileName;
+
     public ObservableCollection<DecodingImageItem> CutOuts { get; } = [];
 
     [ObservableProperty]

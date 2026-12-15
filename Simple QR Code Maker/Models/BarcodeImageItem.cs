@@ -70,6 +70,9 @@ public partial class BarcodeImageItem : ObservableRecipient
 
     public string CommonBrandName => CommonBrand?.Name ?? string.Empty;
 
+    /// <summary>Screen-reader name for the preview image: what it is plus the text it encodes.</summary>
+    public string AutomationName => "Preview_QrCodeAutomationName".FormatLocalized(CodeAsText);
+
     public Uri? CommonBrandLogoUri => CommonBrand is CommonBrandPreset brand
         ? new Uri(brand.LogoPath)
         : null;

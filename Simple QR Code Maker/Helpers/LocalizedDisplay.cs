@@ -38,6 +38,29 @@ public static class LocalizedDisplay
     public static string DecodedCountSuffix(IReadOnlyList<string> texts)
         => texts.Count > 1 ? "Read_HistoryAdditionalCodes".FormatLocalized(texts.Count - 1) : string.Empty;
 
+    /// <summary>
+    /// Screen-reader name for a generation-history row. Lives here, not on <see cref="HistoryItem"/>,
+    /// because the model is in the headless Windows project, which has no .resw access.
+    /// </summary>
+    public static string HistoryAutomationName(string content, QrContentKind kind, string brandLabel, string savedDate)
+        => JoinForScreenReader(ContentText(content, kind), ContentKindName(kind), brandLabel, savedDate);
+
+    /// <summary>Screen-reader name for a decoding-history row; see <see cref="HistoryAutomationName"/>.</summary>
+    public static string DecodingHistoryAutomationName(DecodingSourceKind kind, string? path, IReadOnlyList<string> texts, string savedDate)
+        => JoinForScreenReader(
+            DecodingSourceName(kind, path),
+            FirstDecodedText(texts) + DecodedCountSuffix(texts),
+            savedDate);
+
+    /// <summary>
+    /// Joins name parts with the UI culture's list separator ("," in English, "،" in Arabic, "、" in
+    /// Japanese) so a row reads as one phrase, skipping parts that are empty.
+    /// </summary>
+    public static string JoinForScreenReader(params string?[] parts)
+        => string.Join(
+            CultureInfo.CurrentUICulture.TextInfo.ListSeparator + " ",
+            parts.Where(part => !string.IsNullOrWhiteSpace(part)));
+
     public static string FrameDescription(QrFramePreset? preset)
         => preset.HasValue ? FrameOption(preset.Value).Description : string.Empty;
 
