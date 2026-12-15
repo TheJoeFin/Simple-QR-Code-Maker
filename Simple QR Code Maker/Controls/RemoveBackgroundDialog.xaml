@@ -59,6 +59,7 @@
                     MaxWidth="200"
                     MaxHeight="200"
                     FlowDirection="LeftToRight"
+                    x:Uid="RemoveBackgroundDialog_OriginalImage"
                     Source="{x:Bind ViewModel.OriginalImageSource, Mode=OneWay}"
                     Stretch="Uniform" />
             </Border>
@@ -76,6 +77,7 @@
                         MaxWidth="200"
                         MaxHeight="200"
                         FlowDirection="LeftToRight"
+                        x:Uid="RemoveBackgroundDialog_ResultImage"
                         Source="{x:Bind ViewModel.ResultImageSource, Mode=OneWay}"
                         Stretch="Uniform" />
                     <ProgressRing

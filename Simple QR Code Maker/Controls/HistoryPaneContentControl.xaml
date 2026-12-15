@@ -9,6 +9,7 @@
     xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
     xmlns:local="using:Simple_QR_Code_Maker.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:helpers="using:Simple_QR_Code_Maker.Helpers"
     xmlns:models="using:Simple_QR_Code_Maker.Models"
     x:Name="Root"
     mc:Ignorable="d">
@@ -28,13 +29,13 @@
             VerticalAlignment="Center"
             Style="{StaticResource SubtitleTextBlockStyle}" />
         <HyperlinkButton
-            x:Uid="HistoryPaneContentControl_SaveCurrentQRCodeToHyperlinkButton"
+            x:Uid="HistoryPaneContentControl_SaveCurrentQRCodeToHyperlinkButton" AutomationProperties.LabeledBy="{Binding ElementName=SaveToHistoryLabel}"
             HorizontalAlignment="Right"
             Command="{x:Bind ViewModel.SaveCurrentStateToHistoryCommand}"
             IsEnabled="{x:Bind ViewModel.CanSaveImage, Mode=OneWay}">
             <StackPanel Orientation="Horizontal" Spacing="6">
                 <SymbolIcon Symbol="Save" />
-                <TextBlock x:Uid="HistoryPaneContentControl_SaveToHistoryText" />
+                <TextBlock x:Name="SaveToHistoryLabel" x:Uid="HistoryPaneContentControl_SaveToHistoryText" />
             </StackPanel>
         </HyperlinkButton>
         <TextBlock
@@ -65,7 +66,7 @@
             </ListView.ItemContainerTransitions>
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="models:HistoryItem">
-                    <local:HistoryRowItem Data="{x:Bind}">
+                    <local:HistoryRowItem AutomationProperties.Name="{x:Bind helpers:LocalizedDisplay.HistoryAutomationName(CodesContent, ContentKind, CommonBrandLabel, SaveDateAsString)}" Data="{x:Bind}">
                         <local:HistoryRowItem.ContextFlyout>
                             <MenuFlyout>
                                 <MenuFlyoutItem x:Uid="HistoryPaneContentControl_RemoveMenuItem" Click="RemoveHistoryItem_Click">

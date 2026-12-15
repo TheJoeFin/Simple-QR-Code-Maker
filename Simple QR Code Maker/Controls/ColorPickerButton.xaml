@@ -14,7 +14,10 @@
     <UserControl.Resources>
         <converters:ColorToBrushConverter x:Key="ColorToBrush" />
         <DataTemplate x:Key="ColorPickerListItemTemplate" x:DataType="models:ColorPickerListItem">
-            <Grid Padding="8,6" ToolTipService.ToolTip="{x:Bind Label}">
+            <Grid
+                Padding="8,6"
+                AutomationProperties.Name="{x:Bind Label}"
+                ToolTipService.ToolTip="{x:Bind Label}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -37,7 +40,7 @@
         </DataTemplate>
     </UserControl.Resources>
 
-    <Button x:Name="PickerButton" Width="48">
+    <Button x:Name="PickerButton" x:Uid="ColorPickerButton_PickerButton" Width="48">
         <Button.Flyout>
             <Flyout x:Name="PickerFlyout" Placement="Bottom">
                 <StackPanel Spacing="10">
@@ -72,6 +75,7 @@
                     <Grid>
                         <ColorPicker
                             x:Name="ColorModePanel"
+                            x:Uid="ColorPickerButton_ColorPicker"
                             ColorChanged="OnColorPickerColorChanged"
                             ColorSpectrumShape="Ring"
                             IsAlphaEnabled="True"
@@ -162,6 +166,7 @@
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <Button
                                 x:Name="PasteClipboardColorButton"
+                                x:Uid="ColorPickerButton_PasteClipboardColorButton"
                                 MinWidth="0"
                                 Padding="8,4"
                                 Click="PasteClipboardColorButton_Click"

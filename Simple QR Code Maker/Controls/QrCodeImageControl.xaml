@@ -21,6 +21,7 @@
             Width="300"
             Height="300"
             AutomationProperties.AutomationId="QrCodePreview"
+            AutomationProperties.Name="{x:Bind Data.AutomationName, Mode=OneWay}"
             CanDrag="True"
             DragStarting="QrCodeImage_DragStarting"
             FlowDirection="LeftToRight"

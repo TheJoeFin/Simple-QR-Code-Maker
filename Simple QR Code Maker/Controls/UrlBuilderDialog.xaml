@@ -29,13 +29,13 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Button
-                        x:Uid="UrlBuilderDialog_GoToThePreviousLineButton"
+                        x:Uid="UrlBuilderDialog_GoToThePreviousLineButton" AutomationProperties.LabeledBy="{Binding ElementName=PreviousLabel}"
                         Grid.Column="0"
                         Command="{x:Bind ViewModel.GoToPreviousLineCommand}"
                         IsEnabled="{x:Bind ViewModel.CanGoPrevious, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <SymbolIcon Symbol="Back" />
-                            <TextBlock x:Uid="UrlBuilderDialog_PreviousText" />
+                            <TextBlock x:Name="PreviousLabel" x:Uid="UrlBuilderDialog_PreviousText" />
                         </StackPanel>
                     </Button>
                     <TextBlock
@@ -45,13 +45,13 @@
                         FontWeight="SemiBold"
                         Text="{x:Bind ViewModel.CurrentLineLabel, Mode=OneWay}" />
                     <Button
-                        x:Uid="UrlBuilderDialog_GoToTheNextLineButton"
+                        x:Uid="UrlBuilderDialog_GoToTheNextLineButton" AutomationProperties.LabeledBy="{Binding ElementName=NextLabel}"
                         Grid.Column="2"
                         HorizontalAlignment="Right"
                         Command="{x:Bind ViewModel.GoToNextLineCommand}"
                         IsEnabled="{x:Bind ViewModel.CanGoNext, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <TextBlock x:Uid="UrlBuilderDialog_NextText" />
+                            <TextBlock x:Name="NextLabel" x:Uid="UrlBuilderDialog_NextText" />
                             <SymbolIcon Symbol="Forward" />
                         </StackPanel>
                     </Button>
@@ -75,12 +75,12 @@
                         FontSize="14"
                         FontWeight="SemiBold" />
                     <Button
-                        x:Uid="UrlBuilderDialog_AddAQueryParameterButton"
+                        x:Uid="UrlBuilderDialog_AddAQueryParameterButton" AutomationProperties.LabeledBy="{Binding ElementName=AddParameterLabel}"
                         HorizontalAlignment="Left"
                         Command="{x:Bind ViewModel.AddQueryParameterCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <SymbolIcon Symbol="Add" />
-                            <TextBlock x:Uid="UrlBuilderDialog_AddParameterText" />
+                            <TextBlock x:Name="AddParameterLabel" x:Uid="UrlBuilderDialog_AddParameterText" />
                         </StackPanel>
                     </Button>
 

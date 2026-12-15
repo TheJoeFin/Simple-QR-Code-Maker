@@ -290,7 +290,7 @@
                                 <ItemsControl ItemsSource="{x:Bind ViewModel.SafeRedirectorDomains, Mode=OneWay}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate x:DataType="x:String">
-                                            <Grid ColumnSpacing="12">
+                                            <Grid AutomationProperties.Name="{x:Bind}" ColumnSpacing="12">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
@@ -361,6 +361,7 @@
                         Maximum="5"
                         Minimum=".35"
                         StepFrequency="0.1"
+                        x:Uid="SettingsPage_MaxScanDistanceSlider"
                         Value="{x:Bind ViewModel.MinSizeScanDistanceScaleFactor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 </settingsControls:SettingsCard>
 
@@ -374,6 +375,7 @@
                         Maximum="10"
                         Minimum="0"
                         StepFrequency="1"
+                        x:Uid="SettingsPage_QrPaddingSlider"
                         Value="{x:Bind ViewModel.QrPaddingModules, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 </settingsControls:SettingsCard>
 
@@ -494,19 +496,19 @@
                             <settingsControls:SettingsCard.HeaderIcon>
                                 <FontIcon Glyph="&#xE713;" />
                             </settingsControls:SettingsCard.HeaderIcon>
-                            <CheckBox IsChecked="{x:Bind ViewModel.ExportIncludeSettings, Mode=TwoWay}" />
+                            <CheckBox x:Uid="SettingsPage_IncludeSettingsCheckBox" IsChecked="{x:Bind ViewModel.ExportIncludeSettings, Mode=TwoWay}" />
                         </settingsControls:SettingsCard>
                         <settingsControls:SettingsCard x:Uid="SettingsPage_IncludeBrandsSettingsCard">
                             <settingsControls:SettingsCard.HeaderIcon>
                                 <FontIcon Glyph="&#xE8F9;" />
                             </settingsControls:SettingsCard.HeaderIcon>
-                            <CheckBox IsChecked="{x:Bind ViewModel.ExportIncludeBrands, Mode=TwoWay}" />
+                            <CheckBox x:Uid="SettingsPage_IncludeBrandsCheckBox" IsChecked="{x:Bind ViewModel.ExportIncludeBrands, Mode=TwoWay}" />
                         </settingsControls:SettingsCard>
                         <settingsControls:SettingsCard x:Uid="SettingsPage_IncludeHistorySettingsCard">
                             <settingsControls:SettingsCard.HeaderIcon>
                                 <FontIcon Glyph="&#xE81C;" />
                             </settingsControls:SettingsCard.HeaderIcon>
-                            <CheckBox IsChecked="{x:Bind ViewModel.ExportIncludeHistory, Mode=TwoWay}" />
+                            <CheckBox x:Uid="SettingsPage_IncludeHistoryCheckBox" IsChecked="{x:Bind ViewModel.ExportIncludeHistory, Mode=TwoWay}" />
                         </settingsControls:SettingsCard>
                     </settingsControls:SettingsExpander.Items>
                 </settingsControls:SettingsExpander>

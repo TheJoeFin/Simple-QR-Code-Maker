@@ -17,11 +17,12 @@
         <!--  Pick image button  -->
         <Button
             x:Name="PickImageButton"
+            AutomationProperties.LabeledBy="{Binding ElementName=PickImageLabel}"
             HorizontalAlignment="Left"
             Click="PickImageButton_Click">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <SymbolIcon Symbol="Pictures" />
-                <TextBlock x:Uid="ImageColorPickerControl_PickImageText" />
+                <TextBlock x:Name="PickImageLabel" x:Uid="ImageColorPickerControl_PickImageText" />
             </StackPanel>
         </Button>
 
@@ -36,6 +37,7 @@
             <!--  Image displayed with Stretch=Uniform  -->
             <Image
                 x:Name="PreviewImage"
+                x:Uid="ImageColorPickerControl_PreviewImage"
                 Width="280"
                 Height="200"
                 HorizontalAlignment="Center"

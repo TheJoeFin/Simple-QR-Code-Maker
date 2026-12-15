@@ -42,6 +42,7 @@
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="models:BrandItem">
                                 <local:BrandRowItem
+                                    AutomationProperties.Name="{x:Bind Name}"
                                     Background="Transparent"
                                     Data="{x:Bind}"
                                     DeleteRequested="BrandRowItem_DeleteRequested"
@@ -58,11 +59,12 @@
                         Visibility="{x:Bind ViewModel.BrandItems.Count, Converter={StaticResource EmptyCollectionToVisibility}, Mode=OneWay}" />
                     <Button
                         HorizontalAlignment="Stretch"
+                        AutomationProperties.LabeledBy="{Binding ElementName=SaveAsBrandLabel}"
                         Click="ToggleNewBrandForm_Click"
                         Visibility="{x:Bind ViewModel.IsNewBrandFormVisible, Converter={StaticResource BoolToVisibility}, ConverterParameter=True, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <SymbolIcon Symbol="Add" />
-                            <TextBlock x:Uid="BrandManagementControl_SaveAsBrandText" />
+                            <TextBlock x:Name="SaveAsBrandLabel" x:Uid="BrandManagementControl_SaveAsBrandText" />
                         </StackPanel>
                     </Button>
                     <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.IsNewBrandFormVisible, Converter={StaticResource BoolToVisibility}, Mode=OneWay}">
@@ -92,20 +94,22 @@
                         </StackPanel>
                         <Button
                             HorizontalAlignment="Stretch"
+                            AutomationProperties.LabeledBy="{Binding ElementName=SaveBrandLabel}"
                             Command="{x:Bind ViewModel.CreateNewBrandCommand}"
                             Style="{StaticResource AccentButtonStyle}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <SymbolIcon Symbol="Save" />
-                                <TextBlock x:Uid="BrandManagementControl_SaveBrandText" />
+                                <TextBlock x:Name="SaveBrandLabel" x:Uid="BrandManagementControl_SaveBrandText" />
                             </StackPanel>
                         </Button>
                     </StackPanel>
                     <HyperlinkButton
                         Padding="0"
+                        AutomationProperties.LabeledBy="{Binding ElementName=LearnMoreLabel}"
                         Click="LearnMoreAboutBrands_Click"
                         FontSize="12"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                        <TextBlock x:Uid="BrandManagementControl_LearnMoreAboutBrandsText" />
+                        <TextBlock x:Name="LearnMoreLabel" x:Uid="BrandManagementControl_LearnMoreAboutBrandsText" />
                     </HyperlinkButton>
                 </StackPanel>
             </Flyout>

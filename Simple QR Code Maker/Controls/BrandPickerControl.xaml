@@ -17,7 +17,7 @@
     </UserControl.Resources>
 
     <DropDownButton
-        x:Uid="BrandPickerControl_SelectBrandDropDownButton"
+        x:Uid="BrandPickerControl_SelectBrandDropDownButton" AutomationProperties.LabeledBy="{Binding ElementName=SelectBrandLabel}"
         Height="36"
         MinWidth="212"
         HorizontalAlignment="Center"
@@ -42,7 +42,7 @@
                 </StackPanel>
 
                 <TextBlock
-                    x:Uid="BrandPickerControl_SelectABrandText"
+                    x:Name="SelectBrandLabel" x:Uid="BrandPickerControl_SelectABrandText"
                     VerticalAlignment="Center"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Visibility="{x:Bind ViewModel.SelectedBrand, Mode=OneWay, Converter={StaticResource NullToVisibility}, ConverterParameter=Inverted}" />
@@ -66,6 +66,7 @@
                     <ListView.ItemTemplate>
                         <DataTemplate x:DataType="models:BrandItem">
                             <local:BrandRowItem
+                                AutomationProperties.Name="{x:Bind Name}"
                                 Data="{x:Bind}"
                                 DeleteRequested="BrandRowItem_DeleteRequested"
                                 EditRequested="BrandRowItem_EditRequested"

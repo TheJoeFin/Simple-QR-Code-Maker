@@ -85,7 +85,7 @@
                                     </Grid.ColumnDefinitions>
 
                                     <Button
-                                        x:Uid="AdvancedToolsUserControl_ConvertTheImageToGrayscaleButton"
+                                        x:Uid="AdvancedToolsUserControl_ConvertTheImageToGrayscaleButton" AutomationProperties.LabeledBy="{Binding ElementName=GrayscaleLabel}"
                                         Grid.Column="0"
                                         Width="360"
                                         HorizontalAlignment="Stretch"
@@ -94,12 +94,12 @@
                                         IsEnabled="{x:Bind ViewModel.IsProcessing, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE790;" />
-                                            <TextBlock x:Uid="AdvancedToolsUserControl_GrayscaleText" TextWrapping="Wrap" />
+                                            <TextBlock x:Name="GrayscaleLabel" x:Uid="AdvancedToolsUserControl_GrayscaleText" TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Button>
 
                                     <Button
-                                        x:Uid="AdvancedToolsUserControl_InvertImageColorsWhenTheButton"
+                                        x:Uid="AdvancedToolsUserControl_InvertImageColorsWhenTheButton" AutomationProperties.LabeledBy="{Binding ElementName=InvertLabel}"
                                         Grid.Column="1"
                                         HorizontalAlignment="Stretch"
                                         HorizontalContentAlignment="Left"
@@ -107,7 +107,7 @@
                                         IsEnabled="{x:Bind ViewModel.IsProcessing, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE771;" />
-                                            <TextBlock x:Uid="AdvancedToolsUserControl_InvertText" TextWrapping="Wrap" />
+                                            <TextBlock x:Name="InvertLabel" x:Uid="AdvancedToolsUserControl_InvertText" TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Button>
                                 </Grid>
@@ -203,7 +203,7 @@
 
                             <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_ApplyQuickFixesSettingsCard">
                                 <Button
-                                    x:Uid="AdvancedToolsUserControl_ApplyTheCurrentQuickFixButton"
+                                    x:Uid="AdvancedToolsUserControl_ApplyTheCurrentQuickFixButton" AutomationProperties.LabeledBy="{Binding ElementName=ApplyQuickFixesLabel}"
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Stretch"
                                     Command="{x:Bind ViewModel.ApplyProcessingCommand}"
@@ -231,7 +231,7 @@
                                         </Grid>
 
                                         <TextBlock
-                                            x:Uid="AdvancedToolsUserControl_ApplyQuickFixesText"
+                                            x:Name="ApplyQuickFixesLabel" x:Uid="AdvancedToolsUserControl_ApplyQuickFixesText"
                                             Grid.Column="1"
                                             TextWrapping="Wrap" />
 
@@ -255,65 +255,65 @@
                         <settingsControls:SettingsExpander.Items>
                             <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_SampleBlackPointSettingsCard">
                                 <Button
-                                    x:Uid="AdvancedToolsUserControl_OpenTheBlackPointSamplingButton"
+                                    x:Uid="AdvancedToolsUserControl_OpenTheBlackPointSamplingButton" AutomationProperties.LabeledBy="{Binding ElementName=PickBlackPointLabel}"
                                     Command="{x:Bind ViewModel.OpenBlackPointWorkflowCommand}"
                                     IsEnabled="{x:Bind ViewModel.IsProcessing, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                                     Style="{StaticResource WorkflowLauncherButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <FontIcon Glyph="&#xEF3C;" />
-                                        <TextBlock x:Uid="AdvancedToolsUserControl_PickBlackPointText" />
+                                        <TextBlock x:Name="PickBlackPointLabel" x:Uid="AdvancedToolsUserControl_PickBlackPointText" />
                                     </StackPanel>
                                 </Button>
                             </settingsControls:SettingsCard>
 
                             <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_SampleWhitePointSettingsCard">
                                 <Button
-                                    x:Uid="AdvancedToolsUserControl_OpenTheWhitePointSamplingButton"
+                                    x:Uid="AdvancedToolsUserControl_OpenTheWhitePointSamplingButton" AutomationProperties.LabeledBy="{Binding ElementName=PickWhitePointLabel}"
                                     Command="{x:Bind ViewModel.OpenWhitePointWorkflowCommand}"
                                     IsEnabled="{x:Bind ViewModel.IsProcessing, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                                     Style="{StaticResource WorkflowLauncherButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <FontIcon Glyph="&#xEF3C;" />
-                                        <TextBlock x:Uid="AdvancedToolsUserControl_PickWhitePointText" />
+                                        <TextBlock x:Name="PickWhitePointLabel" x:Uid="AdvancedToolsUserControl_PickWhitePointText" />
                                     </StackPanel>
                                 </Button>
                             </settingsControls:SettingsCard>
 
                             <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_StraightenAQRCodeSettingsCard">
                                 <Button
-                                    x:Uid="AdvancedToolsUserControl_OpenThePerspectiveCorrectionWorkflowButton"
+                                    x:Uid="AdvancedToolsUserControl_OpenThePerspectiveCorrectionWorkflowButton" AutomationProperties.LabeledBy="{Binding ElementName=PickCodeCornersLabel}"
                                     Command="{x:Bind ViewModel.OpenPerspectiveWorkflowCommand}"
                                     IsEnabled="{x:Bind ViewModel.IsProcessing, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                                     Style="{StaticResource WorkflowLauncherButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <local:QrCodeIcon />
-                                        <TextBlock x:Uid="AdvancedToolsUserControl_PickCodeCornersText" />
+                                        <TextBlock x:Name="PickCodeCornersLabel" x:Uid="AdvancedToolsUserControl_PickCodeCornersText" />
                                     </StackPanel>
                                 </Button>
                             </settingsControls:SettingsCard>
 
                             <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_ExtractARegionSettingsCard">
                                 <Button
-                                    x:Uid="AdvancedToolsUserControl_OpenTheExtractRegionWorkflowButton"
+                                    x:Uid="AdvancedToolsUserControl_OpenTheExtractRegionWorkflowButton" AutomationProperties.LabeledBy="{Binding ElementName=CutoutAreaLabel}"
                                     Command="{x:Bind ViewModel.OpenCutOutWorkflowCommand}"
                                     IsEnabled="{x:Bind ViewModel.IsProcessing, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                                     Style="{StaticResource WorkflowLauncherButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <SymbolIcon Symbol="Crop" />
-                                        <TextBlock x:Uid="AdvancedToolsUserControl_CutoutAreaText" />
+                                        <TextBlock x:Name="CutoutAreaLabel" x:Uid="AdvancedToolsUserControl_CutoutAreaText" />
                                     </StackPanel>
                                 </Button>
                             </settingsControls:SettingsCard>
 
                             <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_UnwarpAQRCodeSettingsCard">
                                 <Button
-                                    x:Uid="AdvancedToolsUserControl_OpenTheUnwarpWorkflowToButton"
+                                    x:Uid="AdvancedToolsUserControl_OpenTheUnwarpWorkflowToButton" AutomationProperties.LabeledBy="{Binding ElementName=PickUnwarpPointsLabel}"
                                     Command="{x:Bind ViewModel.OpenUnwarpWorkflowCommand}"
                                     IsEnabled="{x:Bind ViewModel.IsProcessing, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                                     Style="{StaticResource WorkflowLauncherButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <FontIcon Glyph="&#xF207;" />
-                                        <TextBlock x:Uid="AdvancedToolsUserControl_PickUnwarpPointsText" />
+                                        <TextBlock x:Name="PickUnwarpPointsLabel" x:Uid="AdvancedToolsUserControl_PickUnwarpPointsText" />
                                     </StackPanel>
                                 </Button>
                             </settingsControls:SettingsCard>
@@ -474,10 +474,10 @@
 
                     <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_SelectionSettingsCard">
                         <Button
-                            x:Uid="AdvancedToolsUserControl_ClearAllSelectedCornersAndButton"
+                            x:Uid="AdvancedToolsUserControl_ClearAllSelectedCornersAndButton" AutomationProperties.LabeledBy="{Binding ElementName=ClearCornersLabel}"
                             HorizontalAlignment="Stretch"
                             Command="{x:Bind ViewModel.ClearPerspectiveCornersCommand}">
-                            <TextBlock x:Uid="AdvancedToolsUserControl_ClearCornersText" />
+                            <TextBlock x:Name="ClearCornersLabel" x:Uid="AdvancedToolsUserControl_ClearCornersText" />
                         </Button>
                     </settingsControls:SettingsCard>
                 </StackPanel>
@@ -611,19 +611,19 @@
 
                     <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_UseEstimatedPositionSettingsCard" Visibility="{x:Bind ViewModel.IsNextUnwarpPointAlignment, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Button
-                            x:Uid="AdvancedToolsUserControl_AcceptTheCalculatedBilinearPositionButton"
+                            x:Uid="AdvancedToolsUserControl_AcceptTheCalculatedBilinearPositionButton" AutomationProperties.LabeledBy="{Binding ElementName=UseEstimatedLabel}"
                             HorizontalAlignment="Stretch"
                             Command="{x:Bind ViewModel.UseEstimatedUnwarpPointCommand}">
-                            <TextBlock x:Uid="AdvancedToolsUserControl_UseEstimatedText" />
+                            <TextBlock x:Name="UseEstimatedLabel" x:Uid="AdvancedToolsUserControl_UseEstimatedText" />
                         </Button>
                     </settingsControls:SettingsCard>
 
                     <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_PointsSettingsCard">
                         <Button
-                            x:Uid="AdvancedToolsUserControl_ClearAllPlacedPointsAndButton"
+                            x:Uid="AdvancedToolsUserControl_ClearAllPlacedPointsAndButton" AutomationProperties.LabeledBy="{Binding ElementName=ClearAllPointsLabel}"
                             HorizontalAlignment="Stretch"
                             Command="{x:Bind ViewModel.ClearUnwarpPointsCommand}">
-                            <TextBlock x:Uid="AdvancedToolsUserControl_ClearAllPointsText" />
+                            <TextBlock x:Name="ClearAllPointsLabel" x:Uid="AdvancedToolsUserControl_ClearAllPointsText" />
                         </Button>
                     </settingsControls:SettingsCard>
                 </StackPanel>
@@ -695,10 +695,10 @@
 
                     <settingsControls:SettingsCard x:Uid="AdvancedToolsUserControl_SelectionSettingsCard2">
                         <Button
-                            x:Uid="AdvancedToolsUserControl_ClearTheCurrentRegionSelectionButton"
+                            x:Uid="AdvancedToolsUserControl_ClearTheCurrentRegionSelectionButton" AutomationProperties.LabeledBy="{Binding ElementName=ClearSelectionLabel}"
                             HorizontalAlignment="Stretch"
                             Command="{x:Bind ViewModel.ClearCutOutSelectionCommand}">
-                            <TextBlock x:Uid="AdvancedToolsUserControl_ClearSelectionText" />
+                            <TextBlock x:Name="ClearSelectionLabel" x:Uid="AdvancedToolsUserControl_ClearSelectionText" />
                         </Button>
                     </settingsControls:SettingsCard>
                 </StackPanel>
@@ -720,12 +720,12 @@
                 </Grid.ColumnDefinitions>
 
                 <Button
-                    x:Uid="AdvancedToolsUserControl_ResetAllQuickFixSettingsButton"
+                    x:Uid="AdvancedToolsUserControl_ResetAllQuickFixSettingsButton" AutomationProperties.LabeledBy="{Binding ElementName=ResetAllLabel}"
                     Grid.Column="0"
                     HorizontalAlignment="Stretch"
                     Command="{x:Bind ViewModel.ResetAllSettingsCommand}"
                     IsEnabled="{x:Bind ViewModel.IsProcessing, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}">
-                    <TextBlock x:Uid="AdvancedToolsUserControl_ResetAllText" />
+                    <TextBlock x:Name="ResetAllLabel" x:Uid="AdvancedToolsUserControl_ResetAllText" />
                 </Button>
 
                 <local:IconAndTextHyperlinkButton
@@ -829,13 +829,13 @@
                 </Grid.RowDefinitions>
 
                 <Button
-                    x:Uid="AdvancedToolsUserControl_ExtractTheSelectedRegionAndButton"
+                    x:Uid="AdvancedToolsUserControl_ExtractTheSelectedRegionAndButton" AutomationProperties.LabeledBy="{Binding ElementName=ExtractRegionLabel}"
                     HorizontalAlignment="Stretch"
                     Command="{x:Bind ViewModel.PerformCutOutCommand}"
                     Style="{StaticResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <SymbolIcon Symbol="Crop" />
-                        <TextBlock x:Uid="AdvancedToolsUserControl_ExtractRegionText" />
+                        <TextBlock x:Name="ExtractRegionLabel" x:Uid="AdvancedToolsUserControl_ExtractRegionText" />
                     </StackPanel>
                 </Button>
 
@@ -873,13 +873,13 @@
                 </Grid.RowDefinitions>
 
                 <Button
-                    x:Uid="AdvancedToolsUserControl_ApplyPolynomialUnwarpCorrectionAndButton"
+                    x:Uid="AdvancedToolsUserControl_ApplyPolynomialUnwarpCorrectionAndButton" AutomationProperties.LabeledBy="{Binding ElementName=ApplyUnwarpLabel}"
                     HorizontalAlignment="Stretch"
                     Command="{x:Bind ViewModel.ApplyUnwarpCommand}"
                     Style="{StaticResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xF207;" />
-                        <TextBlock x:Uid="AdvancedToolsUserControl_ApplyUnwarpText" />
+                        <TextBlock x:Name="ApplyUnwarpLabel" x:Uid="AdvancedToolsUserControl_ApplyUnwarpText" />
                     </StackPanel>
                 </Button>
 

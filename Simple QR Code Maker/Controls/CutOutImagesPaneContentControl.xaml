@@ -55,7 +55,10 @@
             SelectionMode="Single">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="models:DecodingImageItem">
-                    <Grid Margin="0,4" ColumnSpacing="8">
+                    <Grid
+                        Margin="0,4"
+                        AutomationProperties.Name="{x:Bind AutomationName}"
+                        ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="56" />
                             <ColumnDefinition Width="*" />
@@ -67,7 +70,7 @@
                             VerticalAlignment="Center"
                             Background="{ThemeResource ControlAltFillColorSecondaryBrush}"
                             CornerRadius="4">
-                            <Image FlowDirection="LeftToRight" Source="{x:Bind BitmapImage, Mode=OneWay}" Stretch="Uniform" />
+                            <Image AutomationProperties.AccessibilityView="Raw" FlowDirection="LeftToRight" Source="{x:Bind BitmapImage, Mode=OneWay}" Stretch="Uniform" />
                         </Border>
 
                         <TextBlock

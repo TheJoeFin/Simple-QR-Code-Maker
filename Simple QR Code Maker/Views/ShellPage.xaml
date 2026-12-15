@@ -128,16 +128,16 @@
                             <TextBlock x:Uid="ShellPage_LinkToTheMicrosoftStoreText" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <HyperlinkButton HorizontalAlignment="Center" Click="VisitLinkButton_Click">
+                            <HyperlinkButton AutomationProperties.LabeledBy="{Binding ElementName=VisitLabel}" HorizontalAlignment="Center" Click="VisitLinkButton_Click">
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <SymbolIcon Symbol="Go" />
-                                    <TextBlock x:Uid="ShellPage_VisitText" />
+                                    <TextBlock x:Name="VisitLabel" x:Uid="ShellPage_VisitText" />
                                 </StackPanel>
                             </HyperlinkButton>
-                            <HyperlinkButton HorizontalAlignment="Center" Click="CopyLinkButton_Click">
+                            <HyperlinkButton AutomationProperties.LabeledBy="{Binding ElementName=CopyLabel}" HorizontalAlignment="Center" Click="CopyLinkButton_Click">
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <SymbolIcon Symbol="Copy" />
-                                    <TextBlock x:Uid="ShellPage_CopyText" />
+                                    <TextBlock x:Name="CopyLabel" x:Uid="ShellPage_CopyText" />
                                 </StackPanel>
                             </HyperlinkButton>
                         </StackPanel>

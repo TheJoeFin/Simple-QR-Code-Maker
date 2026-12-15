@@ -73,10 +73,10 @@
 
                 <TextBox x:Uid="VCardBuilderDialog_WebsiteTextBox" Text="{x:Bind ViewModel.Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-                <Button x:Uid="VCardBuilderDialog_AddAnOptionalVCardFieldButton" HorizontalAlignment="Left">
+                <Button x:Uid="VCardBuilderDialog_AddAnOptionalVCardFieldButton" AutomationProperties.LabeledBy="{Binding ElementName=AddFieldLabel}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <SymbolIcon Symbol="Add" />
-                        <TextBlock x:Uid="VCardBuilderDialog_AddFieldText" />
+                        <TextBlock x:Name="AddFieldLabel" x:Uid="VCardBuilderDialog_AddFieldText" />
                     </StackPanel>
                     <Button.Flyout>
                         <MenuFlyout Placement="Bottom">

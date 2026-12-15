@@ -14,6 +14,8 @@
         <converters:BoolToVisibilityConverter x:Key="BoolToVisibility" />
         <DataTemplate x:Key="DesignTileTemplate" x:DataType="controls:QrDesignGalleryItem">
             <StackPanel
+                AutomationProperties.HelpText="{x:Bind Description}"
+                AutomationProperties.Name="{x:Bind Name}"
                 Width="104"
                 Spacing="6"
                 ToolTipService.ToolTip="{x:Bind Description}">
@@ -21,6 +23,7 @@
                     Width="104"
                     Height="112"
                     FlowDirection="LeftToRight"
+                    AutomationProperties.AccessibilityView="Raw"
                     Source="{x:Bind Thumbnail}"
                     Stretch="Uniform" />
                 <TextBlock

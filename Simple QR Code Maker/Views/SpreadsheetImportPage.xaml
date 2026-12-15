@@ -71,6 +71,7 @@
                                 MinWidth="220"
                                 HorizontalAlignment="Stretch"
                                 IsEnabled="{x:Bind ViewModel.CanConfigureGeneratedIdFormat, Mode=OneWay}"
+                                x:Uid="SpreadsheetImportPage_IdStyleComboBox"
                                 ItemsSource="{x:Bind ViewModel.GeneratedIdFormatOptions, Mode=OneWay}"
                                 SelectedItem="{x:Bind ViewModel.SelectedGeneratedIdFormatOption, Mode=TwoWay}">
                                 <ComboBox.ItemTemplate>
@@ -83,6 +84,7 @@
                         <settingsControls:SettingsCard x:Uid="SpreadsheetImportPage_NanoIDLengthSettingsCard" Visibility="{x:Bind ViewModel.NanoIdLengthVisibility, Mode=OneWay}">
                             <NumberBox
                                 MinWidth="220"
+                                x:Uid="SpreadsheetImportPage_NanoIdLengthNumberBox"
                                 IsEnabled="{x:Bind ViewModel.IsNanoIdLengthEnabled, Mode=OneWay}"
                                 Minimum="1"
                                 SmallChange="1"
@@ -99,6 +101,7 @@
                     <ComboBox
                         MinWidth="220"
                         HorizontalAlignment="Stretch"
+                        x:Uid="SpreadsheetImportPage_ColumnComboBox"
                         ItemsSource="{x:Bind ViewModel.ColumnNames, Mode=OneWay}"
                         SelectedIndex="{x:Bind ViewModel.SelectedColumnIndex, Mode=TwoWay}" />
                 </settingsControls:SettingsCard>
@@ -149,12 +152,13 @@
                 <Button
                     MinWidth="220"
                     HorizontalAlignment="Left"
+                    AutomationProperties.LabeledBy="{Binding ElementName=ImportLabel}"
                     Command="{x:Bind ViewModel.ImportCommand}"
                     IsEnabled="{x:Bind ViewModel.CanImport, Mode=OneWay}"
                     Style="{StaticResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <SymbolIcon Symbol="Accept" />
-                        <TextBlock Text="{x:Bind ViewModel.ImportButtonText, Mode=OneWay}" />
+                        <TextBlock x:Name="ImportLabel" Text="{x:Bind ViewModel.ImportButtonText, Mode=OneWay}" />
                     </StackPanel>
                 </Button>
 

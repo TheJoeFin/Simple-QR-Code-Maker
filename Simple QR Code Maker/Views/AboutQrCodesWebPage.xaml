@@ -15,14 +15,14 @@
         <Grid Grid.Row="0">
             <StackPanel Orientation="Horizontal">
                 <Button
-                    x:Uid="AboutQrCodesWebPage_BackToYourSimpleQRButton"
+                    x:Uid="AboutQrCodesWebPage_BackToYourSimpleQRButton" AutomationProperties.LabeledBy="{Binding ElementName=BackToSettingsLabel}"
                     Margin="{StaticResource XSmallLeftTopRightBottomMargin}"
                     Padding="{StaticResource XXSmallLeftTopRightBottomMargin}"
                     Command="{x:Bind ViewModel.GoHomeCommand, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE72B;" />
                         <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE713;" />
-                        <TextBlock x:Uid="AboutQrCodesWebPage_BackToSettingsText" />
+                        <TextBlock x:Name="BackToSettingsLabel" x:Uid="AboutQrCodesWebPage_BackToSettingsText" />
                     </StackPanel>
                 </Button>
                 <Button
@@ -60,6 +60,7 @@
 
         <WebView2
             x:Name="WebView"
+            x:Uid="AboutQrCodesWebPage_WebView"
             Grid.Row="1"
             Source="{x:Bind ViewModel.Source, Mode=OneWay}" />
 

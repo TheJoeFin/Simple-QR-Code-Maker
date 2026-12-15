@@ -34,13 +34,13 @@
                 VerticalAlignment="Center"
                 Style="{StaticResource SubtitleTextBlockStyle}" />
             <HyperlinkButton
-                x:Uid="DecodingHistoryPaneContentControl_ClearAllDecodingHistoryHyperlinkButton"
+                x:Uid="DecodingHistoryPaneContentControl_ClearAllDecodingHistoryHyperlinkButton" AutomationProperties.LabeledBy="{Binding ElementName=ClearHistoryLabel}"
                 HorizontalAlignment="Right"
                 Command="{x:Bind ViewModel.ClearDecodingHistoryCommand, Mode=OneWay}"
                 IsEnabled="{x:Bind ViewModel.HasDecodingHistory, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <SymbolIcon Symbol="Delete" />
-                    <TextBlock x:Uid="DecodingHistoryPaneContentControl_ClearText" />
+                    <TextBlock x:Name="ClearHistoryLabel" x:Uid="DecodingHistoryPaneContentControl_ClearText" />
                 </StackPanel>
             </HyperlinkButton>
         </Grid>
@@ -78,6 +78,7 @@
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="models:DecodingHistoryItem">
                     <Grid
+                        AutomationProperties.Name="{x:Bind helpers:LocalizedDisplay.DecodingHistoryAutomationName(SourceKind, SourceFilePath, DecodedTexts, SaveDateAsString)}"
                         Margin="0,4"
                         ColumnSpacing="8"
                         RowSpacing="0">
@@ -102,7 +103,7 @@
                             VerticalAlignment="Center"
                             Background="{ThemeResource ControlAltFillColorSecondaryBrush}"
                             CornerRadius="4">
-                            <Image FlowDirection="LeftToRight" Source="{x:Bind SavedImagePath, Converter={StaticResource FilePathToImage}}" Stretch="Uniform" />
+                            <Image AutomationProperties.AccessibilityView="Raw" FlowDirection="LeftToRight" Source="{x:Bind SavedImagePath, Converter={StaticResource FilePathToImage}}" Stretch="Uniform" />
                         </Border>
 
                         <!--  Info  -->

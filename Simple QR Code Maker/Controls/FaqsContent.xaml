@@ -50,7 +50,10 @@
                 <ItemsRepeater Margin="20,0" ItemsSource="{x:Bind ViewModel.FaqItems, Mode=OneWay}">
                     <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="m:FaqItem">
-                            <StackPanel Padding="6,12" Orientation="Vertical">
+                            <StackPanel
+                                Padding="6,12"
+                                AutomationProperties.Name="{x:Bind Title}"
+                                Orientation="Vertical">
                                 <TextBlock
                                     IsTextSelectionEnabled="True"
                                     Style="{StaticResource SubtitleTextBlockStyle}"

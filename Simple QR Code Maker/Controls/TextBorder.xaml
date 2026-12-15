@@ -15,6 +15,7 @@
     <Button
         HorizontalAlignment="Stretch"
         VerticalAlignment="Stretch"
+        AutomationProperties.Name="{x:Bind BorderInfo.Text}"
         Click="Button_Click"
         Style="{StaticResource AccentButtonStyle}"
         ToolTipService.ToolTip="{x:Bind BorderInfo.Text}">

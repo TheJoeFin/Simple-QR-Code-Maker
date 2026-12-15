@@ -68,6 +68,7 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBox
                                             x:Name="UrlTextBox"
+                                            x:Uid="MainPage_UrlTextBox"
                                             Grid.Column="0"
                                             MinWidth="0"
                                             MaxWidth="800"
@@ -214,8 +215,8 @@
                                                                 </DataTemplate>
                                                             </ItemsRepeater.ItemTemplate>
                                                         </ItemsRepeater>
-                                                        <HyperlinkButton Click="WhatIsErrorCorrection_Click" FontSize="12">
-                                                            <TextBlock x:Uid="MainPage_WhatIsErrorCorrectionText" />
+                                                        <HyperlinkButton AutomationProperties.LabeledBy="{Binding ElementName=WhatIsErrorCorrectionLabel}" Click="WhatIsErrorCorrection_Click" FontSize="12">
+                                                            <TextBlock x:Name="WhatIsErrorCorrectionLabel" x:Uid="MainPage_WhatIsErrorCorrectionText" />
                                                         </HyperlinkButton>
                                                     </StackPanel>
                                                 </Flyout>
@@ -279,11 +280,12 @@
                                             <HyperlinkButton
                                                 Margin="0,8,0,0"
                                                 HorizontalAlignment="Center"
+                                                AutomationProperties.LabeledBy="{Binding ElementName=LoadMoreLabel}"
                                                 Command="{x:Bind ViewModel.LoadMorePreviewsCommand}"
                                                 Visibility="{x:Bind ViewModel.CanLoadMorePreviews, Converter={StaticResource BoolToVisibility}, Mode=OneWay}">
                                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                                     <SymbolIcon Symbol="Download" />
-                                                    <TextBlock x:Uid="MainPage_LoadMoreText" />
+                                                    <TextBlock x:Name="LoadMoreLabel" x:Uid="MainPage_LoadMoreText" />
                                                 </StackPanel>
                                             </HyperlinkButton>
                                         </StackPanel>
@@ -320,7 +322,7 @@
 
                         <Button
                             x:Name="ScrollToCodesButton"
-                            x:Uid="MainPage_ScrollToCodesButton"
+                            x:Uid="MainPage_ScrollToCodesButton" AutomationProperties.LabeledBy="{Binding ElementName=ScrollToCodesLabel}"
                             Height="40"
                             MinWidth="168"
                             Padding="16,0"
@@ -335,7 +337,7 @@
                             </interactivity:Interaction.Behaviors>
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xE74B;" />
-                                <TextBlock x:Uid="MainPage_ScrollToCodesText" />
+                                <TextBlock x:Name="ScrollToCodesLabel" x:Uid="MainPage_ScrollToCodesText" />
                             </StackPanel>
                         </Button>
 

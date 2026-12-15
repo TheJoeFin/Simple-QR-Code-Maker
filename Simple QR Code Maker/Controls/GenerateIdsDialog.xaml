@@ -67,6 +67,7 @@
                         MinHeight="112"
                         AcceptsReturn="True"
                         IsReadOnly="True"
+                        x:Uid="GenerateIdsDialog_PreviewTextBox"
                         Text="{x:Bind ViewModel.PreviewText, Mode=OneWay}"
                         TextWrapping="Wrap" />
                 </StackPanel>

@@ -22,7 +22,10 @@
             SelectionMode="Single">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="models:LibraryInfo">
-                    <Grid Padding="4,6,0,6" RowSpacing="2">
+                    <Grid
+                        Padding="4,6,0,6"
+                        AutomationProperties.Name="{x:Bind AutomationName}"
+                        RowSpacing="2">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
