@@ -81,7 +81,12 @@ The first desktop pass ran on 2026-12-15 against ARM64 Debug builds, using UI Au
 - [x] (now `MinWidth`; confirm in German) **Read Codes buttons have fixed widths** (`Views\DecodingPage.xaml`, the five `DecodingPage_*IconAndTextButton` controls at 140/150/85/110/85): German clips "Einfügen" and "Bildschirmausschnitt" and drops the "…" from "Dateien öffnen …". Size them to content or use `MinWidth`.
 - [ ] (implemented in `App.ApplyUiCultureFromLanguageOverride`; still to confirm in History for `ar`/`de` and in the AOT Store build) **Relative dates ignore the in-app language** (`Simple QR Code Maker.Windows\Models\HistoryItem.cs`, `DecodingHistoryItem.cs`, `BrandItem.cs`): Humanizer's `ar` and `de` resources ship with the app, but the picker only sets `PrimaryLanguageOverride`. `CultureInfo.CurrentUICulture` stays on the Windows language, so History shows "3 days ago" in Arabic and German. Set the .NET UI culture from the override at startup, then confirm in the AOT Store build.
 - [x] (es, pt, fr, de, ja and zh map to their article; hi and ar fall back to English until their article titles are confirmed) **About QR Codes always opens English Wikipedia** (`ViewModels\AboutQrCodesWebViewModel.cs:18`): pick the article by app language, falling back to English.
-- [ ] **Controls without accessible names** (every language, including English):
+- [x] (in source and builds; **not yet verified in real UI Automation**) **Controls without accessible names**. How names are given, enforced by `scripts\Test-AutomationNames.ps1` (allowlist: `scripts\automation-names.allowlist.txt`, a reason is required):
+  - Button whose label is a child `TextBlock`: give the TextBlock an `x:Name` and the button `AutomationProperties.LabeledBy="{Binding ElementName=...}"`. No new strings.
+  - Icon-only controls, sliders, inputs, combo boxes and meaningful images: `x:Uid` plus a `<uid>.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name` key in all nine catalogs. The script checks locale parity.
+  - List rows: `AutomationProperties.Name` on the `DataTemplate` root. App-project models expose `AutomationName`. Models in the Windows and Core projects cannot read resw, so their names come from `Helpers\LocalizedDisplay` via `x:Bind`.
+  - Decorative images: `AutomationProperties.AccessibilityView="Raw"`.
+  - Original items, for reference:
   - `FaqNavItem` and `HistoryNavItem` read "NavigationViewItem".
   - History, decoding-history, folder and license list items read their class names, such as `Simple_QR_Code_Maker.Models.HistoryItem`.
   - Make Codes: the import (+) button, the logo and PNG/SVG split buttons, the brands, Print and "…" buttons, and the minimum-size hyperlink.
@@ -95,7 +100,7 @@ Code fixes for the items ticked above are in source and uncommitted. The ARM64 D
 
 - [x] Add unit tests for `QrCodeRenderer.StripBidiIsolates` and `IsRightToLeftText`, and for the SVG `direction="rtl"` output (`QrCodeRendererTests`). The Windows suite now has 344 passing tests.
 - [x] Verify the Wikipedia article titles in `AboutQrCodesWebViewModel.ArticleByLanguage` against the English article's interlanguage links (2026-12-15). `es`, `pt`, `fr`, `de` and `ja` were correct. `zh` now uses the canonical `QR碼`. `hi` (`क्यूआर कोड`) and `ar` (`رمز استجابة سريعة`) are added.
-- [ ] Scope **Controls without accessible names** before starting it. It needs new keys in all nine catalogs and a review of the roughly 70 tooltip-only candidates, so decide the key naming and translation approach first.
+- [x] (done, see above) Scope **Controls without accessible names** before starting it. It needs new keys in all nine catalogs and a review of the roughly 70 tooltip-only candidates, so decide the key naming and translation approach first.
 
 ### Minor
 
