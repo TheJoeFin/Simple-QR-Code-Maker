@@ -1,0 +1,8 @@
+# Exceptions for scripts\Test-AutomationNames.ps1.
+# Format: <relative xaml path>|<x:Uid, x:Name, line N, or template x:DataType/x:Key>|<reason>
+# A reason is required. Entries that no longer match anything are reported as stale.
+Controls/UrlBuilderDialog.xaml|models:UrlBuilderQueryParameter|Row is a container of separately named inputs and remove button; naming the Grid would shadow them.
+Views/DecodingPage.xaml|controls:TextBorder|Overlay root is TextBorder, whose inner Button sets AutomationProperties.Name from BorderInfo.Text.
+Views/DecodingPage.xaml|FrameworkElement|Overlay template hosts the TextBorder items above; the ContentControl is a layout host.
+Views/FolderSummaryPage.xaml|models:FolderSummaryItem|TableView owns row/cell automation; the template is a cell root whose TextBlock children carry the text.
+Views/MainPage.xaml|models:BarcodeImageItem|Row root is QrCodeImageControl, whose inner Image is named through BarcodeImageItem.AutomationName.
