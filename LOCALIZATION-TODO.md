@@ -93,14 +93,14 @@ The first desktop pass ran on 2026-12-15 against ARM64 Debug builds, using UI Au
 
 Code fixes for the items ticked above are in source and uncommitted. The ARM64 Debug solution builds, and the Core (263) and Windows (332) headless suites pass. No UI automation has run against these changes yet, so each fix still needs a visual check on the next desktop pass.
 
-- [ ] Add unit tests for `QrCodeRenderer.StripBidiIsolates` and `IsRightToLeftText`, and for the SVG `direction="rtl"` output. None exist yet.
-- [ ] Verify the Wikipedia article titles in `AboutQrCodesWebViewModel.ArticleByLanguage` for `es`, `pt`, `fr`, `de`, `ja` and `zh`, and find the correct titles for `hi` and `ar`, which fall back to English today.
+- [x] Add unit tests for `QrCodeRenderer.StripBidiIsolates` and `IsRightToLeftText`, and for the SVG `direction="rtl"` output (`QrCodeRendererTests`). The Windows suite now has 344 passing tests.
+- [x] Verify the Wikipedia article titles in `AboutQrCodesWebViewModel.ArticleByLanguage` against the English article's interlanguage links (2026-12-15). `es`, `pt`, `fr`, `de` and `ja` were correct. `zh` now uses the canonical `QR碼`. `hi` (`क्यूआर कोड`) and `ar` (`رمز استجابة سريعة`) are added.
 - [ ] Scope **Controls without accessible names** before starting it. It needs new keys in all nine catalogs and a review of the roughly 70 tooltip-only candidates, so decide the key naming and translation approach first.
 
 ### Minor
 
 - [x] (phone fields now `FlowDirection="LeftToRight"`) Phone placeholders ("+1 555 0100" in `VCardBuilderDialog_*TextBox.PlaceholderText`) display as "0100 555 1+" in right-to-left layout. Typed numbers are fine. Wrap the `ar` values in LRI/PDI or give the phone fields `FlowDirection="LeftToRight"`.
-- [ ] Print length units "in" and "mm" are hard-coded (`Controls\PrintSettingsDialog.xaml.cs:68`). A fix needs new keys in every catalog.
+- [x] (confirm visually) Print length units now come from `Print_UnitInch` and `Print_UnitMillimeter` in all nine catalogs. Check the translated unit labels with a native reviewer.
 - [ ] The folder pane's "Decode All & Export .txt Files" button clips under `qps-ploc`, and German is longer than English. Confirm in German.
 - [ ] The History pane title overlaps the Save to history link under `qps-plocm`. German fits; check Arabic and other long translations.
 - [ ] In Hindi and Japanese, the second line of the Frame tab's "No background" help sits just below the fold of the design dialog's scroll area.

@@ -32,7 +32,9 @@ public partial class AboutQrCodesWebViewModel : ObservableRecipient, INavigation
         ["fr"] = "https://fr.wikipedia.org/wiki/Code_QR",
         ["de"] = "https://de.wikipedia.org/wiki/QR-Code",
         ["ja"] = "https://ja.wikipedia.org/wiki/QR%E3%82%B3%E3%83%BC%E3%83%89",
-        ["zh"] = "https://zh.wikipedia.org/wiki/%E4%BA%8C%E7%BB%B4%E7%A0%81",
+        ["zh"] = "https://zh.wikipedia.org/wiki/QR碼",
+        ["hi"] = "https://hi.wikipedia.org/wiki/क्यूआर_कोड",
+        ["ar"] = "https://ar.wikipedia.org/wiki/رمز_استجابة_سريعة",
     };
 
     internal static Uri GetArticleUri(CultureInfo culture)

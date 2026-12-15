@@ -149,6 +149,42 @@ public sealed class QrCodeRendererTests
     }
 
     [TestMethod]
+    [DataRow("⁦abc⁩", "abc")]
+    [DataRow("⁧مرحبا⁩!", "مرحبا!")]
+    [DataRow("plain", "plain")]
+    [DataRow("", "")]
+    public void StripBidiIsolatesRemovesOnlyIsolateControls(string input, string expected)
+    {
+        Assert.AreEqual(expected, QrCodeRenderer.StripBidiIsolates(input));
+    }
+
+    [TestMethod]
+    [DataRow("Scan me", false)]
+    [DataRow("امسح QR", true)]
+    [DataRow("סרוק", true)]
+    [DataRow("123 امسح", true)]
+    [DataRow("!!! Scan ا", false)]
+    [DataRow("1234 !?", false)]
+    [DataRow("", false)]
+    public void IsRightToLeftTextFollowsFirstStrongLetter(string text, bool expected)
+    {
+        Assert.AreEqual(expected, QrCodeRenderer.IsRightToLeftText(text));
+    }
+
+    [TestMethod]
+    public void SvgFrameTextIsRightToLeftOnlyForRtlCaptions()
+    {
+        XElement Text(string label) => XElement.Parse(QrCodeRenderer.GetSvgQrCodeForText("frame", ErrorCorrectionLevel.M, Color.Black, Color.White, framePreset: QrFramePreset.BottomLabel, frameText: label).Content)
+            .Descendants().Single(e => e.Name.LocalName == "text");
+
+        XElement rtl = Text("⁧امسح QR⁩");
+        Assert.AreEqual("rtl", rtl.Attribute("direction")?.Value);
+        Assert.AreEqual("امسح QR", rtl.Value);
+
+        Assert.IsNull(Text("Scan me").Attribute("direction"));
+    }
+
+    [TestMethod]
     [DataRow(QrFramePreset.None)]
     [DataRow(QrFramePreset.BottomLabel)]
     [DataRow(QrFramePreset.RoundedFrame)]

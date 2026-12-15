@@ -3220,6 +3220,14 @@
   <data name="Print_Margin" xml:space="preserve">
     <value>Seitenrand</value>
   </data>
+  <data name="Print_UnitInch" xml:space="preserve">
+    <value>Zoll</value>
+    <comment>Short unit label for inches, shown after print length values such as margins and gaps.</comment>
+  </data>
+  <data name="Print_UnitMillimeter" xml:space="preserve">
+    <value>mm</value>
+    <comment>Short unit label for millimeters, shown after print length values such as margins and gaps.</comment>
+  </data>
   <data name="Print_LengthHeader" xml:space="preserve">
     <value>{0} ({1})</value>
     <comment>{0} = title; {1} = lengthUnitSuffix</comment>

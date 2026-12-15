@@ -65,7 +65,7 @@ public sealed partial class PrintSettingsDialog : ContentDialog
         this.codes = codes;
         this.renderSettings = renderSettings;
         useMetricUnits = UsesMetricLengths();
-        lengthUnitSuffix = useMetricUnits ? "mm" : "in";
+        lengthUnitSuffix = (useMetricUnits ? "Print_UnitMillimeter" : "Print_UnitInch").GetLocalized();
         lengthDisplayIncrement = useMetricUnits ? MetricDisplayIncrement : ImperialDisplayIncrement;
 
         PrintJobSettings normalizedInitialSettings = initialSettings.Normalize();
