@@ -4082,4 +4082,79 @@
     <value>Códigos QR</value>
     <comment>Title of the PDF and the corresponding Windows print job.</comment>
   </data>
+  <data name="AdvancedToolsUserControl_ContrastSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Contraste</value></data>
+  <data name="AdvancedToolsUserControl_BlackPointSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Punto negro</value></data>
+  <data name="AdvancedToolsUserControl_WhitePointSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Punto blanco</value></data>
+  <data name="AdvancedToolsUserControl_BorderPercentSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Porcentaje de borde</value></data>
+  <data name="AdvancedToolsUserControl_BorderSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Borde</value></data>
+  <data name="AdvancedToolsUserControl_SelectTheQRCodeVersionSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Versión del código QR</value></data>
+  <data name="QrLogoDesignerControl_AdjustTheLogoSizeRelativeSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tamaño del logotipo</value></data>
+  <data name="QrLogoDesignerControl_ScaleTheLogoImageToSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Escala del logotipo</value></data>
+  <data name="BrandEditDialog_RemoveLogoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar logotipo</value></data>
+  <data name="BrandManagementControl_SaveAndManageBrandsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Guardar y administrar marcas</value></data>
+  <data name="BrandRowItem_BrandOptionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Opciones de marca</value></data>
+  <data name="CutOutImagesPaneContentControl_ClosePaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cerrar panel</value></data>
+  <data name="FolderPaneContentControl_CloseFolderPaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cerrar panel de carpeta</value></data>
+  <data name="FolderPaneContentControl_SaveCutOutImageButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Guardar imagen recortada</value></data>
+  <data name="QrCodeImageControl_HowWasThisCalculatedHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>¿Cómo se calculó esto?</value></data>
+  <data name="QrExportActionsControl_SaveCodeSAsPNGSplitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Guardar como PNG</value></data>
+  <data name="QrExportActionsControl_SaveCodeSAsSVGSplitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Guardar como SVG</value></data>
+  <data name="QrExportActionsControl_SaveCodeSAsBothSplitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Guardar como PNG y SVG</value></data>
+  <data name="QrExportActionsControl_PrintQRCodeSButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Imprimir</value></data>
+  <data name="QrExportActionsControl_QuicklyShowOrHideExportButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mostrar u ocultar opciones de exportación</value></data>
+  <data name="QrLogoDesignerControl_AddImageToTheCenterSplitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Agregar imagen de logotipo</value></data>
+  <data name="QrLogoDesignerControl_RemoveImageButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar imagen</value></data>
+  <data name="UrlBuilderDialog_RemoveParameterHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar parámetro</value></data>
+  <data name="VCardBuilderDialog_RemoveWorkPhoneHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar teléfono del trabajo</value></data>
+  <data name="VCardBuilderDialog_RemoveHomePhoneHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar teléfono de casa</value></data>
+  <data name="VCardBuilderDialog_RemoveNicknameHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar apodo</value></data>
+  <data name="VCardBuilderDialog_RemoveBirthdayHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar cumpleaños</value></data>
+  <data name="VCardBuilderDialog_RemoveAddressHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar dirección</value></data>
+  <data name="VCardBuilderDialog_RemoveNoteHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar nota</value></data>
+  <data name="DecodingPage_EditThisTextAsAAppBarButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Editar como código QR nuevo</value></data>
+  <data name="DecodingPage_CopyTheEncodedTextToAppBarButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Copiar texto</value></data>
+  <data name="DecodingPage_TryToGoToTheAppBarButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir URL</value></data>
+  <data name="DecodingPage_ShowHideImagesPanelAppBarButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mostrar u ocultar panel de imágenes</value></data>
+  <data name="MainPage_UrlImportButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Agregar o importar texto</value></data>
+  <data name="MainPage_LevelOfErrorCorrectionDropDownButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nivel de corrección de errores</value></data>
+  <data name="ShellPage_FaqNavItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Preguntas frecuentes</value></data>
+  <data name="ShellPage_HistoryNavItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Historial</value></data>
+  <data name="BrandEditDialog_BrandNameTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nombre de la marca</value></data>
+  <data name="BrandEditDialog_URLOrTextContentTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL o contenido de texto</value></data>
+  <data name="BrandManagementControl_BrandNameTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nombre de la marca</value></data>
+  <data name="FaqsContent_SearchForContentInTheAutoSuggestBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buscar en las preguntas frecuentes</value></data>
+  <data name="VCardBuilderDialog_15550101TextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Teléfono del trabajo</value></data>
+  <data name="VCardBuilderDialog_15550102TextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Teléfono de casa</value></data>
+  <data name="VCardBuilderDialog_JanieTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Apodo</value></data>
+  <data name="VCardBuilderDialog_19901021TextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cumpleaños</value></data>
+  <data name="VCardBuilderDialog_AddContactNotesTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Notas</value></data>
+  <data name="SettingsPage_ExHttpsExampleComTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Texto base</value></data>
+  <data name="SettingsPage_NoFolderSelectedTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Carpeta de guardado rápido</value></data>
+  <data name="SpreadsheetImportPage_ExHttpsTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Texto antes de cada línea</value></data>
+  <data name="SpreadsheetImportPage_ExSourceQrCodeTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Texto después de cada línea</value></data>
+  <data name="BrandEditDialog_ErrorCorrectionComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nivel de corrección de errores</value></data>
+  <data name="BrandEditDialog_FramePresetComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Estilo de marco</value></data>
+  <data name="BrandEditDialog_FrameTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Texto del marco</value></data>
+  <data name="BrandEditDialog_LogoSizeSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tamaño del logotipo</value></data>
+  <data name="BrandEditDialog_LogoPaddingSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Relleno del logotipo</value></data>
+  <data name="ColorPickerButton_PickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Elegir color</value></data>
+  <data name="ColorPickerButton_ColorPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Selector de color</value></data>
+  <data name="ColorPickerButton_PasteClipboardColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pegar color del portapapeles</value></data>
+  <data name="GenerateIdsDialog_PreviewTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vista previa de los ID generados</value></data>
+  <data name="DecodingPage_MoreImageActionsDropDownButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Más acciones de imagen</value></data>
+  <data name="MainPage_UrlTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL o texto que se va a codificar</value></data>
+  <data name="SettingsPage_MaxScanDistanceSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Escala máxima de distancia de escaneo</value></data>
+  <data name="SettingsPage_QrPaddingSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Margen del código QR</value></data>
+  <data name="SettingsPage_IncludeSettingsCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Incluir configuración</value></data>
+  <data name="SettingsPage_IncludeBrandsCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Incluir marcas</value></data>
+  <data name="SettingsPage_IncludeHistoryCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Incluir historial</value></data>
+  <data name="SpreadsheetImportPage_IdStyleComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Estilo de ID</value></data>
+  <data name="SpreadsheetImportPage_NanoIdLengthNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Longitud del Nano ID</value></data>
+  <data name="SpreadsheetImportPage_ColumnComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Columna que se va a codificar</value></data>
+  <data name="ImageColorPickerControl_PreviewImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vista previa de la imagen, haga clic para elegir un color</value></data>
+  <data name="RemoveBackgroundDialog_OriginalImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Imagen original</value></data>
+  <data name="RemoveBackgroundDialog_ResultImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Imagen sin fondo</value></data>
+  <data name="AboutQrCodesWebPage_WebView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Página web sobre códigos QR</value></data>
+  <data name="DecodingPage_ImageWithBarcodes.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Imagen que se está decodificando</value></data>
+  <data name="Preview_QrCodeAutomationName" xml:space="preserve"><value>Código QR: {0}</value></data>
 </root>

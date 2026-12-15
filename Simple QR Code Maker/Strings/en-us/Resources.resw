@@ -4082,4 +4082,230 @@
     <value>QR Codes</value>
     <comment>Title of the PDF and the corresponding Windows print job.</comment>
   </data>
+  <data name="AdvancedToolsUserControl_ContrastSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Contrast</value>
+    <comment>Screen-reader name of the contrast slider. Short label; the control type is announced separately.</comment>
+  </data>
+  <data name="AdvancedToolsUserControl_BlackPointSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Black point</value>
+    <comment>Screen-reader name of the black-point slider.</comment>
+  </data>
+  <data name="AdvancedToolsUserControl_WhitePointSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>White point</value>
+    <comment>Screen-reader name of the white-point slider.</comment>
+  </data>
+  <data name="AdvancedToolsUserControl_BorderPercentSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Border percentage</value>
+    <comment>Screen-reader name of the slider that sets the white border as a percentage of the image width.</comment>
+  </data>
+  <data name="AdvancedToolsUserControl_BorderSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Border</value>
+    <comment>Screen-reader name of the slider that sets the white padding around the corrected image.</comment>
+  </data>
+  <data name="AdvancedToolsUserControl_SelectTheQRCodeVersionSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>QR code version</value>
+    <comment>Screen-reader name of the slider that selects the QR code version number.</comment>
+  </data>
+  <data name="QrLogoDesignerControl_AdjustTheLogoSizeRelativeSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Logo size</value>
+    <comment>Screen-reader name of the slider that sets the logo size relative to the QR code.</comment>
+  </data>
+  <data name="QrLogoDesignerControl_ScaleTheLogoImageToSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Logo scale</value>
+    <comment>Screen-reader name of the slider that scales the logo image inside its space.</comment>
+  </data>
+  <data name="BrandEditDialog_RemoveLogoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove logo</value>
+    <comment>Screen-reader name of an icon-only button that removes the brand logo.</comment>
+  </data>
+  <data name="BrandManagementControl_SaveAndManageBrandsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Save and manage brands</value>
+    <comment>Screen-reader name of the icon-only button that opens the brand manager.</comment>
+  </data>
+  <data name="BrandRowItem_BrandOptionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Brand options</value>
+    <comment>Screen-reader name of the "..." button on a brand row.</comment>
+  </data>
+  <data name="CutOutImagesPaneContentControl_ClosePaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Close pane</value>
+    <comment>Screen-reader name of the button that closes the cut-out images pane.</comment>
+  </data>
+  <data name="FolderPaneContentControl_CloseFolderPaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Close folder pane</value>
+    <comment>Screen-reader name of the button that closes the folder pane.</comment>
+  </data>
+  <data name="FolderPaneContentControl_SaveCutOutImageButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Save cut-out image</value>
+    <comment>Screen-reader name of the icon-only button that saves a cut-out image.</comment>
+  </data>
+  <data name="QrCodeImageControl_HowWasThisCalculatedHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>How was this calculated?</value>
+    <comment>Screen-reader name of the link that explains how the recommended QR code size was calculated.</comment>
+  </data>
+  <data name="QrExportActionsControl_SaveCodeSAsPNGSplitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Save as PNG</value>
+    <comment>Screen-reader name of the split button that saves the QR code(s) as PNG files. PNG is a file format; keep it.</comment>
+  </data>
+  <data name="QrExportActionsControl_SaveCodeSAsSVGSplitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Save as SVG</value>
+    <comment>Screen-reader name of the split button that saves the QR code(s) as SVG files. SVG is a file format; keep it.</comment>
+  </data>
+  <data name="QrExportActionsControl_SaveCodeSAsBothSplitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Save as PNG and SVG</value>
+    <comment>Screen-reader name of the split button that saves the QR code(s) as both PNG and SVG files.</comment>
+  </data>
+  <data name="QrExportActionsControl_PrintQRCodeSButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Print</value>
+    <comment>Screen-reader name of the icon-only button that prints the QR code(s).</comment>
+  </data>
+  <data name="QrExportActionsControl_QuicklyShowOrHideExportButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Show or hide export options</value>
+    <comment>Screen-reader name of the button that toggles the export options.</comment>
+  </data>
+  <data name="QrLogoDesignerControl_AddImageToTheCenterSplitButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add logo image</value>
+    <comment>Screen-reader name of the split button that adds an image to the center of the QR code.</comment>
+  </data>
+  <data name="QrLogoDesignerControl_RemoveImageButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove image</value>
+    <comment>Screen-reader name of the icon-only button that removes the logo image.</comment>
+  </data>
+  <data name="UrlBuilderDialog_RemoveParameterHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove parameter</value>
+    <comment>Screen-reader name of the icon-only button that removes a URL query parameter.</comment>
+  </data>
+  <data name="VCardBuilderDialog_RemoveWorkPhoneHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove work phone</value>
+    <comment>Screen-reader name of the icon-only button that removes the work phone field from a contact card.</comment>
+  </data>
+  <data name="VCardBuilderDialog_RemoveHomePhoneHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove home phone</value>
+    <comment>Screen-reader name of the icon-only button that removes the home phone field from a contact card.</comment>
+  </data>
+  <data name="VCardBuilderDialog_RemoveNicknameHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove nickname</value>
+    <comment>Screen-reader name of the icon-only button that removes the nickname field from a contact card.</comment>
+  </data>
+  <data name="VCardBuilderDialog_RemoveBirthdayHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove birthday</value>
+    <comment>Screen-reader name of the icon-only button that removes the birthday field from a contact card.</comment>
+  </data>
+  <data name="VCardBuilderDialog_RemoveAddressHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove address</value>
+    <comment>Screen-reader name of the icon-only button that removes the address field from a contact card.</comment>
+  </data>
+  <data name="VCardBuilderDialog_RemoveNoteHyperlinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove note</value>
+    <comment>Screen-reader name of the icon-only button that removes the notes field from a contact card.</comment>
+  </data>
+  <data name="DecodingPage_EditThisTextAsAAppBarButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Edit as new QR code</value>
+    <comment>Screen-reader name of the button that opens the decoded text in the QR code maker.</comment>
+  </data>
+  <data name="DecodingPage_CopyTheEncodedTextToAppBarButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Copy text</value>
+    <comment>Screen-reader name of the button that copies the decoded text to the clipboard.</comment>
+  </data>
+  <data name="DecodingPage_TryToGoToTheAppBarButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open URL</value>
+    <comment>Screen-reader name of the button that opens the decoded text as a URL.</comment>
+  </data>
+  <data name="DecodingPage_ShowHideImagesPanelAppBarButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Show or hide images panel</value>
+    <comment>Screen-reader name of the button that toggles the images panel.</comment>
+  </data>
+  <data name="MainPage_UrlImportButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add or import text</value>
+    <comment>Screen-reader name of the "+" button next to the text box that offers the builders and spreadsheet import.</comment>
+  </data>
+  <data name="MainPage_LevelOfErrorCorrectionDropDownButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Error correction level</value>
+    <comment>Screen-reader name of the drop-down button that selects the QR code error correction level.</comment>
+  </data>
+  <data name="ShellPage_FaqNavItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>FAQ</value>
+    <comment>Screen-reader name of the navigation item that opens the frequently asked questions. FAQ = Frequently Asked Questions.</comment>
+  </data>
+  <data name="ShellPage_HistoryNavItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>History</value>
+    <comment>Screen-reader name of the navigation item that opens the history of generated QR codes.</comment>
+  </data>
+  <data name="BrandEditDialog_BrandNameTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Brand name</value>
+    <comment>Screen-reader name of the brand name text box. A placeholder is not announced as a name.</comment>
+  </data>
+  <data name="BrandEditDialog_URLOrTextContentTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>URL or text content</value>
+    <comment>Screen-reader name of the text box for the content the brand's QR code encodes.</comment>
+  </data>
+  <data name="BrandManagementControl_BrandNameTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Brand name</value>
+    <comment>Screen-reader name of the brand name text box in the brand manager.</comment>
+  </data>
+  <data name="FaqsContent_SearchForContentInTheAutoSuggestBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search FAQs</value>
+    <comment>Screen-reader name of the FAQ search box. FAQs = Frequently Asked Questions.</comment>
+  </data>
+  <data name="VCardBuilderDialog_15550101TextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Work phone</value>
+    <comment>Screen-reader name of the work phone number text box in the contact card builder.</comment>
+  </data>
+  <data name="VCardBuilderDialog_15550102TextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Home phone</value>
+    <comment>Screen-reader name of the home phone number text box in the contact card builder.</comment>
+  </data>
+  <data name="VCardBuilderDialog_JanieTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Nickname</value>
+    <comment>Screen-reader name of the nickname text box in the contact card builder.</comment>
+  </data>
+  <data name="VCardBuilderDialog_19901021TextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Birthday</value>
+    <comment>Screen-reader name of the birthday text box in the contact card builder.</comment>
+  </data>
+  <data name="VCardBuilderDialog_AddContactNotesTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Notes</value>
+    <comment>Screen-reader name of the notes text box in the contact card builder.</comment>
+  </data>
+  <data name="SettingsPage_ExHttpsExampleComTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Base text</value>
+    <comment>Screen-reader name of the settings text box for the text that new QR codes start with.</comment>
+  </data>
+  <data name="SettingsPage_NoFolderSelectedTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Quick save folder</value>
+    <comment>Screen-reader name of the read-only text box that shows the folder used for quick saves.</comment>
+  </data>
+  <data name="SpreadsheetImportPage_ExHttpsTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Text before each line</value>
+    <comment>Screen-reader name of the text box for text added before each imported spreadsheet line.</comment>
+  </data>
+  <data name="SpreadsheetImportPage_ExSourceQrCodeTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Text after each line</value>
+    <comment>Screen-reader name of the text box for text added after each imported spreadsheet line.</comment>
+  </data>
+  <!-- Accessible names, second batch (inputs, pickers, images) -->
+  <data name="BrandEditDialog_ErrorCorrectionComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Error correction level</value></data>
+  <data name="BrandEditDialog_FramePresetComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Frame style</value></data>
+  <data name="BrandEditDialog_FrameTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Frame text</value></data>
+  <data name="BrandEditDialog_LogoSizeSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Logo size</value></data>
+  <data name="BrandEditDialog_LogoPaddingSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Logo padding</value></data>
+  <data name="ColorPickerButton_PickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pick color</value></data>
+  <data name="ColorPickerButton_ColorPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Color picker</value></data>
+  <data name="ColorPickerButton_PasteClipboardColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Paste color from clipboard</value></data>
+  <data name="GenerateIdsDialog_PreviewTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Generated IDs preview</value></data>
+  <data name="DecodingPage_MoreImageActionsDropDownButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>More image actions</value></data>
+  <data name="MainPage_UrlTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL or text to encode</value></data>
+  <data name="SettingsPage_MaxScanDistanceSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Maximum scan distance scale</value></data>
+  <data name="SettingsPage_QrPaddingSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>QR code padding</value></data>
+  <data name="SettingsPage_IncludeSettingsCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Include settings</value></data>
+  <data name="SettingsPage_IncludeBrandsCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Include brands</value></data>
+  <data name="SettingsPage_IncludeHistoryCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Include history</value></data>
+  <data name="SpreadsheetImportPage_IdStyleComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ID style</value></data>
+  <data name="SpreadsheetImportPage_NanoIdLengthNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nano ID length</value></data>
+  <data name="SpreadsheetImportPage_ColumnComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Column to encode</value></data>
+  <data name="ImageColorPickerControl_PreviewImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Image preview, click to pick a color</value></data>
+  <data name="RemoveBackgroundDialog_OriginalImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Original image</value></data>
+  <data name="RemoveBackgroundDialog_ResultImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Image with background removed</value></data>
+  <data name="AboutQrCodesWebPage_WebView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>About QR codes web page</value></data>
+  <data name="DecodingPage_ImageWithBarcodes.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Image being decoded</value></data>
+  <data name="Preview_QrCodeAutomationName" xml:space="preserve"><value>QR code: {0}</value></data>
 </root>
