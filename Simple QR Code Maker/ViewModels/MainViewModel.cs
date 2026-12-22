@@ -2899,7 +2899,23 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
 
         loadingNavigationParameter = effectiveParameter;
         isNavigationLoading = true;
+        try
+        {
+            await LoadNavigationParameterAsync(effectiveParameter);
+        }
+        finally
+        {
+            isNavigationLoading = false;
+            loadingNavigationParameter = null;
+        }
 
+        await _historyLoadTask;
+        _ = RefreshClipboardCapabilitiesAsync();
+        _ = CheckSpreadsheetImportAvailability();
+    }
+
+    private async Task LoadNavigationParameterAsync(object? effectiveParameter)
+    {
         // Load these in the background while the settings below fill in the page.
         _historyLoadTask = LoadHistoryItemsAsync();
         _brandLoadTask = LoadBrandItemsAsync();
@@ -3013,13 +3029,6 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
             debounceTimer.Stop();
             debounceTimer.Start();
         }
-
-        isNavigationLoading = false;
-        loadingNavigationParameter = null;
-
-        await _historyLoadTask;
-        _ = RefreshClipboardCapabilitiesAsync();
-        _ = CheckSpreadsheetImportAvailability();
     }
 
     private async Task ApplyTitleBarSearchNavigationAsync(TitleBarSearchResult searchResult)

@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Simple_QR_Code_Maker.Models;
 using Simple_QR_Code_Maker.ViewModels;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Simple_QR_Code_Maker.Views;
 
@@ -9,6 +10,8 @@ public sealed partial class FolderSummaryPage : Page
 {
     public FolderSummaryViewModel ViewModel { get; }
 
+    // TableView sorts by looking up SortMemberPath with reflection, so trimming must keep these properties.
+    [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(FolderSummaryItem))]
     public FolderSummaryPage()
     {
         ViewModel = App.GetService<FolderSummaryViewModel>();

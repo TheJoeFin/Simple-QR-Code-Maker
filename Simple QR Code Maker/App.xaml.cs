@@ -171,7 +171,8 @@ public partial class App : Application
 
         try
         {
-            string language = ApplicationLanguages.PrimaryLanguageOverride;
+            // The Windows App SDK getter does not see the persisted package setting at startup.
+            string language = Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride;
             if (string.IsNullOrEmpty(language)
                 || language.StartsWith("qps", StringComparison.OrdinalIgnoreCase))
                 return;
