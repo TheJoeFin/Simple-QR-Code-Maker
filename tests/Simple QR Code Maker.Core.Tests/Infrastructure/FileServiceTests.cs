@@ -1,5 +1,6 @@
 using Simple_QR_Code_Maker.Core.Services;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Simple_QR_Code_Maker.Core.Tests.Infrastructure;
 
@@ -31,6 +32,22 @@ public sealed class FileServiceTests
         service.Save(directory.Path, "data.json", new string('x', 100));
         service.Save(directory.Path, "data.json", "short");
         Assert.AreEqual("short", service.Read<string>(directory.Path, "data.json"));
+    }
+
+    [TestMethod]
+    public void SuppliedContextRoundTripsTypesOutsideTheDefaultContext()
+    {
+        using TemporaryDirectory directory = new();
+        FileService service = new();
+        FileServiceTestModel expected = new("name", [1, 2]);
+
+        Assert.ThrowsExactly<NotSupportedException>(() => service.Save(directory.Path, "data.json", expected));
+        service.Save(directory.Path, "data.json", expected, FileServiceTestJsonContext.Default);
+
+        FileServiceTestModel? actual = service.Read<FileServiceTestModel>(directory.Path, "data.json", FileServiceTestJsonContext.Default);
+        Assert.IsNotNull(actual);
+        Assert.AreEqual(expected.Name, actual.Name);
+        CollectionAssert.AreEqual(expected.Values, actual.Values);
     }
 
     [TestMethod]
@@ -72,4 +89,11 @@ public sealed class FileServiceTests
         Assert.ThrowsExactly<IOException>(() => new FileService().Save(occupiedPath, "data.json", "value"));
         Assert.AreEqual("keep", File.ReadAllText(occupiedPath));
     }
+}
+
+internal sealed record FileServiceTestModel(string Name, int[] Values);
+
+[JsonSerializable(typeof(FileServiceTestModel))]
+internal sealed partial class FileServiceTestJsonContext : JsonSerializerContext
+{
 }
