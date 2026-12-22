@@ -390,6 +390,7 @@ public partial class SettingsViewModel : ObservableRecipient, INavigationAware, 
         if (!RuntimeHelper.IsMSIX)
             return;
 
+        // "Use Windows language" has an empty tag, which removes the override.
         ApplicationLanguages.PrimaryLanguageOverride = AvailableLanguages[index].LanguageTag;
     }
 

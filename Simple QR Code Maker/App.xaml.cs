@@ -198,6 +198,7 @@ public partial class App : Application
             return;
 
         // Clear only an earlier localization test override from the persisted Windows setting.
+        // The Windows.Globalization setter accepts an empty string and removes the override.
         string language = Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride;
         if (string.Equals(language, "qps-ploc", StringComparison.OrdinalIgnoreCase)
             || string.Equals(language, "qps-plocm", StringComparison.OrdinalIgnoreCase))
