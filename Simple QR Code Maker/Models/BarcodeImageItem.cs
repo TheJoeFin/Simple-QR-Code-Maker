@@ -422,7 +422,7 @@ public partial class BarcodeImageItem : ObservableRecipient
                     ForegroundColor.ToSystemDrawingColor(),
                     BackgroundColor.ToSystemDrawingColor(),
                     ErrorCorrection);
-                WeakReferenceMessenger.Default.Send(new RequestShowMessage("Preview_PngSaved".GetLocalized(), string.Empty, InfoBarSeverity.Success));
+                WeakReferenceMessenger.Default.Send(new RequestShowMessage("Main_SvgSaved".GetLocalized(), string.Empty, InfoBarSeverity.Success));
                 WeakReferenceMessenger.Default.Send(new SaveHistoryMessage());
                 break;
             default:
