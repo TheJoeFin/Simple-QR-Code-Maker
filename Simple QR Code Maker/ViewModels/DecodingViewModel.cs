@@ -158,6 +158,11 @@ public partial class DecodingViewModel : ObservableRecipient, INavigationAware, 
     public event EventHandler? PreviewStateChanged;
 
     private HistoryItem? navigationHistoryItem = null;
+
+    // Until OnNavigatedTo finishes, the page does not reflect its navigation parameter yet, so
+    // leaving early must keep that parameter instead of saving a half-loaded page.
+    private bool isNavigationLoading;
+    private object? loadingNavigationParameter;
     private bool warnWhenLikelyRedirector = RedirectorWarningSettingsHelper.DefaultWarnWhenLikelyRedirector;
     private IReadOnlyList<string> safeRedirectorDomains = [];
     private DecodingSourceKind nextSourceKind = DecodingSourceKind.File;
@@ -301,7 +306,8 @@ public partial class DecodingViewModel : ObservableRecipient, INavigationAware, 
     private void GoToSettings() =>
         NavigationService.NavigateTo(typeof(SettingsViewModel).FullName!, new MainNavigationParameter
         {
-            Parameter = CloneHistoryItem(navigationHistoryItem),
+            // No Parameter: settings treats one as a request to return to the create page
+            // instead of coming back here.
             BackNavigationState = new NavigationRestoreState
             {
                 PageKey = typeof(DecodingViewModel).FullName!,
@@ -659,6 +665,9 @@ public partial class DecodingViewModel : ObservableRecipient, INavigationAware, 
 
     public object? CreateNavigationState()
     {
+        if (isNavigationLoading)
+            return loadingNavigationParameter;
+
         return new DecodingNavigationState
         {
             NavigationHistoryItem = CloneHistoryItem(navigationHistoryItem),
@@ -691,6 +700,21 @@ public partial class DecodingViewModel : ObservableRecipient, INavigationAware, 
     }
 
     public async void OnNavigatedTo(object parameter)
+    {
+        loadingNavigationParameter = parameter;
+        isNavigationLoading = true;
+        try
+        {
+            await LoadNavigationParameterAsync(parameter);
+        }
+        finally
+        {
+            isNavigationLoading = false;
+            loadingNavigationParameter = null;
+        }
+    }
+
+    private async Task LoadNavigationParameterAsync(object? parameter)
     {
         AttachClipboardHandler();
         bool? showMainNavigationButtons = await LocalSettingsService.ReadSettingAsync<bool?>(nameof(ShowMainNavigationButtons));
@@ -739,7 +763,8 @@ public partial class DecodingViewModel : ObservableRecipient, INavigationAware, 
     private async Task RestoreNavigationStateAsync(DecodingNavigationState state)
     {
         ResetViewState();
-        navigationHistoryItem = CloneHistoryItem(state.NavigationHistoryItem);
+        // The create page may have changed since this state was saved, so prefer its latest state.
+        navigationHistoryItem = GetLatestCreatePageState() ?? CloneHistoryItem(state.NavigationHistoryItem);
         nextSourceKind = state.CurrentSourceKind;
 
         Dictionary<string, DecodingImageItem> restoredImages = [with(StringComparer.OrdinalIgnoreCase)];
@@ -1191,12 +1216,15 @@ public partial class DecodingViewModel : ObservableRecipient, INavigationAware, 
 
     public void NavigateBack() => GoBack();
 
+    private HistoryItem? GetLatestCreatePageState() =>
+        NavigationService.GetSavedPageState(typeof(MainViewModel).FullName!) as HistoryItem;
+
     [RelayCommand]
     private void GoToCreateQrCodes()
     {
         NavigationService.NavigateTo(typeof(MainViewModel).FullName!, new MainNavigationParameter
         {
-            Parameter = CloneHistoryItem(navigationHistoryItem),
+            Parameter = GetLatestCreatePageState() ?? CloneHistoryItem(navigationHistoryItem),
             BackNavigationState = new NavigationRestoreState
             {
                 PageKey = typeof(DecodingViewModel).FullName!,

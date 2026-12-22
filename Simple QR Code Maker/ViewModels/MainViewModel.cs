@@ -335,6 +335,11 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
     private int _emojiPreviewRefreshVersion = 0;
     private NavigationRestoreState? backNavigationState = null;
 
+    // Until OnNavigatedTo finishes, the page does not reflect its navigation parameter yet, so
+    // leaving early must keep that parameter instead of saving a half-loaded page.
+    private bool isNavigationLoading;
+    private object? loadingNavigationParameter;
+
     public bool ShowMarkRedirectorSafeAction => IsRedirectorInfoBarActive && !string.IsNullOrWhiteSpace(CurrentRedirectorWarningDomain);
 
     public bool ShowRedirectorSettingsAction => ShowMarkRedirectorSafeAction;
@@ -2292,7 +2297,12 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
     }
 
     [RelayCommand]
-    private void OpenFile() => NavigationService.NavigateTo(typeof(DecodingViewModel).FullName!, CreateCurrentStateHistoryItem());
+    private void OpenFile()
+    {
+        string decodingPageKey = typeof(DecodingViewModel).FullName!;
+        NavigationService.NavigateTo(decodingPageKey,
+            NavigationService.GetSavedPageState(decodingPageKey) ?? CreateCurrentStateHistoryItem());
+    }
 
     [RelayCommand]
     private void GoToSettings() =>
@@ -2338,7 +2348,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
     {
         return new MainNavigationParameter
         {
-            Parameter = CreateCurrentStateHistoryItem(),
+            Parameter = CreateNavigationState(),
             BackNavigationState = CreateUpdatedBackNavigationState(),
         };
     }
@@ -2361,7 +2371,9 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
         return backNavigationState;
     }
 
-    public object? CreateNavigationState() => CreateCurrentStateHistoryItem();
+    public object? CreateNavigationState() => isNavigationLoading
+        ? loadingNavigationParameter
+        : CreateCurrentStateHistoryItem();
 
     private string? GetCurrentLogoPath() => CurrentLogoPath;
 
@@ -2762,6 +2774,9 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
             effectiveParameter = mainNavigationParameter.Parameter;
         }
 
+        loadingNavigationParameter = effectiveParameter;
+        isNavigationLoading = true;
+
         await historyService.LoadAsync(HistoryItems);
         await brandService.LoadAsync(BrandItems);
         _brandLogoCache.Clear();
@@ -2867,6 +2882,9 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
             if (defaultBrand is not null)
                 _ = ApplyBrand(defaultBrand);
         }
+
+        isNavigationLoading = false;
+        loadingNavigationParameter = null;
     }
 
     private async Task ApplyTitleBarSearchNavigationAsync(TitleBarSearchResult searchResult)
