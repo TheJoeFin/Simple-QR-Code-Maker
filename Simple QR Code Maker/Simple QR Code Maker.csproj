@@ -151,6 +151,12 @@
 		<AppxBundle>Always</AppxBundle>
 		<HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
 		<AppxBundlePlatforms>x64|arm64</AppxBundlePlatforms>
+		<!-- Keep every language in the main package rather than in language resource packs. The in-app
+		     language picker lists ApplicationLanguages.ManifestLanguages and can select a language that is
+		     not in the user's Windows language list, and Windows installs only the packs for those.
+		     Language splitting also lost every translation: the MSIX tooling filters packs against
+		     _ManifestResources, which it never populates, so all language packs were dropped. -->
+		<AppxBundleAutoResourcePackageQualifiers>Scale|DXFeatureLevel</AppxBundleAutoResourcePackageQualifiers>
 		<PackageCertificateThumbprint />
 		<DefaultLanguage>en-US</DefaultLanguage>
 	</PropertyGroup>
