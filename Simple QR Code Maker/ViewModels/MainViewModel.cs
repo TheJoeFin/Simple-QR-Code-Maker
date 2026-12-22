@@ -139,6 +139,40 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
     [ObservableProperty]
     public partial bool IsHistoryPaneOpen { get; set; } = false;
 
+    // These turn on the first time each part of the page is needed and then stay on, so launch
+    // does not pay for UI that is hidden.
+    [ObservableProperty]
+    public partial bool IsFaqPaneLoaded { get; private set; } = false;
+
+    [ObservableProperty]
+    public partial bool IsHistoryPaneLoaded { get; private set; } = false;
+
+    [ObservableProperty]
+    public partial bool AreExportActionsLoaded { get; private set; } = false;
+
+    [ObservableProperty]
+    public partial bool AreTeachingTipsLoaded { get; private set; } = false;
+
+    /// <summary>
+    /// The latest request to open the FAQ pane, for a pane that is only created by that request.
+    /// </summary>
+    [ObservableProperty]
+    public partial RequestPaneChange? LastFaqRequest { get; private set; }
+
+    partial void OnIsFaqPaneOpenChanged(bool value) => IsFaqPaneLoaded |= value;
+
+    partial void OnIsHistoryPaneOpenChanged(bool value) => IsHistoryPaneLoaded |= value;
+
+    partial void OnRequestedCodeCountChanged(int value) => AreExportActionsLoaded |= value > 0;
+
+    partial void OnShowAddButtonTeachingTipChanged(bool value) => AreTeachingTipsLoaded |= value;
+
+    partial void OnShowHistoryButtonTeachingTipChanged(bool value) => AreTeachingTipsLoaded |= value;
+
+    partial void OnShowBrandButtonTeachingTipChanged(bool value) => AreTeachingTipsLoaded |= value;
+
+    partial void OnShowBrandUrlWarningTipChanged(bool value) => AreTeachingTipsLoaded |= value;
+
     [ObservableProperty]
     public partial ObservableCollection<HistoryItem> HistoryItems { get; set; } = [];
 
@@ -333,6 +367,16 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
     private readonly DispatcherTimer copyInfoBarTimer = new();
     private bool _suppressEmojiSelectionChanges = false;
     private int _emojiPreviewRefreshVersion = 0;
+    private bool _areEmojiPreviewsStale = true;
+    private bool _isLogoFlyoutOpen;
+
+    // Saving writes the whole collection, so nothing may be saved until these finish loading.
+    private Task _historyLoadTask = Task.CompletedTask;
+    private Task _brandLoadTask = Task.CompletedTask;
+    private bool _isHistoryLoaded;
+    private bool _areBrandsLoaded;
+    private bool _isLoadingHistoryItems;
+    private bool _isLoadingBrandItems;
     private NavigationRestoreState? backNavigationState = null;
 
     // Until OnNavigatedTo finishes, the page does not reflect its navigation parameter yet, so
@@ -497,6 +541,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
 
         EmojiLogoOption created = new(emoji, emoji);
         EmojiOptions.Insert(0, created);
+        InvalidateEmojiPreviews();
         return created;
     }
 
@@ -608,7 +653,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
             debounceTimer.Start();
         }
 
-        _ = RefreshEmojiOptionPreviewsAsync();
+        InvalidateEmojiPreviews();
 
         if (_suppressEmojiSelectionChanges || !IsEmojiLogoSelected || SelectedEmojiOption is null || EmojiStyleIndex != 0)
             return;
@@ -709,6 +754,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
     {
         OnPropertyChanged(nameof(IsImageLogoPickerMode));
         OnPropertyChanged(nameof(IsEmojiLogoPickerMode));
+        RefreshVisibleEmojiPreviews();
     }
 
     partial void OnEmojiStyleIndexChanged(int value)
@@ -717,7 +763,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
         OnPropertyChanged(nameof(IsColorEmojiFontEnabled));
         OnPropertyChanged(nameof(CurrentEmojiPreviewForegroundBrush));
         OnPropertyChanged(nameof(SelectedEmojiStyleLabel));
-        _ = RefreshEmojiOptionPreviewsAsync();
+        InvalidateEmojiPreviews();
 
         if (_suppressEmojiSelectionChanges || !IsEmojiLogoSelected || SelectedEmojiOption is null)
             return;
@@ -733,19 +779,53 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
         _ = ApplyEmojiLogoAsync(value, persistToDisk: true);
     }
 
+    public void OnLogoFlyoutOpened()
+    {
+        _isLogoFlyoutOpen = true;
+        RefreshVisibleEmojiPreviews();
+        _ = CheckBackgroundRemovalAvailability();
+    }
+
+    public void OnLogoFlyoutClosed() => _isLogoFlyoutOpen = false;
+
+    private void InvalidateEmojiPreviews()
+    {
+        // Cancels any batch still rendering with the old color or style.
+        Interlocked.Increment(ref _emojiPreviewRefreshVersion);
+        _areEmojiPreviewsStale = true;
+        RefreshVisibleEmojiPreviews();
+    }
+
+    // Rendering every preview is expensive, so only do it while the emoji list is on screen.
+    private void RefreshVisibleEmojiPreviews()
+    {
+        if (_areEmojiPreviewsStale && _isLogoFlyoutOpen && IsEmojiLogoPickerMode)
+            _ = RefreshEmojiOptionPreviewsAsync();
+    }
+
     private async Task RefreshEmojiOptionPreviewsAsync()
     {
         int refreshVersion = Interlocked.Increment(ref _emojiPreviewRefreshVersion);
+        _areEmojiPreviewsStale = false;
         EmojiLogoStyle style = GetSelectedEmojiStyle();
 
-        foreach (EmojiLogoOption option in EmojiOptions)
+        try
         {
-            BitmapImage previewImage = await logoService.RenderEmojiPreviewAsync(option.Emoji, style, ForegroundColor, 96);
+            foreach (EmojiLogoOption option in EmojiOptions.ToList())
+            {
+                BitmapImage previewImage = await logoService.RenderEmojiPreviewAsync(option.Emoji, style, ForegroundColor, 96);
 
-            if (refreshVersion != _emojiPreviewRefreshVersion)
-                return;
+                if (refreshVersion != _emojiPreviewRefreshVersion)
+                    return;
 
-            option.PreviewImage = previewImage;
+                option.PreviewImage = previewImage;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Failed to render emoji previews: {ex.Message}");
+            if (refreshVersion == _emojiPreviewRefreshVersion)
+                _areEmojiPreviewsStale = true;
         }
     }
 
@@ -920,12 +1000,8 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
         Clipboard.ContentChanged -= Clipboard_ContentChanged;
         Clipboard.ContentChanged += Clipboard_ContentChanged;
 
-        _ = RefreshClipboardCapabilitiesAsync();
-
         HistoryItems.CollectionChanged += HistoryItems_CollectionChanged;
         BrandItems.CollectionChanged += BrandItems_CollectionChanged;
-        RefreshColorPickerListItems();
-        _ = RefreshEmojiOptionPreviewsAsync();
 
         WeakReferenceMessenger.Default.Register<RequestShowMessage>(this, OnRequestShowMessage);
         WeakReferenceMessenger.Default.Register<SaveHistoryMessage>(this, OnSaveHistoryMessage);
@@ -936,18 +1012,60 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
 
     private void BrandItems_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        RefreshBrandColorPickerListItems();
+        if (!_isLoadingBrandItems)
+            RefreshBrandColorPickerListItems();
     }
 
     private void HistoryItems_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        RefreshRecentColorPickerListItems();
+        if (!_isLoadingHistoryItems)
+            RefreshRecentColorPickerListItems();
     }
 
-    private void RefreshColorPickerListItems()
+    private async Task LoadHistoryItemsAsync()
     {
-        RefreshBrandColorPickerListItems();
+        // Items arrive one at a time, so rebuild the color lists once at the end.
+        _isLoadingHistoryItems = true;
+        try
+        {
+            await historyService.LoadAsync(HistoryItems);
+            _isHistoryLoaded = true;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Failed to load history: {ex}");
+        }
+        finally
+        {
+            _isLoadingHistoryItems = false;
+        }
+
         RefreshRecentColorPickerListItems();
+
+        // Force property change notification to refresh UI bindings after history loads
+        OnPropertyChanged(nameof(HistoryItems));
+    }
+
+    private async Task LoadBrandItemsAsync()
+    {
+        _isLoadingBrandItems = true;
+        try
+        {
+            await brandService.LoadAsync(BrandItems);
+            _areBrandsLoaded = true;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Failed to load brands: {ex}");
+        }
+        finally
+        {
+            _isLoadingBrandItems = false;
+        }
+
+        _brandLogoCache.Clear();
+        RefreshBrandColorPickerListItems();
+        OnPropertyChanged(nameof(BrandItems));
     }
 
     private void RefreshBrandColorPickerListItems()
@@ -985,6 +1103,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
                 switch (message.RequestState)
                 {
                     case PaneState.Open:
+                        LastFaqRequest = message;
                         IsFaqPaneOpen = true;
                         break;
                     case PaneState.Close:
@@ -1112,7 +1231,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
     {
         try
         {
-            IsBackgroundRemovalAvailable = await BackgroundRemovalHelper.CheckIsAvailableAsync();
+            IsBackgroundRemovalAvailable = await BackgroundRemovalHelper.CheckIsSupportedAsync();
         }
         catch (Exception ex)
         {
@@ -1393,7 +1512,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
 
     private async Task PreloadBrandLogosAsync()
     {
-        foreach (BrandItem brand in BrandItems)
+        foreach (BrandItem brand in BrandItems.ToList())
         {
             if (_brandLogoCache.ContainsKey(brand.Name))
                 continue;
@@ -2093,6 +2212,10 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
         if (string.IsNullOrWhiteSpace(NewBrandName))
             return;
 
+        await _brandLoadTask;
+        if (!_areBrandsLoaded)
+            return;
+
         string? logoPath = IncludeCenterImage && LogoImage != null
             ? (GetCurrentLogoPath() ?? await SaveLogoImageToDisk())
             : null;
@@ -2777,17 +2900,10 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
         loadingNavigationParameter = effectiveParameter;
         isNavigationLoading = true;
 
-        await historyService.LoadAsync(HistoryItems);
-        await brandService.LoadAsync(BrandItems);
-        _brandLogoCache.Clear();
+        // Load these in the background while the settings below fill in the page.
+        _historyLoadTask = LoadHistoryItemsAsync();
+        _brandLoadTask = LoadBrandItemsAsync();
 
-        // Force property change notification to refresh UI bindings after history loads
-        OnPropertyChanged(nameof(HistoryItems));
-        OnPropertyChanged(nameof(BrandItems));
-
-        await RefreshClipboardCapabilitiesAsync();
-        _ = CheckBackgroundRemovalAvailability();
-        _ = CheckSpreadsheetImportAvailability();
         WarnWhenLikelyRedirector = await RedirectorWarningSettingsHelper.ReadWarningEnabledAsync(LocalSettingsService);
         SafeRedirectorDomains = await RedirectorWarningSettingsHelper.ReadSafeDomainsAsync(LocalSettingsService);
         MultiLineCodeMode = await LocalSettingsService.ReadSettingAsync<MultiLineCodeMode>(nameof(MultiLineCodeMode));
@@ -2831,12 +2947,10 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
             await LocalSettingsService.SaveSettingAsync(nameof(MinSizeScanDistanceScaleFactor), MinSizeScanDistanceScaleFactor);
         }
 
-        if (effectiveParameter is TitleBarSearchResult searchResult)
-        {
-            await ApplyTitleBarSearchNavigationAsync(searchResult);
-        }
+        bool useDefaultDesign = false;
+
         // Check if parameter is a HistoryItem with full state restoration
-        else if (effectiveParameter is HistoryItem historyItem)
+        if (effectiveParameter is HistoryItem historyItem)
         {
             RestoreFromHistoryItem(historyItem);
         }
@@ -2845,8 +2959,10 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
         {
             ApplyDocumentText(textParam);
         }
-        else
+        else if (effectiveParameter is not TitleBarSearchResult)
         {
+            useDefaultDesign = true;
+
             // Load per-property defaults, then let default brand override them
             string? defaultFg = await LocalSettingsService.ReadSettingAsync<string>("DefaultForegroundColor");
             if (defaultFg is not null) ForegroundColor = HexToColor(defaultFg);
@@ -2876,15 +2992,34 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
 
             double? defaultDesignPadding = await LocalSettingsService.ReadSettingAsync<double?>("DefaultDesignPadding");
             if (defaultDesignPadding.HasValue) QrPaddingModules = defaultDesignPadding.Value;
+        }
 
+        // Everything from here on needs the brands or can wait until the page is showing.
+        await _brandLoadTask;
+
+        if (effectiveParameter is TitleBarSearchResult searchResult)
+        {
+            await ApplyTitleBarSearchNavigationAsync(searchResult);
+        }
+        else if (useDefaultDesign && BrandItems.FirstOrDefault(b => b.IsDefault) is BrandItem defaultBrand)
+        {
             // Apply default brand last, after all settings are loaded
-            BrandItem? defaultBrand = BrandItems.FirstOrDefault(b => b.IsDefault);
-            if (defaultBrand is not null)
-                _ = ApplyBrand(defaultBrand);
+            _ = ApplyBrand(defaultBrand);
+        }
+
+        // Codes may already have been drawn without their automatic brands.
+        if (UseAutoBrands && BrandItems.Count > 0 && !string.IsNullOrWhiteSpace(UrlText))
+        {
+            debounceTimer.Stop();
+            debounceTimer.Start();
         }
 
         isNavigationLoading = false;
         loadingNavigationParameter = null;
+
+        await _historyLoadTask;
+        _ = RefreshClipboardCapabilitiesAsync();
+        _ = CheckSpreadsheetImportAvailability();
     }
 
     private async Task ApplyTitleBarSearchNavigationAsync(TitleBarSearchResult searchResult)
@@ -2934,7 +3069,8 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
 
             WeakReferenceMessenger.Default.UnregisterAll(this);
 
-            if (!string.IsNullOrWhiteSpace(UrlText))
+            // Saving before history has loaded would replace the stored history with this one item.
+            if (_isHistoryLoaded && !string.IsNullOrWhiteSpace(UrlText))
                 SaveHistoryOnShutdown();
         }
         catch (Exception ex)
@@ -2966,6 +3102,10 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, INav
     [RelayCommand]
     public async Task SaveCurrentStateToHistory()
     {
+        await _historyLoadTask;
+        if (!_isHistoryLoaded)
+            return;
+
         // Save logo image to local app storage if present
         string? logoImagePath = await SaveLogoImageToDisk();
 

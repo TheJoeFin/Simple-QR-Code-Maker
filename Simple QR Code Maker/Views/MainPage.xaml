@@ -34,8 +34,13 @@
         OpenPaneLength="500"
         PanePlacement="Left">
         <SplitView.Pane>
-            <controls:FaqsContent />
-        </SplitView.Pane>
+            <Grid>
+                <controls:FaqsContent
+                    x:Name="FaqPaneContent"
+                    x:Load="{x:Bind ViewModel.IsFaqPaneLoaded, Mode=OneWay}"
+                    InitialRequest="{x:Bind ViewModel.LastFaqRequest, Mode=OneWay}" />
+            </Grid>
+</SplitView.Pane>
         <SplitView.Content>
             <SplitView
                 DisplayMode="Overlay"
@@ -292,7 +297,8 @@
                                     </StackPanel>
 
                                     <controls:QrExportActionsControl
-                                        Name="SaveButtons"
+                                        x:Name="SaveButtons"
+                                        x:Load="{x:Bind ViewModel.AreExportActionsLoaded, Mode=OneWay}"
                                         ViewModel="{x:Bind ViewModel}"
                                         Visibility="{x:Bind ViewModel.HasRequestedCodes, Converter={StaticResource BoolToVisibility}, Mode=OneWay}">
                                         <interactivity:Interaction.Behaviors>
@@ -379,6 +385,7 @@
                         <TeachingTip
                             x:Name="AddButtonTeachingTip"
                             x:Uid="MainPage_AddButtonTeachingTip"
+                            x:Load="{x:Bind ViewModel.AreTeachingTipsLoaded, Mode=OneWay}"
                             Closed="AddButtonTeachingTip_Closed"
                             IsOpen="{x:Bind ViewModel.ShowAddButtonTeachingTip, Mode=OneWay}"
                             PreferredPlacement="BottomRight"
@@ -387,13 +394,16 @@
                         <TeachingTip
                             x:Name="HistoryButtonTeachingTip"
                             x:Uid="MainPage_HistoryButtonTeachingTip"
+                            x:Load="{x:Bind ViewModel.AreTeachingTipsLoaded, Mode=OneWay}"
                             Closed="HistoryButtonTeachingTip_Closed"
                             IsOpen="{x:Bind ViewModel.ShowHistoryButtonTeachingTip, Mode=OneWay}"
-                            PreferredPlacement="Bottom" />
+                            PreferredPlacement="Bottom"
+                            Target="{x:Bind HistoryTipTarget}" />
 
                         <TeachingTip
                             x:Name="BrandButtonTeachingTip"
                             x:Uid="MainPage_BrandButtonTeachingTip"
+                            x:Load="{x:Bind ViewModel.AreTeachingTipsLoaded, Mode=OneWay}"
                             Closed="BrandButtonTeachingTip_Closed"
                             IsOpen="{x:Bind ViewModel.ShowBrandButtonTeachingTip, Mode=OneWay}"
                             PreferredPlacement="Bottom"
@@ -402,6 +412,7 @@
                         <TeachingTip
                             x:Name="BrandUrlWarningTip"
                             x:Uid="MainPage_BrandUrlWarningTip"
+                            x:Load="{x:Bind ViewModel.AreTeachingTipsLoaded, Mode=OneWay}"
                             Closed="BrandUrlWarningTip_Closed"
                             IsOpen="{x:Bind ViewModel.ShowBrandUrlWarningTip, Mode=OneWay}"
                             PreferredPlacement="Bottom"
@@ -409,7 +420,12 @@
                     </Grid>
                 </SplitView.Content>
                 <SplitView.Pane>
-                    <controls:HistoryPaneContentControl ViewModel="{x:Bind ViewModel}" />
+                    <Grid>
+                        <controls:HistoryPaneContentControl
+                            x:Name="HistoryPaneContent"
+                            x:Load="{x:Bind ViewModel.IsHistoryPaneLoaded, Mode=OneWay}"
+                            ViewModel="{x:Bind ViewModel}" />
+                    </Grid>
                 </SplitView.Pane>
             </SplitView>
         </SplitView.Content>

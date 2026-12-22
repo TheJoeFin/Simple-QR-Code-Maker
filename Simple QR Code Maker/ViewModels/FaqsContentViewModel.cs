@@ -138,7 +138,9 @@ public partial class FaqsContentViewModel : ObservableRecipient
         navigationService.NavigateTo(typeof(SettingsViewModel).FullName!);
     }
 
-    private void OnRequestPaneChange(object recipient, RequestPaneChange message)
+    private void OnRequestPaneChange(object recipient, RequestPaneChange message) => ApplyRequest(message);
+
+    public void ApplyRequest(RequestPaneChange message)
     {
         if (message.Pane != MainViewPanes.Faq || message.RequestState != PaneState.Open)
             return;

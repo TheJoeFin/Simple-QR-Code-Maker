@@ -26,6 +26,10 @@ public sealed partial class QrLogoDesignerControl : UserControl
         ((QrLogoDesignerControl)d).Bindings.Update();
     }
 
+    private void LogoFlyout_Opened(object? sender, object e) => ViewModel?.OnLogoFlyoutOpened();
+
+    private void LogoFlyout_Closed(object? sender, object e) => ViewModel?.OnLogoFlyoutClosed();
+
     private void LogoPreviewContainer_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
         PickImageOverlay.Opacity = 0.9;

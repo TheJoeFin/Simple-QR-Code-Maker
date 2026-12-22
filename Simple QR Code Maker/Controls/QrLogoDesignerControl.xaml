@@ -23,7 +23,7 @@
             </Viewbox>
         </SplitButton.Content>
         <SplitButton.Flyout>
-            <Flyout>
+            <Flyout Closed="LogoFlyout_Closed" Opened="LogoFlyout_Opened">
                 <StackPanel
                     Width="240"
                     HorizontalAlignment="Stretch"
