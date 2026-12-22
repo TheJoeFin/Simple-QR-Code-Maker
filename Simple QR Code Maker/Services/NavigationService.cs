@@ -168,6 +168,12 @@ public class NavigationService : INavigationService
         }
 
         object? viewModel = frame.GetPageViewModel();
+
+        // State is saved once per page type, so an older entry of the same page would come back
+        // with the newer entry's state. Keep only the newest entry of pages that save state.
+        if (e.NavigationMode == NavigationMode.New && viewModel is INavigationStateProvider)
+            RemoveBackStackEntries(frame, e.SourcePageType);
+
         if (viewModel is INavigationAware navigationAware)
         {
             // The back stack holds the parameter from when the page was first opened, which is
@@ -179,5 +185,14 @@ public class NavigationService : INavigationService
         }
 
         Navigated?.Invoke(sender, e);
+    }
+
+    private static void RemoveBackStackEntries(Frame frame, Type pageType)
+    {
+        for (int index = frame.BackStack.Count - 1; index >= 0; index--)
+        {
+            if (frame.BackStack[index].SourcePageType == pageType)
+                frame.BackStack.RemoveAt(index);
+        }
     }
 }
