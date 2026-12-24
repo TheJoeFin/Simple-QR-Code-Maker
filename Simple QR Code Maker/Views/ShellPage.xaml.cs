@@ -1,11 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
 using Simple_QR_Code_Maker.Contracts.ViewModels;
+using Simple_QR_Code_Maker.Controls;
+using Simple_QR_Code_Maker.Core.Services;
 using Simple_QR_Code_Maker.Helpers;
 using Simple_QR_Code_Maker.Models;
 using Simple_QR_Code_Maker.ViewModels;
@@ -24,6 +25,7 @@ public sealed partial class ShellPage : Page
     };
     private bool isTitleBarConfigured;
     private bool isSyncingNavItem;
+    private CrashReport? crashReport;
 
     public ShellViewModel ViewModel
     {
@@ -45,24 +47,52 @@ public sealed partial class ShellPage : Page
     }
 
     private void ShellPage_Loaded(object sender, RoutedEventArgs e)
-    {
-        if (TryConfigureTitleBar())
-            return;
+        => ConfigureTitleBar();
 
-        DispatcherQueue.TryEnqueue(() => _ = TryConfigureTitleBar());
+    public async Task OfferCrashReportAsync()
+    {
+        crashReport = await Task.Run(CrashReporting.GetReportToOffer);
+        CrashReportBar.IsOpen = crashReport is not null;
     }
 
-    private bool TryConfigureTitleBar()
+    private async void ReviewCrashReportButton_Click(object sender, RoutedEventArgs e)
     {
-        if (isTitleBarConfigured || App.MainWindow.Content != this || AppTitleBar.XamlRoot is null)
-            return false;
+        if (crashReport is null)
+            return;
 
-        App.MainWindow.ExtendsContentIntoTitleBar = true;
-        App.MainWindow.AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
-        App.MainWindow.SetTitleBar(AppTitleBar);
+        CrashReportDialog dialog = new(crashReport)
+        {
+            XamlRoot = XamlRoot
+        };
+        await dialog.ShowThemedAsync();
+
+        CrashReportBar.IsOpen = false;
+        crashReport.Delete();
+    }
+
+    private void CrashReportBar_Closed(InfoBar sender, InfoBarClosedEventArgs args)
+    {
+        if (args.Reason == InfoBarCloseReason.CloseButton)
+            crashReport?.Delete();
+    }
+
+    public void ConfigureTitleBar()
+    {
+        if (isTitleBarConfigured)
+            return;
+
         AppTitleBar.Title = App.MainWindow.Title;
+        if (AppTitleBar.XamlRoot is not null)
+            TryConfigureTitleBar();
+    }
+
+    private void TryConfigureTitleBar()
+    {
+        if (isTitleBarConfigured || App.MainWindow.Content != this)
+            return;
+
+        App.MainWindow.SetTitleBar(AppTitleBar);
         isTitleBarConfigured = true;
-        return true;
     }
 
     private void MainWindow_Closed(object sender, WindowEventArgs args)

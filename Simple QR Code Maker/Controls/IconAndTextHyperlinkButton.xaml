@@ -9,6 +9,7 @@
     mc:Ignorable="d">
 
     <HyperlinkButton
+        AutomationProperties.Name="{x:Bind DisplayText, Mode=OneWay}"
         Click="HyperlinkButton_Click"
         Command="{x:Bind Command, Mode=OneWay}"
         CommandParameter="{x:Bind CommandParameter, Mode=OneWay}">

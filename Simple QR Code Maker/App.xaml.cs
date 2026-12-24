@@ -3,6 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using Microsoft.Windows.Globalization;
 using Simple_QR_Code_Maker.Activation;
 using Simple_QR_Code_Maker.Contracts.Services;
 using Simple_QR_Code_Maker.Core.Contracts.Services;
@@ -13,6 +14,7 @@ using Simple_QR_Code_Maker.Services;
 using Simple_QR_Code_Maker.ViewModels;
 using Simple_QR_Code_Maker.Views;
 using System.Diagnostics;
+using System.Globalization;
 using Windows.Storage;
 
 namespace Simple_QR_Code_Maker;
@@ -41,10 +43,20 @@ public partial class App : Application
         return service;
     }
 
-    public static WindowEx MainWindow { get; } = new MainWindow();
+    private static readonly Lazy<WindowEx> mainWindow = new(() => new MainWindow());
+
+    public static WindowEx MainWindow => mainWindow.Value;
 
     public App()
     {
+        // Register these first so that errors during startup are recorded too.
+        CrashReporting.Start();
+        UnhandledException += App_UnhandledException;
+        TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
+        AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+
+        ConfigurePseudoLocale();
+        ApplyUiCultureFromLanguageOverride();
         InitializeComponent();
 
         Host = Microsoft.Extensions.Hosting.Host.
@@ -72,7 +84,7 @@ public partial class App : Application
                 provider.GetRequiredService<IRuntimeEnvironment>(),
                 provider.GetRequiredService<PackagedSettingsStore>(),
                 provider.GetRequiredService<FileSettingsStore>()));
-            services.AddSingleton<IJsonFileStore>(_ => new AtomicJsonFileStore(ApplicationData.Current.LocalFolder.Path));
+            services.AddSingleton<IJsonFileStore>(provider => new AtomicJsonFileStore(GetAppDataFolder(provider)));
             services.AddSingleton<IBrandStore, BrandStore>();
             services.AddSingleton<IHistoryStore>(provider =>
             {
@@ -95,8 +107,8 @@ public partial class App : Application
                 }
                 return new HistoryStore(provider.GetRequiredService<IJsonFileStore>(), legacySettings, TimeProvider.System);
             });
-            services.AddSingleton<IHistoryImageStore>(_ => new HistoryImageStore(
-                Path.Combine(ApplicationData.Current.LocalFolder.Path, "DecodingHistoryImages"), TimeProvider.System));
+            services.AddSingleton<IHistoryImageStore>(provider => new HistoryImageStore(
+                Path.Combine(GetAppDataFolder(provider), "DecodingHistoryImages"), TimeProvider.System));
             services.AddSingleton<IDecodingHistoryStore, DecodingHistoryStore>();
             services.AddSingleton<IThemeSelectorService, ThemeSelectorService>();
             services.AddSingleton<IActivationService, ActivationService>();
@@ -139,14 +151,66 @@ public partial class App : Application
             services.Configure<LocalSettingsOptions>(context.Configuration.GetSection(nameof(LocalSettingsOptions)));
         }).
         Build();
+    }
 
-        UnhandledException += App_UnhandledException;
-        TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
-        AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+    // ApplicationData.Current throws without package identity, so unpackaged runs use the settings folder.
+    private static string GetAppDataFolder(IServiceProvider provider)
+    {
+        IRuntimeEnvironment runtime = provider.GetRequiredService<IRuntimeEnvironment>();
+        if (runtime.IsPackaged)
+            return ApplicationData.Current.LocalFolder.Path;
+
+        LocalSettingsOptions options = provider.GetRequiredService<IOptions<LocalSettingsOptions>>().Value;
+        return SettingsStoragePaths.GetFolder(runtime.LocalApplicationDataPath, options);
+    }
+
+    // The language picker only sets PrimaryLanguageOverride, so Humanizer and other .NET formatting
+    // would otherwise keep following the Windows language. Mirror the override into the .NET UI culture.
+    private static void ApplyUiCultureFromLanguageOverride()
+    {
+        if (!RuntimeHelper.IsMSIX)
+            return;
+
+        try
+        {
+            // The Windows App SDK getter does not see the persisted package setting at startup.
+            string language = Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride;
+            if (string.IsNullOrEmpty(language)
+                || language.StartsWith("qps", StringComparison.OrdinalIgnoreCase))
+                return;
+
+            CultureInfo culture = CultureInfo.GetCultureInfo(language);
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+            CultureInfo.CurrentUICulture = culture;
+        }
+        catch (CultureNotFoundException ex)
+        {
+            Debug.WriteLine($"UI culture override ignored: {ex.Message}");
+        }
+    }
+
+    private static void ConfigurePseudoLocale()
+    {
+#if PSEUDO_LOCALE_ACCENTED
+        ApplicationLanguages.PrimaryLanguageOverride = "qps-ploc";
+#elif PSEUDO_LOCALE_MIRRORED
+        ApplicationLanguages.PrimaryLanguageOverride = "qps-plocm";
+#else
+        if (!RuntimeHelper.IsMSIX)
+            return;
+
+        // Clear only an earlier localization test override from the persisted Windows setting.
+        // The Windows.Globalization setter accepts an empty string and removes the override.
+        string language = Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride;
+        if (string.Equals(language, "qps-ploc", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(language, "qps-plocm", StringComparison.OrdinalIgnoreCase))
+            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = string.Empty;
+#endif
     }
 
     private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
     {
+        CrashReporting.AddUIError(e);
         Debug.WriteLine($"❌ UnhandledException: {e.Exception}");
         Debug.WriteLine($"   Message: {e.Message}");
         Debug.WriteLine($"   StackTrace: {e.Exception.StackTrace}");
@@ -160,12 +224,16 @@ public partial class App : Application
 
     private void TaskScheduler_UnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
     {
+        // The user did not notice these, so they do not lead to a report on their own.
+        CrashReporting.AddError("Background task", e.Exception, isReportable: false);
         Debug.WriteLine($"❌ UnobservedTaskException: {e.Exception}");
         e.SetObserved();
     }
 
     private void CurrentDomain_UnhandledException(object sender, System.UnhandledExceptionEventArgs e)
     {
+        if (e.ExceptionObject is Exception exception)
+            CrashReporting.AddError("Unhandled, ended the app", exception);
         Debug.WriteLine($"❌ AppDomain.UnhandledException: {e.ExceptionObject}");
         Debug.WriteLine($"   IsTerminating: {e.IsTerminating}");
     }
@@ -177,6 +245,7 @@ public partial class App : Application
         // Check if the app was activated via share target or other non-launch activation.
         AppInstance appInstance = Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent();
         AppActivationArguments activatedArgs = appInstance.GetActivatedEventArgs();
+        CrashReporting.AddAction($"Launched: {activatedArgs?.Kind}");
 
         if (activatedArgs?.Kind == Microsoft.Windows.AppLifecycle.ExtendedActivationKind.ShareTarget
             && activatedArgs.Data is Windows.ApplicationModel.Activation.ShareTargetActivatedEventArgs shareArgs)
@@ -186,6 +255,8 @@ public partial class App : Application
         else
         {
             await App.GetService<IActivationService>().ActivateAsync(args);
+            if (MainWindow.Content is ShellPage shellPage)
+                await shellPage.OfferCrashReportAsync();
         }
     }
 }

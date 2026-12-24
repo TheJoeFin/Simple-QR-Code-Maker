@@ -14,7 +14,10 @@
     <UserControl.Resources>
         <converters:ColorToBrushConverter x:Key="ColorToBrush" />
         <DataTemplate x:Key="ColorPickerListItemTemplate" x:DataType="models:ColorPickerListItem">
-            <Grid Padding="8,6" ToolTipService.ToolTip="{x:Bind Label}">
+            <Grid
+                Padding="8,6"
+                AutomationProperties.Name="{x:Bind Label}"
+                ToolTipService.ToolTip="{x:Bind Label}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -23,8 +26,7 @@
                     Width="16"
                     Height="16"
                     VerticalAlignment="Center"
-                    Background="{x:Bind Color,
-                                        Converter={StaticResource ColorToBrush}}"
+                    Background="{x:Bind Color, Converter={StaticResource ColorToBrush}}"
                     BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
                     BorderThickness="1"
                     CornerRadius="4" />
@@ -38,7 +40,7 @@
         </DataTemplate>
     </UserControl.Resources>
 
-    <Button x:Name="PickerButton" Width="48">
+    <Button x:Name="PickerButton" x:Uid="ColorPickerButton_PickerButton" Width="48">
         <Button.Flyout>
             <Flyout x:Name="PickerFlyout" Placement="Bottom">
                 <StackPanel Spacing="10">
@@ -49,19 +51,19 @@
                         HorizontalAlignment="Stretch"
                         SelectedIndex="0"
                         SelectionChanged="ModePicker_SelectionChanged">
-                        <toolkitControls:SegmentedItem Content="Color" Tag="color">
+                        <toolkitControls:SegmentedItem x:Uid="ColorPickerButton_ColorSegmentedItem" Tag="color">
                             <toolkitControls:SegmentedItem.Icon>
                                 <FontIcon Glyph="&#xE790;" />
                             </toolkitControls:SegmentedItem.Icon>
                         </toolkitControls:SegmentedItem>
-                        <toolkitControls:SegmentedItem Content="Image" Tag="image">
+                        <toolkitControls:SegmentedItem x:Uid="ColorPickerButton_ImageSegmentedItem" Tag="image">
                             <toolkitControls:SegmentedItem.Icon>
                                 <SymbolIcon Symbol="Pictures" />
                             </toolkitControls:SegmentedItem.Icon>
                         </toolkitControls:SegmentedItem>
                         <toolkitControls:SegmentedItem
                             x:Name="ListModePickerItem"
-                            Content="List"
+                            x:Uid="ColorPickerButton_ListModePickerItem"
                             Tag="list"
                             Visibility="Collapsed">
                             <toolkitControls:SegmentedItem.Icon>
@@ -73,12 +75,12 @@
                     <Grid>
                         <ColorPicker
                             x:Name="ColorModePanel"
+                            x:Uid="ColorPickerButton_ColorPicker"
                             ColorChanged="OnColorPickerColorChanged"
                             ColorSpectrumShape="Ring"
                             IsAlphaEnabled="True"
                             IsMoreButtonVisible="True"
-                            Color="{x:Bind Color,
-                                           Mode=OneWay}" />
+                            Color="{x:Bind Color, Mode=OneWay}" />
                         <ContentControl x:Name="ImageModeHost" Visibility="Collapsed" />
                         <ScrollViewer
                             x:Name="ListModePanel"
@@ -93,9 +95,9 @@
                                     Spacing="6"
                                     Visibility="Collapsed">
                                     <TextBlock
+                                        x:Uid="ColorPickerButton_BrandsText"
                                         FontSize="12"
-                                        FontWeight="SemiBold"
-                                        Text="Brands" />
+                                        FontWeight="SemiBold" />
                                     <ListView
                                         x:Name="BrandColorsListView"
                                         IsItemClickEnabled="True"
@@ -117,9 +119,9 @@
                                     Spacing="6"
                                     Visibility="Collapsed">
                                     <TextBlock
+                                        x:Uid="ColorPickerButton_RecentColorsText"
                                         FontSize="12"
-                                        FontWeight="SemiBold"
-                                        Text="Recent colors" />
+                                        FontWeight="SemiBold" />
                                     <ListView
                                         x:Name="RecentColorsListView"
                                         IsItemClickEnabled="True"
@@ -137,10 +139,10 @@
                                 </StackPanel>
                                 <TextBlock
                                     x:Name="SavedColorsEmptyStateText"
+                                    x:Uid="ColorPickerButton_SavedColorsEmptyStateText"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="No brands or recent colors yet."
                                     Visibility="Collapsed" />
                             </StackPanel>
                         </ScrollViewer>
@@ -158,12 +160,13 @@
                             Orientation="Horizontal"
                             Spacing="8">
                             <TextBlock
+                                x:Uid="ColorPickerButton_ClipboardText"
                                 VerticalAlignment="Center"
                                 FontSize="12"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Text="Clipboard" />
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <Button
                                 x:Name="PasteClipboardColorButton"
+                                x:Uid="ColorPickerButton_PasteClipboardColorButton"
                                 MinWidth="0"
                                 Padding="8,4"
                                 Click="PasteClipboardColorButton_Click"
@@ -190,9 +193,7 @@
                 x:Name="DefaultColorSwatch"
                 Width="16"
                 Height="16"
-                Fill="{x:Bind Color,
-                              Mode=OneWay,
-                              Converter={StaticResource ColorToBrush}}" />
+                Fill="{x:Bind Color, Mode=OneWay, Converter={StaticResource ColorToBrush}}" />
             <ContentControl
                 x:Name="ButtonContentHost"
                 HorizontalAlignment="Center"

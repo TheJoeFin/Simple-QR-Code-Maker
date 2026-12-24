@@ -1,28 +1,14 @@
 using Simple_QR_Code_Maker.Models;
-using System.Runtime.InteropServices;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
 using Windows.Storage;
 using Windows.Storage.Streams;
-using WinRT;
 using WinRT.Interop;
 
 namespace Simple_QR_Code_Maker.Helpers;
 
 internal static class ShareHelper
 {
-    [ComImport]
-    [Guid("3A3DCD6C-3EAB-43DC-BCDE-45671CE800C8")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IDataTransferManagerInterop
-    {
-        IntPtr GetForWindow([In] IntPtr appWindow, [In] ref Guid riid);
-        void ShowShareUIForWindow(IntPtr appWindow);
-    }
-
-    private static readonly Guid DataTransferManagerIid =
-        new(0xa5caee9b, 0x8708, 0x49d1, 0x8d, 0x36, 0x67, 0xd2, 0x5a, 0x8d, 0xa0, 0x0c);
-
     private static DataTransferManager? pendingManager;
     private static TypedEventHandler<DataTransferManager, DataRequestedEventArgs>? pendingHandler;
 
@@ -54,9 +40,10 @@ internal static class ShareHelper
 
         ShowShareUI(data =>
         {
-            data.Properties.Title = codes.Count == 1 ? "QR Code" : "QR Codes";
+            data.Properties.Title = codes.Count == 1 ? "Share_OneQrCode".GetLocalized() : "Share_MultipleQrCodes".GetLocalized();
             data.Properties.Description = string.Join(Environment.NewLine, codes.Select(code => code.CodeAsText));
-            data.SetStorageItems(files);
+            IStorageItem[] items = [.. files];
+            data.SetStorageItems(items);
             if (files.Count == 1)
                 data.SetBitmap(RandomAccessStreamReference.CreateFromFile(files[0]));
         });
@@ -69,15 +56,18 @@ internal static class ShareHelper
 
         ShowShareUI(data =>
         {
-            data.Properties.Title = "Decoded codes";
+            data.Properties.Title = "Share_DecodedCodes".GetLocalized();
             data.SetText(text);
         });
     }
 
     private static void ShowShareUI(Action<DataPackage> populateData)
     {
+        CrashReporting.AddAction("Showing share dialog");
         IntPtr hwnd = WindowNative.GetWindowHandle(App.MainWindow);
-        DataTransferManager manager = GetForWindow(hwnd);
+        // Use the Windows SDK projection's interop class: a [ComImport] interface needs built-in COM,
+        // which Native AOT does not have.
+        DataTransferManager manager = DataTransferManagerInterop.GetForWindow(hwnd);
 
         // A dismissed share dialog may never request data. Replace its handler before sharing again.
         ClearPendingRequest();
@@ -92,14 +82,14 @@ internal static class ShareHelper
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"Failed to provide shared content: {ex}");
-                args.Request.FailWithDisplayText("Could not prepare content for sharing. Please try again.");
+                args.Request.FailWithDisplayText("Share_PrepareContentFailed".GetLocalized());
             }
         };
         manager.DataRequested += pendingHandler;
 
         try
         {
-            ShowShareUIForWindow(hwnd);
+            DataTransferManagerInterop.ShowShareUIForWindow(hwnd);
         }
         catch
         {
@@ -115,19 +105,5 @@ internal static class ShareHelper
 
         pendingManager = null;
         pendingHandler = null;
-    }
-
-    public static DataTransferManager GetForWindow(IntPtr hwnd)
-    {
-        IDataTransferManagerInterop interop = DataTransferManager.As<IDataTransferManagerInterop>();
-        Guid iid = DataTransferManagerIid;
-        IntPtr abi = interop.GetForWindow(hwnd, ref iid);
-        return MarshalInterface<DataTransferManager>.FromAbi(abi);
-    }
-
-    public static void ShowShareUIForWindow(IntPtr hwnd)
-    {
-        IDataTransferManagerInterop interop = DataTransferManager.As<IDataTransferManagerInterop>();
-        interop.ShowShareUIForWindow(hwnd);
     }
 }

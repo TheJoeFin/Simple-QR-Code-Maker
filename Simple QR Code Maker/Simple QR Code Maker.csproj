@@ -19,8 +19,10 @@
     <WindowsAppSdkUndockedRegFreeWinRTInitialize>false</WindowsAppSdkUndockedRegFreeWinRTInitialize>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <PublishAot>false</PublishAot>
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
   </PropertyGroup>
   <PropertyGroup>
     <GitHubIdentityName>40087JoeFinApps.SimpleQRCodeMaker</GitHubIdentityName>
@@ -51,22 +53,22 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.2.251219" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.2.251219" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.261208" />
     <PackageReference Include="Humanizer" Version="3.0.10" />
-    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="15.1.1" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="15.1.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
     <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
     <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinUIAnalyzer" Version="0.8.0" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.9.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinUIAnalyzer" Version="0.9.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
     <PackageReference Include="PdfPig" Version="0.1.16" />
     <PackageReference Include="WinUI.TableView" Version="1.5.2" />
-    <PackageReference Include="WinUIEx" Version="2.9.3" />
+    <PackageReference Include="WinUIEx" Version="2.10.0" />
     <PackageReference Include="ZXing.Net" Version="0.16.11" />
     <PackageReference Include="ZXing.Net.Bindings.Windows.Compatibility" Version="0.16.17" />
   </ItemGroup>
@@ -140,8 +142,7 @@
 
 	<!-- Publish Properties -->
 	<PropertyGroup>
-		<PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
-		<PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
+		<PublishReadyToRun>False</PublishReadyToRun>
 		<GenerateAppInstallerFile>False</GenerateAppInstallerFile>
 		<AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>
 		<AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
@@ -150,6 +151,12 @@
 		<AppxBundle>Always</AppxBundle>
 		<HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
 		<AppxBundlePlatforms>x64|arm64</AppxBundlePlatforms>
+		<!-- Keep every language in the main package rather than in language resource packs. The in-app
+		     language picker lists ApplicationLanguages.ManifestLanguages and can select a language that is
+		     not in the user's Windows language list, and Windows installs only the packs for those.
+		     Language splitting also lost every translation: the MSIX tooling filters packs against
+		     _ManifestResources, which it never populates, so all language packs were dropped. -->
+		<AppxBundleAutoResourcePackageQualifiers>Scale|DXFeatureLevel</AppxBundleAutoResourcePackageQualifiers>
 		<PackageCertificateThumbprint />
 		<DefaultLanguage>en-US</DefaultLanguage>
 	</PropertyGroup>
@@ -165,4 +172,38 @@
     <ItemGroup>
       <Resource Remove="Views\ShellPage.xaml" />
     </ItemGroup>
+
+    <PropertyGroup>
+      <IncludePseudoLocales Condition="'$(PseudoLocale)' != ''">true</IncludePseudoLocales>
+      <DefineConstants Condition="'$(PseudoLocale)' == 'qps-ploc'">$(DefineConstants);PSEUDO_LOCALE_ACCENTED</DefineConstants>
+      <DefineConstants Condition="'$(PseudoLocale)' == 'qps-plocm'">$(DefineConstants);PSEUDO_LOCALE_MIRRORED</DefineConstants>
+      <DefaultItemExcludes Condition="'$(IncludePseudoLocales)' != 'true'">$(DefaultItemExcludes);Strings\qps-ploc\**;Strings\qps-plocm\**</DefaultItemExcludes>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(IncludePseudoLocales)' == 'true'">
+      <PseudoBuildFlavor>all</PseudoBuildFlavor>
+      <PseudoBuildFlavor Condition="'$(PseudoLocale)' == 'qps-ploc' Or '$(PseudoLocale)' == 'qps-plocm'">$(PseudoLocale)</PseudoBuildFlavor>
+      <OutputPath>bin\pseudo\$(PseudoBuildFlavor)\$(Platform)\$(Configuration)\</OutputPath>
+      <IntermediateOutputPath>obj\pseudo\$(PseudoBuildFlavor)\$(Platform)\$(Configuration)\</IntermediateOutputPath>
+      <AppxPackageDir Condition="'$(AppxPackageDir)' == ''">AppPackages\pseudo\$(PseudoBuildFlavor)\</AppxPackageDir>
+    </PropertyGroup>
+
+    <!-- Native AOT emits a native "<assembly>.pdb" into native\ and the managed one beside the exe; both
+         map to the same package path (APPX1101). Keep the native symbols, drop the managed duplicate. -->
+    <Target Name="RemoveDuplicateManagedPdbFromPackage" BeforeTargets="_ComputeAppxPackagePayload" Condition="'$(PublishAot)' == 'true'">
+      <ItemGroup>
+        <_ManagedDuplicatePdb Include="@(PackagingOutputs)"
+                              Condition="'%(Extension)' == '.pdb' And !$([System.String]::Copy('%(FullPath)').Contains('\native\'))" />
+        <PackagingOutputs Remove="@(_ManagedDuplicatePdb)" />
+      </ItemGroup>
+    </Target>
+
+    <Target Name="CheckPseudoLocaleResources" BeforeTargets="PrepareForBuild" Condition="'$(IncludePseudoLocales)' == 'true' Or '$(PseudoLocale)' != ''">
+      <Error Condition="'$(Configuration)' != 'Debug'" Text="Pseudo locales are only supported for Debug builds." />
+      <Error Condition="'$(IncludePseudoLocales)' != 'true'" Text="PseudoLocale cannot be combined with IncludePseudoLocales=false." />
+      <Error Condition="'$(PseudoLocale)' != '' And '$(PseudoLocale)' != 'qps-ploc' And '$(PseudoLocale)' != 'qps-plocm'"
+             Text="PseudoLocale must be qps-ploc or qps-plocm." />
+      <Error Condition="!Exists('Strings\qps-ploc\Resources.resw') Or !Exists('Strings\qps-plocm\Resources.resw')"
+             Text="Run scripts\New-PseudoResources.ps1 before building with IncludePseudoLocales=true." />
+    </Target>
 </Project>

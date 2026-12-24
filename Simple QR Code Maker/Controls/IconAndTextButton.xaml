@@ -9,6 +9,7 @@
     mc:Ignorable="d">
 
     <Button
+        AutomationProperties.Name="{x:Bind DisplayText, Mode=OneWay}"
         Width="{x:Bind Width, Mode=OneWay}"
         Click="Button_Click"
         Command="{x:Bind Command, Mode=OneWay}"

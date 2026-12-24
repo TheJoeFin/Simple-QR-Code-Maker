@@ -17,6 +17,10 @@ public partial class DecodingImageItem : ObservableObject
 
     public string FileName => System.IO.Path.GetFileName(ImagePath);
 
+    // Screen-reader name for rows in the folder and cut-out panes: the cut-out label when set,
+    // otherwise the file name. Both are user content or generated names, not .resw strings.
+    public string AutomationName => string.IsNullOrWhiteSpace(Label) ? FileName : Label;
+
     [ObservableProperty]
     public partial BitmapImage? BitmapImage { get; set; }
 
@@ -50,6 +54,8 @@ public partial class DecodingImageItem : ObservableObject
 
     [ObservableProperty]
     public partial string Label { get; set; } = string.Empty;
+
+    public string CutOutFileSuffix { get; init; } = string.Empty;
 
     public string ParentFileName { get; set; } = string.Empty;
 }

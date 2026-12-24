@@ -7,4 +7,7 @@ public sealed class LibraryInfo
     public string GitHubUrl { get; set; } = string.Empty;
     public string LicenseText { get; set; } = string.Empty;
     public Uri GitHubUri => new(GitHubUrl);
+
+    // Screen-reader name for the license list row; library names and license ids are proper nouns.
+    public string AutomationName => string.IsNullOrEmpty(LicenseType) ? Name : $"{Name} ({LicenseType})";
 }

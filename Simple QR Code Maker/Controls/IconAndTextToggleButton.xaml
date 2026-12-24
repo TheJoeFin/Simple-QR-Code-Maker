@@ -9,6 +9,7 @@
     mc:Ignorable="d">
 
     <ToggleButton
+        AutomationProperties.Name="{x:Bind DisplayText, Mode=OneWay}"
         Checked="ToggleButton_Checked"
         Click="ToggleButton_Click"
         Command="{x:Bind Command, Mode=OneWay}"

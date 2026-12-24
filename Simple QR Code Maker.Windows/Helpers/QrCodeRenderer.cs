@@ -489,8 +489,40 @@ public static partial class QrCodeRenderer
         DrawFrameText(g, frameText, foreground, rect, outlineThickness);
     }
 
+    // GDI+ draws bidi isolate controls (U+2066-U+2069) as visible boxes, so remove them before measuring or drawing.
+    internal static string StripBidiIsolates(string text)
+    {
+        if (text.AsSpan().IndexOfAnyInRange((char)0x2066, (char)0x2069) < 0)
+            return text;
+
+        return string.Concat(text.Where(c => c is < (char)0x2066 or > (char)0x2069));
+    }
+
+    // Mirrors the Unicode "first strong character" rule: the first letter decides the paragraph direction.
+    internal static bool IsRightToLeftText(string text)
+    {
+        foreach (char c in text)
+        {
+            if (!char.IsLetter(c))
+                continue;
+
+            // Hebrew through Arabic Extended-A, Arabic Presentation Forms-A and -B.
+            return c is (>= (char)0x0590 and <= (char)0x08FF) or (>= (char)0xFB1D and <= (char)0xFDFF) or (>= (char)0xFE70 and <= (char)0xFEFF);
+        }
+
+        return false;
+    }
+
+    private static StringFormatFlags GetFrameTextFlags(string text)
+    {
+        return IsRightToLeftText(text)
+            ? StringFormatFlags.NoWrap | StringFormatFlags.DirectionRightToLeft
+            : StringFormatFlags.NoWrap;
+    }
+
     private static void DrawFrameText(Graphics g, string frameText, System.Drawing.Color foreground, System.Drawing.RectangleF rect, float outlineThickness)
     {
+        frameText = StripBidiIsolates(frameText);
         System.Drawing.RectangleF textRect = GetFrameTextRect(rect, outlineThickness);
         float fontSize = GetFittedFrameFontSize(frameText, textRect.Size);
         using Font font = new("Segoe UI", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
@@ -500,7 +532,7 @@ public static partial class QrCodeRenderer
             Alignment = StringAlignment.Center,
             LineAlignment = StringAlignment.Center,
             Trimming = StringTrimming.EllipsisCharacter,
-            FormatFlags = StringFormatFlags.NoWrap,
+            FormatFlags = GetFrameTextFlags(frameText),
         };
 
         g.DrawString(frameText, font, textBrush, textRect, format);
@@ -524,6 +556,7 @@ public static partial class QrCodeRenderer
     {
         const float measurementFontSize = 100f;
 
+        frameText = StripBidiIsolates(frameText);
         using Bitmap measurementBitmap = new(1, 1);
         using Graphics measurementGraphics = Graphics.FromImage(measurementBitmap);
         PrepareGraphics(measurementGraphics);
@@ -533,7 +566,7 @@ public static partial class QrCodeRenderer
             Alignment = StringAlignment.Center,
             LineAlignment = StringAlignment.Center,
             Trimming = StringTrimming.EllipsisCharacter,
-            FormatFlags = StringFormatFlags.NoWrap,
+            FormatFlags = GetFrameTextFlags(frameText),
         };
 
         System.Drawing.SizeF measuredSize = measurementGraphics.MeasureString(frameText, measurementFont, PointF.Empty, format);
@@ -782,57 +815,34 @@ public static partial class QrCodeRenderer
     {
         if (foreground.A < 255 || background.A < 255)
         {
-            return new QrCodeSizeRecommendation(
-                QrCodeSizeRecommendationKind.TransparencyDependent,
-                "Exact minimum size depends on the final print surface when transparency is used.");
+            return new(QrCodeSizeRecommendationKind.TransparencyDependent);
         }
 
         if (!IsSizeRecommendationAvailableForPadding(qrPaddingModules))
         {
-            int normalizedQrPaddingModules = NormalizeQrPaddingModules(qrPaddingModules);
-            return new QrCodeSizeRecommendation(
-                QrCodeSizeRecommendationKind.PaddingDependent,
-                $"Padding {normalizedQrPaddingModules} is outside the predictable 1-4 module range. Borderless and heavy-border QR Codes scan too variably for reliable print sizing.");
+            return new(QrCodeSizeRecommendationKind.PaddingDependent, PaddingModules: NormalizeQrPaddingModules(qrPaddingModules));
         }
 
-        bool isMetric = RegionInfo.CurrentRegion.IsMetric;
         double smallestSide = SmallestCodeSide(distance, numberOfBlocks, qrPaddingModules);
 
         if (smallestSide == 0)
         {
-            return new QrCodeSizeRecommendation(
-                QrCodeSizeRecommendationKind.Error,
-                "Error at selected max distance.");
+            return new(QrCodeSizeRecommendationKind.Error);
         }
 
         double contrastRatio = ColorHelpers.GetContrastRatio(foreground, background);
 
         if (contrastRatio < 2.5)
         {
-            return new QrCodeSizeRecommendation(
-                QrCodeSizeRecommendationKind.LowContrast,
-                "Color contrast too low");
+            return new(QrCodeSizeRecommendationKind.LowContrast);
         }
 
         if (!TryGetMinimumRecommendedSideMillimeters(distance, numberOfBlocks, foreground, background, out double minimumSideMillimeters, qrPaddingModules))
         {
-            return new QrCodeSizeRecommendation(
-                QrCodeSizeRecommendationKind.Error,
-                "Error at selected max distance.");
+            return new(QrCodeSizeRecommendationKind.Error);
         }
 
-        if (!isMetric)
-        {
-            double smallestSideInches = minimumSideMillimeters / 25.4;
-            return new QrCodeSizeRecommendation(
-                QrCodeSizeRecommendationKind.Exact,
-                $"{smallestSideInches:F2} x {smallestSideInches:F2} in");
-        }
-
-        double smallestSideCm = minimumSideMillimeters / 10.0;
-        return new QrCodeSizeRecommendation(
-            QrCodeSizeRecommendationKind.Exact,
-            $"{smallestSideCm:F2} x {smallestSideCm:F2} cm");
+        return new(QrCodeSizeRecommendationKind.Exact, minimumSideMillimeters);
     }
 
     public static SvgImage GetSvgQrCodeForText(string text, ErrorCorrectionLevel correctionLevel, System.Drawing.Color foreground, System.Drawing.Color background, Bitmap? logoImage = null, double logoSizePercentage = 20.0, double logoPaddingPixels = 8.0, string? logoSvgContent = null, double qrPaddingModules = 2.0, QrFramePreset framePreset = QrFramePreset.None, string? frameText = null, QrCodeAppearance? appearance = null)
@@ -1016,12 +1026,14 @@ public static partial class QrCodeRenderer
 
     private static string CreateSvgTextElement(string value, System.Drawing.RectangleF rect, float outlineThickness, System.Drawing.Color foreground)
     {
+        value = StripBidiIsolates(value);
         System.Drawing.RectangleF textRect = GetFrameTextRect(rect, outlineThickness);
         float fontSize = GetFittedFrameFontSize(value, textRect.Size);
         string escapedText = System.Security.SecurityElement.Escape(value) ?? string.Empty;
+        string direction = IsRightToLeftText(value) ? " direction=\"rtl\"" : string.Empty;
         float centerX = textRect.X + (textRect.Width / 2f);
         float centerY = textRect.Y + (textRect.Height / 2f);
-        return $"<text x=\"{SvgValue(centerX)}\" y=\"{SvgValue(centerY)}\" fill=\"{ToSvgColor(foreground)}\" font-family=\"Segoe UI, Arial, sans-serif\" font-size=\"{SvgValue(fontSize)}\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"middle\">{escapedText}</text>";
+        return $"<text x=\"{SvgValue(centerX)}\" y=\"{SvgValue(centerY)}\" fill=\"{ToSvgColor(foreground)}\" font-family=\"Segoe UI, Arial, sans-serif\" font-size=\"{SvgValue(fontSize)}\" font-weight=\"700\"{direction} text-anchor=\"middle\" dominant-baseline=\"middle\">{escapedText}</text>";
     }
 
     private static string ToSvgColor(System.Drawing.Color color)

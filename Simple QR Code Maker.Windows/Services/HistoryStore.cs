@@ -71,10 +71,14 @@ public sealed class HistoryStore(IJsonFileStore files, ISettingsStore legacySett
                 return null;
             }
 
-            ObservableCollection<HistoryItem>? items = JsonSerializer.Deserialize(json, HistoryJsonContext.Default.ObservableCollectionHistoryItem);
-            if (items is not null)
-                FixColors(items);
-            return items;
+            // A long history takes a while to parse, and this runs while the first page is loading.
+            return await Task.Run(() =>
+            {
+                ObservableCollection<HistoryItem>? items = JsonSerializer.Deserialize(json, HistoryJsonContext.Default.ObservableCollectionHistoryItem);
+                if (items is not null)
+                    FixColors(items);
+                return items;
+            });
         }
         catch (Exception ex)
         {

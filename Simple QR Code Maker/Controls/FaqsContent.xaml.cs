@@ -10,6 +10,21 @@ public sealed partial class FaqsContent : UserControl
 {
     public FaqsContentViewModel ViewModel { get; } = new(App.GetService<INavigationService>());
 
+    /// <summary>
+    /// The request that caused this control to be created. A lazily loaded pane is not yet
+    /// listening when that message is sent, so the page passes it in here.
+    /// </summary>
+    public RequestPaneChange? InitialRequest
+    {
+        get;
+        set
+        {
+            field = value;
+            if (value is not null)
+                ViewModel.ApplyRequest(value);
+        }
+    }
+
     public FaqsContent()
     {
         InitializeComponent();

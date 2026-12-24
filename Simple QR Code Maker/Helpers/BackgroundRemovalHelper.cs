@@ -9,7 +9,34 @@ public static class BackgroundRemovalHelper
     private static bool? _cachedAvailability;
 
     /// <summary>
-    /// Checks whether the on-device AI background removal feature is available.
+    /// Checks whether this device can offer background removal, without preparing the AI model.
+    /// Use this to decide whether to show the feature; it never starts a model download.
+    /// </summary>
+    public static async Task<bool> CheckIsSupportedAsync()
+    {
+        if (_cachedAvailability.HasValue)
+            return _cachedAvailability.Value;
+
+        if (!RuntimeHelper.IsMSIX)
+            return false;
+
+        try
+        {
+            // The first call loads the Windows AI runtime, so keep it off the UI thread.
+            AIFeatureReadyState state = await Task.Run(ImageObjectExtractor.GetReadyState);
+            return state is AIFeatureReadyState.Ready or AIFeatureReadyState.NotReady;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Background removal support check failed: {ex.Message}");
+            _cachedAvailability = false;
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Checks whether the on-device AI background removal feature is available, preparing the
+    /// model if needed, which can download it. Call this only when the user starts the feature.
     /// The result is cached for the lifetime of the application to avoid repeated
     /// expensive WinRT calls that throw when the AI workload is not installed.
     /// </summary>

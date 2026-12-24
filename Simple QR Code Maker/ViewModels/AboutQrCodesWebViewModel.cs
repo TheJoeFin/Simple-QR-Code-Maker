@@ -1,4 +1,6 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.Globalization;
+
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using Microsoft.Web.WebView2.Core;
@@ -15,13 +17,34 @@ namespace Simple_QR_Code_Maker.ViewModels;
 public partial class AboutQrCodesWebViewModel : ObservableRecipient, INavigationAware
 {
     [ObservableProperty]
-    public partial Uri Source { get; set; } = new("https://en.wikipedia.org/wiki/QR_code");
+    public partial Uri Source { get; set; } = GetArticleUri(CultureInfo.CurrentUICulture);
 
     [ObservableProperty]
     public partial bool IsLoading { get; set; } = true;
 
     [ObservableProperty]
     public partial bool HasFailures { get; set; }
+    // Only languages whose article title is known; others (and any unlisted language) use English.
+    private static readonly Dictionary<string, string> ArticleByLanguage = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["es"] = "https://es.wikipedia.org/wiki/C%C3%B3digo_QR",
+        ["pt"] = "https://pt.wikipedia.org/wiki/C%C3%B3digo_QR",
+        ["fr"] = "https://fr.wikipedia.org/wiki/Code_QR",
+        ["de"] = "https://de.wikipedia.org/wiki/QR-Code",
+        ["ja"] = "https://ja.wikipedia.org/wiki/QR%E3%82%B3%E3%83%BC%E3%83%89",
+        ["zh"] = "https://zh.wikipedia.org/wiki/QR碼",
+        ["hi"] = "https://hi.wikipedia.org/wiki/क्यूआर_कोड",
+        ["ar"] = "https://ar.wikipedia.org/wiki/رمز_استجابة_سريعة",
+    };
+
+    internal static Uri GetArticleUri(CultureInfo culture)
+    {
+        string url = ArticleByLanguage.TryGetValue(culture.TwoLetterISOLanguageName, out string? localized)
+            ? localized
+            : "https://en.wikipedia.org/wiki/QR_code";
+        return new Uri(url);
+    }
+
     public IWebViewService WebViewService { get; }
 
     public INavigationService NavigationService { get; }

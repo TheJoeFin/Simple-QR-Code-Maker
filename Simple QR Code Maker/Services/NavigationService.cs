@@ -14,6 +14,9 @@ namespace Simple_QR_Code_Maker.Services;
 public class NavigationService : INavigationService
 {
     private readonly IPageService _pageService;
+    // Last state of each page that was left, by page key. Pages are recreated on every
+    // navigation and release their images when left, so only this lightweight state is kept.
+    private readonly Dictionary<string, object?> _savedPageStates = [];
     private object? _lastParameterUsed;
     private Frame? _frame;
 
@@ -58,11 +61,21 @@ public class NavigationService : INavigationService
         _frame?.Navigated -= OnNavigated;
     }
 
+    public object? GetSavedPageState(string pageKey) => _savedPageStates.GetValueOrDefault(pageKey);
+
+    // Must run before navigating, because OnNavigatedFrom clears the page's state.
+    private void SavePageState(object? viewModel)
+    {
+        if (viewModel is INavigationStateProvider stateProvider)
+            _savedPageStates[viewModel.GetType().FullName!] = stateProvider.CreateNavigationState();
+    }
+
     public bool GoBack()
     {
         if (CanGoBack)
         {
             object? vmBeforeNavigation = _frame.GetPageViewModel();
+            SavePageState(vmBeforeNavigation);
             _frame.GoBack();
             if (vmBeforeNavigation is INavigationAware navigationAware)
             {
@@ -83,14 +96,16 @@ public class NavigationService : INavigationService
         {
             _frame.Tag = clearNavigation;
             object? vmBeforeNavigation = _frame.GetPageViewModel();
+            SavePageState(vmBeforeNavigation);
+            parameter ??= GetSavedPageState(pageKey);
             if (pageKey == typeof(SpreadsheetImportViewModel).FullName!
                 && parameter is SpreadsheetImportNavigationData spreadsheetImportNavigationData
-                && vmBeforeNavigation is INavigationStateProvider navigationStateProvider)
+                && vmBeforeNavigation is INavigationStateProvider)
             {
                 spreadsheetImportNavigationData.BackNavigationState = new NavigationRestoreState
                 {
                     PageKey = vmBeforeNavigation.GetType().FullName!,
-                    Parameter = navigationStateProvider.CreateNavigationState(),
+                    Parameter = GetSavedPageState(vmBeforeNavigation.GetType().FullName!),
                 };
             }
 
@@ -146,17 +161,39 @@ public class NavigationService : INavigationService
         if (sender is not Frame frame)
             return;
 
+        CrashReporting.AddAction($"Opened {e.SourcePageType.Name}");
         bool clearNavigation = (bool)frame.Tag;
         if (clearNavigation)
         {
             frame.BackStack.Clear();
         }
 
-        if (frame.GetPageViewModel() is INavigationAware navigationAware)
+        object? viewModel = frame.GetPageViewModel();
+
+        // State is saved once per page type, so an older entry of the same page would come back
+        // with the newer entry's state. Keep only the newest entry of pages that save state.
+        if (e.NavigationMode == NavigationMode.New && viewModel is INavigationStateProvider)
+            RemoveBackStackEntries(frame, e.SourcePageType);
+
+        if (viewModel is INavigationAware navigationAware)
         {
-            navigationAware.OnNavigatedTo(e.Parameter);
+            // The back stack holds the parameter from when the page was first opened, which is
+            // older than the state it was left in.
+            object? savedState = e.NavigationMode == NavigationMode.Back
+                ? GetSavedPageState(viewModel.GetType().FullName!)
+                : null;
+            navigationAware.OnNavigatedTo(savedState ?? e.Parameter);
         }
 
         Navigated?.Invoke(sender, e);
+    }
+
+    private static void RemoveBackStackEntries(Frame frame, Type pageType)
+    {
+        for (int index = frame.BackStack.Count - 1; index >= 0; index--)
+        {
+            if (frame.BackStack[index].SourcePageType == pageType)
+                frame.BackStack.RemoveAt(index);
+        }
     }
 }

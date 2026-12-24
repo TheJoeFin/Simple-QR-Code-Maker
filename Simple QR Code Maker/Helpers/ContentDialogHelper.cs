@@ -10,8 +10,11 @@ public static class ContentDialogHelper
         if (dialog.XamlRoot?.Content is not FrameworkElement rootElement)
             throw new InvalidOperationException("A dialog must have a XamlRoot before it is shown.");
 
+        CrashReporting.AddAction($"Showing {dialog.GetType().Name}");
+
         // ContentDialog popups do not inherit the window content's requested theme.
         dialog.RequestedTheme = rootElement.ActualTheme;
+        dialog.FlowDirection = rootElement.FlowDirection;
         rootElement.ActualThemeChanged += OnActualThemeChanged;
         try
         {
