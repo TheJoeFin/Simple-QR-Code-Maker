@@ -49,6 +49,12 @@ public partial class App : Application
 
     public App()
     {
+        // Register these first so that errors during startup are recorded too.
+        CrashReporting.Start();
+        UnhandledException += App_UnhandledException;
+        TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
+        AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+
         ConfigurePseudoLocale();
         ApplyUiCultureFromLanguageOverride();
         InitializeComponent();
@@ -145,10 +151,6 @@ public partial class App : Application
             services.Configure<LocalSettingsOptions>(context.Configuration.GetSection(nameof(LocalSettingsOptions)));
         }).
         Build();
-
-        UnhandledException += App_UnhandledException;
-        TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
-        AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
     }
 
     // ApplicationData.Current throws without package identity, so unpackaged runs use the settings folder.
@@ -208,6 +210,7 @@ public partial class App : Application
 
     private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
     {
+        CrashReporting.AddUIError(e);
         Debug.WriteLine($"❌ UnhandledException: {e.Exception}");
         Debug.WriteLine($"   Message: {e.Message}");
         Debug.WriteLine($"   StackTrace: {e.Exception.StackTrace}");
@@ -221,12 +224,16 @@ public partial class App : Application
 
     private void TaskScheduler_UnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
     {
+        // The user did not notice these, so they do not lead to a report on their own.
+        CrashReporting.AddError("Background task", e.Exception, isReportable: false);
         Debug.WriteLine($"❌ UnobservedTaskException: {e.Exception}");
         e.SetObserved();
     }
 
     private void CurrentDomain_UnhandledException(object sender, System.UnhandledExceptionEventArgs e)
     {
+        if (e.ExceptionObject is Exception exception)
+            CrashReporting.AddError("Unhandled, ended the app", exception);
         Debug.WriteLine($"❌ AppDomain.UnhandledException: {e.ExceptionObject}");
         Debug.WriteLine($"   IsTerminating: {e.IsTerminating}");
     }
@@ -238,6 +245,7 @@ public partial class App : Application
         // Check if the app was activated via share target or other non-launch activation.
         AppInstance appInstance = Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent();
         AppActivationArguments activatedArgs = appInstance.GetActivatedEventArgs();
+        CrashReporting.AddAction($"Launched: {activatedArgs?.Kind}");
 
         if (activatedArgs?.Kind == Microsoft.Windows.AppLifecycle.ExtendedActivationKind.ShareTarget
             && activatedArgs.Data is Windows.ApplicationModel.Activation.ShareTargetActivatedEventArgs shareArgs)
@@ -247,6 +255,8 @@ public partial class App : Application
         else
         {
             await App.GetService<IActivationService>().ActivateAsync(args);
+            if (MainWindow.Content is ShellPage shellPage)
+                await shellPage.OfferCrashReportAsync();
         }
     }
 }

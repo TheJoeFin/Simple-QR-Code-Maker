@@ -4157,4 +4157,17 @@
   <data name="AboutQrCodesWebPage_WebView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Page web sur les codes QR</value></data>
   <data name="DecodingPage_ImageWithBarcodes.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Image en cours de décodage</value></data>
   <data name="Preview_QrCodeAutomationName" xml:space="preserve"><value>Code QR : {0}</value></data>
+  <data name="ShellPage_CrashReportBar.Title" xml:space="preserve"><value>L’application a récemment rencontré un problème</value></data>
+  <data name="ShellPage_CrashReportBar.Message" xml:space="preserve"><value>Vous pouvez envoyer un rapport pour aider à le corriger. Rien n’est envoyé sans votre accord.</value></data>
+  <data name="ShellPage_ReviewCrashReportButton.Content" xml:space="preserve"><value>Voir le rapport</value></data>
+  <data name="CrashReportDialog_Dialog.Title" xml:space="preserve"><value>Rapport de problème</value></data>
+  <data name="CrashReportDialog_Dialog.PrimaryButtonText" xml:space="preserve"><value>Ouvrir la messagerie</value></data>
+  <data name="CrashReportDialog_Dialog.SecondaryButtonText" xml:space="preserve"><value>Copier le rapport</value></data>
+  <data name="CrashReportDialog_Dialog.CloseButtonText" xml:space="preserve"><value>Supprimer le rapport</value></data>
+  <data name="CrashReportDialog_IntroText.Text" xml:space="preserve"><value>Ce rapport contient les erreurs, les versions de l’application et de Windows, ainsi que vos dernières actions dans l’application. Avant de l’envoyer, vérifiez qu’il ne contient rien que vous ne souhaitez pas partager, comme des noms de fichiers.</value></data>
+  <data name="CrashReportDialog_ReportTextBox.Header" xml:space="preserve"><value>Rapport</value></data>
+  <data name="CrashReportDialog_ShortenedText.Text" xml:space="preserve"><value>« Ouvrir la messagerie » crée un e-mail avec la partie la plus importante du rapport. Pour l’envoyer en entier, copiez le rapport et collez-le dans l’e-mail.</value></data>
+  <data name="CrashReport_EmailSubject" xml:space="preserve"><value>Rapport de problème Simple QR Code Maker</value></data>
+  <data name="CrashReport_EmailFailed" xml:space="preserve"><value>Impossible d’ouvrir une application de messagerie. Copiez le rapport et envoyez-le par e-mail à {0}.</value><comment>{0} = support email address.</comment></data>
+  <data name="CrashReport_CopyFailed" xml:space="preserve"><value>Impossible de copier le rapport. Réessayez.</value></data>
 </root>

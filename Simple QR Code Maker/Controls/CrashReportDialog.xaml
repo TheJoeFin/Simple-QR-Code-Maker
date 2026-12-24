@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="Simple_QR_Code_Maker.Controls.CrashReportDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Uid="CrashReportDialog_Dialog"
+    DefaultButton="Primary"
+    PrimaryButtonClick="EmailButton_Click"
+    SecondaryButtonClick="CopyButton_Click"
+    mc:Ignorable="d">
+
+    <StackPanel MaxWidth="480" Spacing="12">
+
+        <TextBlock x:Uid="CrashReportDialog_IntroText" TextWrapping="Wrap" />
+
+        <!--  The report is always in English, so it reads left to right in every app language  -->
+        <TextBox
+            x:Name="ReportTextBox"
+            x:Uid="CrashReportDialog_ReportTextBox"
+            Height="240"
+            AcceptsReturn="True"
+            FlowDirection="LeftToRight"
+            FontFamily="Consolas"
+            FontSize="12"
+            IsReadOnly="True"
+            IsSpellCheckEnabled="False"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            TextWrapping="Wrap" />
+
+        <TextBlock
+            x:Uid="CrashReportDialog_ShortenedText"
+            FontSize="12"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            TextWrapping="Wrap" />
+
+        <InfoBar
+            x:Name="StatusBar"
+            IsClosable="False" />
+
+    </StackPanel>
+</ContentDialog>

@@ -18,6 +18,7 @@ public class QrExportService : IQrExportService
         QrRenderSettingsSnapshot renderSettings,
         params FileKind[] fileKinds)
     {
+        AddExportAction("Creating files", requestedCodes, fileKinds);
         List<StorageFile> files = [];
 
         foreach (RequestedQrCodeItem requestedCode in requestedCodes)
@@ -66,6 +67,7 @@ public class QrExportService : IQrExportService
         if (folder is null)
             return null;
 
+        AddExportAction("Saving files", requestedCodes, fileKinds);
         int maxConcurrency = renderSettings.LogoImage is null ? MaxBulkSaveConcurrency : 1;
         await AsyncBatchProcessor.RunAsync(requestedCodes, maxConcurrency, async requestedCode =>
         {
@@ -93,12 +95,16 @@ public class QrExportService : IQrExportService
         if (zipFile is null)
             return false;
 
+        AddExportAction("Saving ZIP", requestedCodes, fileKinds);
         using IRandomAccessStream outputStream = await zipFile.OpenAsync(FileAccessMode.ReadWrite);
         outputStream.Size = 0;
         using Stream output = outputStream.AsStreamForWrite();
         await QrExportWriter.WriteZipAsync(output, requestedCodes, renderSettings, updateProgress, fileKinds);
         return true;
     }
+
+    private static void AddExportAction(string action, IReadOnlyList<RequestedQrCodeItem> requestedCodes, FileKind[] fileKinds)
+        => CrashReporting.AddAction($"{action}: {requestedCodes.Count} codes as {string.Join(", ", fileKinds)}");
 
     private static async Task<byte[]> RenderRequestedCodePngBytesAsync(RequestedQrCodeItem requestedCode, QrRenderSettingsSnapshot renderSettings)
         => await QrExportWriter.RenderPngAsync(requestedCode, renderSettings);

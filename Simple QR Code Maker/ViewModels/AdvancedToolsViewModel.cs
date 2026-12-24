@@ -733,6 +733,7 @@ public partial class AdvancedToolsViewModel : ObservableObject
         if (baselineImage == null)
             return;
 
+        CrashReporting.AddAction("Applying advanced tools");
         IsProcessing = true;
 
         try

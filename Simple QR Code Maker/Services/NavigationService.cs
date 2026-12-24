@@ -161,6 +161,7 @@ public class NavigationService : INavigationService
         if (sender is not Frame frame)
             return;
 
+        CrashReporting.AddAction($"Opened {e.SourcePageType.Name}");
         bool clearNavigation = (bool)frame.Tag;
         if (clearNavigation)
         {

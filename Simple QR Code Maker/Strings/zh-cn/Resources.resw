@@ -4157,4 +4157,17 @@
   <data name="AboutQrCodesWebPage_WebView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>关于二维码的网页</value></data>
   <data name="DecodingPage_ImageWithBarcodes.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>正在解码的图像</value></data>
   <data name="Preview_QrCodeAutomationName" xml:space="preserve"><value>二维码：{0}</value></data>
+  <data name="ShellPage_CrashReportBar.Title" xml:space="preserve"><value>应用最近出现了问题</value></data>
+  <data name="ShellPage_CrashReportBar.Message" xml:space="preserve"><value>你可以发送报告来帮助解决问题。除非你选择发送，否则不会发送任何内容。</value></data>
+  <data name="ShellPage_ReviewCrashReportButton.Content" xml:space="preserve"><value>查看报告</value></data>
+  <data name="CrashReportDialog_Dialog.Title" xml:space="preserve"><value>问题报告</value></data>
+  <data name="CrashReportDialog_Dialog.PrimaryButtonText" xml:space="preserve"><value>打开邮件应用</value></data>
+  <data name="CrashReportDialog_Dialog.SecondaryButtonText" xml:space="preserve"><value>复制报告</value></data>
+  <data name="CrashReportDialog_Dialog.CloseButtonText" xml:space="preserve"><value>删除报告</value></data>
+  <data name="CrashReportDialog_IntroText.Text" xml:space="preserve"><value>此报告包含错误信息、应用和 Windows 版本，以及你最近在应用中的操作。发送前，请检查其中是否有你不想分享的内容，例如文件名。</value></data>
+  <data name="CrashReportDialog_ReportTextBox.Header" xml:space="preserve"><value>报告</value></data>
+  <data name="CrashReportDialog_ShortenedText.Text" xml:space="preserve"><value>选择“打开邮件应用”将新建一封包含报告最重要部分的邮件。若要发送完整报告，请复制报告并粘贴到邮件中。</value></data>
+  <data name="CrashReport_EmailSubject" xml:space="preserve"><value>Simple QR Code Maker 问题报告</value></data>
+  <data name="CrashReport_EmailFailed" xml:space="preserve"><value>无法打开邮件应用。请复制报告并通过邮件发送至 {0}。</value><comment>{0} = support email address.</comment></data>
+  <data name="CrashReport_CopyFailed" xml:space="preserve"><value>无法复制报告。请重试。</value></data>
 </root>

@@ -47,6 +47,7 @@ public static class ExcelSpreadsheetHelper
         if (!SupportedExtensions.Contains(extension))
             throw new NotSupportedException($"Unsupported spreadsheet file type: {extension}");
 
+        CrashReporting.AddAction($"Reading {extension} spreadsheet");
         return extension.ToLowerInvariant() switch
         {
             ".csv" => await DelimitedSpreadsheetHelper.ReadAsync(filePath, ','),
@@ -65,6 +66,7 @@ public static class ExcelSpreadsheetHelper
         if (!SupportedExtensions.Contains(extension))
             throw new NotSupportedException($"Unsupported spreadsheet file type: {extension}");
 
+        CrashReporting.AddAction($"Writing IDs to {extension} spreadsheet");
         switch (extension.ToLowerInvariant())
         {
             case ".csv":

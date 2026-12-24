@@ -8,7 +8,7 @@ namespace Simple_QR_Code_Maker.Controls;
 
 public sealed partial class FeedbackDialog : ContentDialog
 {
-    private const string Email = "joe@joefinapps.com";
+    internal const string Email = "joe@joefinapps.com";
 
     public FeedbackDialog()
     {

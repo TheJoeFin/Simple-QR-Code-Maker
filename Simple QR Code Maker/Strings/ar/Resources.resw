@@ -4157,4 +4157,17 @@
   <data name="AboutQrCodesWebPage_WebView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>صفحة ويب حول رموز QR</value></data>
   <data name="DecodingPage_ImageWithBarcodes.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>الصورة قيد فك الترميز</value></data>
   <data name="Preview_QrCodeAutomationName" xml:space="preserve"><value>رمز QR: {0}</value></data>
+  <data name="ShellPage_CrashReportBar.Title" xml:space="preserve"><value>واجه التطبيق مشكلة مؤخرًا</value></data>
+  <data name="ShellPage_CrashReportBar.Message" xml:space="preserve"><value>يمكنك إرسال تقرير للمساعدة في حلها. لن يُرسل أي شيء إلا إذا اخترت ذلك.</value></data>
+  <data name="ShellPage_ReviewCrashReportButton.Content" xml:space="preserve"><value>مراجعة التقرير</value></data>
+  <data name="CrashReportDialog_Dialog.Title" xml:space="preserve"><value>تقرير المشكلة</value></data>
+  <data name="CrashReportDialog_Dialog.PrimaryButtonText" xml:space="preserve"><value>فتح تطبيق البريد</value></data>
+  <data name="CrashReportDialog_Dialog.SecondaryButtonText" xml:space="preserve"><value>نسخ التقرير</value></data>
+  <data name="CrashReportDialog_Dialog.CloseButtonText" xml:space="preserve"><value>حذف التقرير</value></data>
+  <data name="CrashReportDialog_IntroText.Text" xml:space="preserve"><value>يتضمن هذا التقرير الأخطاء وإصداري التطبيق وWindows وآخر إجراءاتك في التطبيق. قبل إرساله، تأكد من خلوّه من أي شيء لا تريد مشاركته، مثل أسماء الملفات.</value></data>
+  <data name="CrashReportDialog_ReportTextBox.Header" xml:space="preserve"><value>التقرير</value></data>
+  <data name="CrashReportDialog_ShortenedText.Text" xml:space="preserve"><value>ينشئ خيار «فتح تطبيق البريد» رسالة تتضمن أهم جزء من التقرير. لإرساله كاملًا، انسخ التقرير والصقه في الرسالة.</value></data>
+  <data name="CrashReport_EmailSubject" xml:space="preserve"><value>تقرير مشكلة في Simple QR Code Maker</value></data>
+  <data name="CrashReport_EmailFailed" xml:space="preserve"><value>تعذّر فتح تطبيق بريد. انسخ التقرير وأرسله بالبريد الإلكتروني إلى {0}.</value><comment>{0} = support email address.</comment></data>
+  <data name="CrashReport_CopyFailed" xml:space="preserve"><value>تعذّر نسخ التقرير. حاول مرة أخرى.</value></data>
 </root>

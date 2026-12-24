@@ -4157,4 +4157,17 @@
   <data name="AboutQrCodesWebPage_WebView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>QR コードに関する Web ページ</value></data>
   <data name="DecodingPage_ImageWithBarcodes.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>デコード中の画像</value></data>
   <data name="Preview_QrCodeAutomationName" xml:space="preserve"><value>QR コード: {0}</value></data>
+  <data name="ShellPage_CrashReportBar.Title" xml:space="preserve"><value>最近、アプリで問題が発生しました</value></data>
+  <data name="ShellPage_CrashReportBar.Message" xml:space="preserve"><value>レポートを送信すると、問題の修正に役立ちます。ご自身で送信しない限り、何も送信されません。</value></data>
+  <data name="ShellPage_ReviewCrashReportButton.Content" xml:space="preserve"><value>レポートを確認</value></data>
+  <data name="CrashReportDialog_Dialog.Title" xml:space="preserve"><value>問題のレポート</value></data>
+  <data name="CrashReportDialog_Dialog.PrimaryButtonText" xml:space="preserve"><value>メール アプリを開く</value></data>
+  <data name="CrashReportDialog_Dialog.SecondaryButtonText" xml:space="preserve"><value>レポートをコピー</value></data>
+  <data name="CrashReportDialog_Dialog.CloseButtonText" xml:space="preserve"><value>レポートを削除</value></data>
+  <data name="CrashReportDialog_IntroText.Text" xml:space="preserve"><value>このレポートには、エラー、アプリと Windows のバージョン、アプリでの最近の操作が含まれます。送信する前に、ファイル名など共有したくない情報が含まれていないか確認してください。</value></data>
+  <data name="CrashReportDialog_ReportTextBox.Header" xml:space="preserve"><value>レポート</value></data>
+  <data name="CrashReportDialog_ShortenedText.Text" xml:space="preserve"><value>［メール アプリを開く］を選ぶと、レポートの最も重要な部分が入ったメールが作成されます。全文を送信するには、レポートをコピーしてメールに貼り付けてください。</value></data>
+  <data name="CrashReport_EmailSubject" xml:space="preserve"><value>Simple QR Code Maker の問題のレポート</value></data>
+  <data name="CrashReport_EmailFailed" xml:space="preserve"><value>メール アプリを開けませんでした。レポートをコピーして、{0} 宛てにメールで送信してください。</value><comment>{0} = support email address.</comment></data>
+  <data name="CrashReport_CopyFailed" xml:space="preserve"><value>レポートをコピーできませんでした。もう一度お試しください。</value></data>
 </root>

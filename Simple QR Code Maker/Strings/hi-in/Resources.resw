@@ -4157,4 +4157,17 @@
   <data name="AboutQrCodesWebPage_WebView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>QR कोड के बारे में वेब पेज</value></data>
   <data name="DecodingPage_ImageWithBarcodes.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>डिकोड की जा रही छवि</value></data>
   <data name="Preview_QrCodeAutomationName" xml:space="preserve"><value>QR कोड: {0}</value></data>
+  <data name="ShellPage_CrashReportBar.Title" xml:space="preserve"><value>हाल ही में ऐप में कोई समस्या आई थी</value></data>
+  <data name="ShellPage_CrashReportBar.Message" xml:space="preserve"><value>इसे ठीक करने में मदद के लिए आप रिपोर्ट भेज सकते हैं। आपके चुने बिना कुछ नहीं भेजा जाता।</value></data>
+  <data name="ShellPage_ReviewCrashReportButton.Content" xml:space="preserve"><value>रिपोर्ट देखें</value></data>
+  <data name="CrashReportDialog_Dialog.Title" xml:space="preserve"><value>समस्या की रिपोर्ट</value></data>
+  <data name="CrashReportDialog_Dialog.PrimaryButtonText" xml:space="preserve"><value>मेल ऐप खोलें</value></data>
+  <data name="CrashReportDialog_Dialog.SecondaryButtonText" xml:space="preserve"><value>रिपोर्ट कॉपी करें</value></data>
+  <data name="CrashReportDialog_Dialog.CloseButtonText" xml:space="preserve"><value>रिपोर्ट मिटाएँ</value></data>
+  <data name="CrashReportDialog_IntroText.Text" xml:space="preserve"><value>इस रिपोर्ट में त्रुटियाँ, ऐप और Windows के वर्शन और ऐप में आपकी पिछली कार्रवाइयाँ शामिल हैं। भेजने से पहले देख लें कि इसमें ऐसा कुछ न हो जिसे आप शेयर नहीं करना चाहते, जैसे फ़ाइलों के नाम।</value></data>
+  <data name="CrashReportDialog_ReportTextBox.Header" xml:space="preserve"><value>रिपोर्ट</value></data>
+  <data name="CrashReportDialog_ShortenedText.Text" xml:space="preserve"><value>“मेल ऐप खोलें” चुनने पर रिपोर्ट के सबसे ज़रूरी हिस्से वाला ईमेल बनता है। पूरी रिपोर्ट भेजने के लिए उसे कॉपी करके ईमेल में पेस्ट करें।</value></data>
+  <data name="CrashReport_EmailSubject" xml:space="preserve"><value>Simple QR Code Maker की समस्या की रिपोर्ट</value></data>
+  <data name="CrashReport_EmailFailed" xml:space="preserve"><value>मेल ऐप नहीं खुल सका। रिपोर्ट कॉपी करें और उसे {0} पर ईमेल करें।</value><comment>{0} = support email address.</comment></data>
+  <data name="CrashReport_CopyFailed" xml:space="preserve"><value>रिपोर्ट कॉपी नहीं हो सकी। फिर से कोशिश करें।</value></data>
 </root>

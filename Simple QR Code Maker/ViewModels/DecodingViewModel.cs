@@ -1513,6 +1513,8 @@ public partial class DecodingViewModel : ObservableRecipient, INavigationAware, 
 
     private async Task OpenAndDecodeBitmapAsync(IRandomAccessStreamWithContentType streamWithContentType)
     {
+        CrashReporting.AddAction("Decoding pasted image");
+
         // System.Drawing.Bitmap cannot read clipboard DIB streams (which lack the BMP file
         // header). Use WinRT BitmapDecoder (WIC) which handles all clipboard bitmap formats,
         // then re-encode to PNG so MagickImage has a clean, fully-headered stream to read.
@@ -1687,6 +1689,7 @@ public partial class DecodingViewModel : ObservableRecipient, INavigationAware, 
         if (!IsSupportedImageFile(storageFile))
             return null;
 
+        CrashReporting.AddAction($"Decoding {storageFile.FileType} image");
         (MagickImage MagickImage, string CachePath, List<(string, Result)> Strings) decodeResult =
             await Task.Run(async () =>
             {

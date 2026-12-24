@@ -143,12 +143,24 @@
                         </StackPanel>
                     </StackPanel>
                 </InfoBar>
-                <InfoBar
-                    x:Name="ShareErrorBar"
-                    x:Uid="ShellPage_ShareErrorBar"
+                <StackPanel
                     Margin="32,20"
                     VerticalAlignment="Bottom"
-                    Severity="Error" />
+                    Spacing="8">
+                    <InfoBar
+                        x:Name="CrashReportBar"
+                        x:Uid="ShellPage_CrashReportBar"
+                        Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                        Closed="CrashReportBar_Closed">
+                        <InfoBar.ActionButton>
+                            <Button x:Uid="ShellPage_ReviewCrashReportButton" Click="ReviewCrashReportButton_Click" />
+                        </InfoBar.ActionButton>
+                    </InfoBar>
+                    <InfoBar
+                        x:Name="ShareErrorBar"
+                        x:Uid="ShellPage_ShareErrorBar"
+                        Severity="Error" />
+                </StackPanel>
             </Grid>
         </NavigationView>
     </Grid>

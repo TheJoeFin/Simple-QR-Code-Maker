@@ -4308,4 +4308,17 @@
   <data name="AboutQrCodesWebPage_WebView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>About QR codes web page</value></data>
   <data name="DecodingPage_ImageWithBarcodes.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Image being decoded</value></data>
   <data name="Preview_QrCodeAutomationName" xml:space="preserve"><value>QR code: {0}</value></data>
+  <data name="ShellPage_CrashReportBar.Title" xml:space="preserve"><value>The app had a problem recently</value></data>
+  <data name="ShellPage_CrashReportBar.Message" xml:space="preserve"><value>You can send a report to help fix it. Nothing is sent unless you choose to.</value></data>
+  <data name="ShellPage_ReviewCrashReportButton.Content" xml:space="preserve"><value>Review report</value></data>
+  <data name="CrashReportDialog_Dialog.Title" xml:space="preserve"><value>Problem report</value></data>
+  <data name="CrashReportDialog_Dialog.PrimaryButtonText" xml:space="preserve"><value>Open Mail App</value></data>
+  <data name="CrashReportDialog_Dialog.SecondaryButtonText" xml:space="preserve"><value>Copy report</value></data>
+  <data name="CrashReportDialog_Dialog.CloseButtonText" xml:space="preserve"><value>Delete report</value></data>
+  <data name="CrashReportDialog_IntroText.Text" xml:space="preserve"><value>This report lists errors, your app and Windows versions, and your last actions in the app. Before you send it, check it for anything you don&apos;t want to share, such as file names.</value></data>
+  <data name="CrashReportDialog_ReportTextBox.Header" xml:space="preserve"><value>Report</value></data>
+  <data name="CrashReportDialog_ShortenedText.Text" xml:space="preserve"><value>&apos;Open Mail App&apos; starts an email with the most important part of the report. To send all of it, copy the report and paste it into the email.</value></data>
+  <data name="CrashReport_EmailSubject" xml:space="preserve"><value>Simple QR Code Maker Problem Report</value></data>
+  <data name="CrashReport_EmailFailed" xml:space="preserve"><value>Couldn&apos;t open a mail app. Copy the report and email it to {0}.</value><comment>{0} = support email address.</comment></data>
+  <data name="CrashReport_CopyFailed" xml:space="preserve"><value>Couldn&apos;t copy the report. Try again.</value></data>
 </root>

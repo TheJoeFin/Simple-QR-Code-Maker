@@ -63,6 +63,7 @@ internal static class ShareHelper
 
     private static void ShowShareUI(Action<DataPackage> populateData)
     {
+        CrashReporting.AddAction("Showing share dialog");
         IntPtr hwnd = WindowNative.GetWindowHandle(App.MainWindow);
         // Use the Windows SDK projection's interop class: a [ComImport] interface needs built-in COM,
         // which Native AOT does not have.

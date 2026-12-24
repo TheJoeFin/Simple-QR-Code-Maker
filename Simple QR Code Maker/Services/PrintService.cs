@@ -34,6 +34,7 @@ public class PrintService : IPrintService
         PrintJobSettings printSettings,
         CancellationToken cancellationToken = default)
     {
+        CrashReporting.AddAction($"Creating PDF: {codes.Count} codes");
         string pdfPath = CreatePreviewPdfPath();
         try
         {
@@ -59,6 +60,7 @@ public class PrintService : IPrintService
         if (!PrintManager.IsSupported())
             throw new InvalidOperationException("Printing isn't supported on this device.");
 
+        CrashReporting.AddAction("Printing PDF");
         IntPtr windowHandle = WindowNative.GetWindowHandle(App.MainWindow);
         await printStateGate.WaitAsync(cancellationToken);
         try
